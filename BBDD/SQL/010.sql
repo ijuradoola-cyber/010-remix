@@ -1,3 +1,8 @@
+DROP DATABASE IF EXISTS a010;
+CREATE DATABASE IF NOT EXISTS a010;
+
+USE a010;
+
 CREATE TABLE Usuarios (
     DNI VARCHAR(9) PRIMARY KEY,
     Nombre VARCHAR(50),
@@ -16,7 +21,7 @@ CREATE TABLE Tema(
 );
 
 CREATE TABLE Consulta(
-    Cod_Consulta VARCHAR(10),
+    Cod_Consulta VARCHAR(10) PRIMARY KEY,
     Idioma VARCHAR(50),
     Fecha VARCHAR(10),
     Hora VARCHAR(5),
