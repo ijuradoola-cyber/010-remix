@@ -3,28 +3,30 @@ CREATE DATABASE IF NOT EXISTS a010;
 
 USE a010;
 
-CREATE TABLE Usuarios (
-    DNI VARCHAR(9) PRIMARY KEY,
-    Nombre VARCHAR(50),
-    Apellidos VARCHAR(150),
-    Username VARCHAR(50),
-    Contrasena VARCHAR(50),
-    Telefono VARCHAR(20),
-    Direccion VARCHAR(100),
-    Correo VARCHAR(100),
-    Rol VARCHAR(20)
+CREATE TABLE usuarios (
+    dni VARCHAR(9) PRIMARY KEY,
+    nombre VARCHAR(50),
+    apellidos VARCHAR(150),
+    username VARCHAR(50),
+    contrasena VARCHAR(50),
+    telefono VARCHAR(20),
+    direccion VARCHAR(100),
+    correo VARCHAR(100),
+    rol VARCHAR(20)
 );
 
-CREATE TABLE Tema(
-    Nombre VARCHAR(70) PRIMARY KEY,
-    Tipo VARCHAR(15)
+CREATE TABLE temas(
+    nombre VARCHAR(70) PRIMARY KEY,
+    tipo VARCHAR(15)
 );
 
-CREATE TABLE Consulta(
-    Cod_Consulta VARCHAR(10) PRIMARY KEY,
-    Idioma VARCHAR(50),
-    Fecha VARCHAR(10),
-    Hora VARCHAR(5),
-    Tema VARCHAR(15),
-    Departameto VARCHAR(70)
+CREATE TABLE consultas(
+    cod_consulta VARCHAR(10) PRIMARY KEY,
+    idioma VARCHAR(50),
+    fecha VARCHAR(10),
+    hora VARCHAR(5),
+    tema VARCHAR(15),
+    departamento VARCHAR(70),
+    dni_usuario VARCHAR(9),
+    CONSTRAINT fk_usuario FOREIGN KEY (DNI_Usuario) REFERENCES Usuarios(DNI)
 );
