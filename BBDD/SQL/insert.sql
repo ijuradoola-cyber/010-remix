@@ -1,11 +1,13 @@
-INSERT INTO Usuarios (DNI, Nombre, Apellidos, Username, Contrasena, Telefono, Direccion, Correo, Rol)
+USE a010;
+
+INSERT INTO usuarios (dni, nombre, apellidos, username, contrasena, telefono, direccion, correo, rol)
 VALUES 
 ('12345678A', 'Carlos', 'Garcia Lopez', 'Carlos', 'pass123', '600111222', 'Calle Mayor 1', 'carlos@mail.com', 'Trabajador'),
 ('23456789B', 'Elena', 'Martinez Soler', 'Elena', 'pass456', '600333444', 'Avenida Libertad 10', 'elena@mail.com', 'Trabajador'),
 ('34567890C', 'Jorge', 'Ruiz Gomez', 'Jorge', 'pass789', '600555666', 'Plaza Espana 5', 'jorge@mail.com', 'Trabajador'),
 ('45678901D', 'Ana', 'Sanz Torres', 'Ana', 'admin2024', '600777888', 'Calle Real 20', 'ana@mail.com', 'Administrador');
 
-INSERT INTO Tema (Nombre, Tipo)
+INSERT INTO temas (nombre, tipo)
 VALUES 
 ('Hitzorduak', 'Tramiteak'),
 ('Kexak', 'Tramiteak'),
@@ -47,35 +49,35 @@ VALUES
 ('Zerbitzuak', 'Sailak'),
 ('Informazioa','Informazioa');
 
-INSERT INTO Consulta (Cod_Consulta, Idioma, Fecha, Hora, Tema, Departameto) VALUES
-('A000000001', 'Euskera', '2020-03-12', '08:11', 'Tramiteak', 'Hitzorduak'),
-('A000000002', 'Espanol', '2020-06-20', '09:32', 'Tramiteak', 'Kexak'),
-('A000000003', 'Euskera', '2020-09-05', '10:43', 'Tramiteak', 'Galdutakoak'),
-('A000000004', 'Espanol', '2021-01-14', '11:24', 'Tramiteak', 'Errolda'),
-('A000000005', 'Euskera', '2021-04-22', '12:05', 'Tramiteak', 'Kitapenak'),
-('A000000006', 'Espanol', '2021-07-30', '13:56', 'Tramiteak', 'Bestelakoak'),
-('A000000007', 'Euskera', '2021-11-11', '14:17', 'Sailak', 'Alkateordea'),
-('A000000008', 'Espanol', '2022-02-02', '15:38', 'Sailak', 'Alkatetza'),
-('A000000009', 'Euskera', '2022-05-18', '16:19', 'Sailak', 'ATB'),
-('A000000010', 'Espanol', '2022-08-25', '17:40', 'Sailak', 'Artxibo'),
-('A000000011', 'Euskera', '2022-10-12', '18:21', 'Sailak', 'Azoka'),
-('A000000012', 'Espanol', '2022-12-01', '19:02', 'Sailak', 'Behargintza'),
-('A000000013', 'Euskera', '2023-01-20', '08:43', 'Sailak', 'Beruala'),
-('A000000014', 'Espanol', '2023-03-15', '09:54', 'Sailak', 'Diru-Bilketa'),
-('A000000015', 'Euskera', '2023-05-09', '10:35', 'Sailak', 'Diruzaintza'),
-('A000000016', 'Espanol', '2023-07-22', '11:16', 'Sailak', 'Epaitegia'),
-('A000000017', 'Euskera', '2023-09-30', '12:57', 'Sailak', 'Erosketak'),
-('A000000018', 'Espanol', '2023-11-14', '14:28', 'Sailak', 'Errentak'),
-('A000000019', 'Euskera', '2024-01-05', '15:19', 'Sailak', 'Euskera'),
-('A000000020', 'Espanol', '2024-02-28', '16:30', 'Sailak', 'GIZ (Gazteria)'),
-('A000000021', 'Euskera', '2024-04-12', '17:21', 'Sailak', 'Gizarte Ongizate'),
-('A000000022', 'Espanol', '2024-06-19', '18:52', 'Sailak', 'Idazkaritza'),
-('A000000023', 'Euskera', '2024-08-03', '08:23', 'Sailak', 'Kirol Patronatua'),
-('A000000024', 'Espanol', '2024-10-21', '10:14', 'Sailak', 'Ingurumena'),
-('A000000025', 'Euskera', '2024-12-15', '12:45', 'Sailak', 'Jakinarazleak'),
-('A000000026', 'Espanol', '2025-01-10', '13:16', 'Sailak', 'Kontabilitatea'),
-('A000000027', 'Euskera', '2025-02-20', '15:57', 'Sailak', 'Kontu-Hartzailetza'),
-('A000000028', 'Espanol', '2025-03-05', '17:08', 'Sailak', 'Kultura'),
-('A000000029', 'Euskera', '2025-04-18', '19:39', 'Sailak', 'Lanbide Hastapena'),
-('A000000030', 'Espanol', '2026-04-20', '11:00', 'Sailak', 'Langileria'),
-('A000000031', 'Espanol', '2026-04-24', '11:33', 'Informazioa', 'Informazioa');
+INSERT INTO consultas (cod_consulta, idioma, fecha, hora, tema, departamento, dni_usuario) VALUES
+('A000000001', 'Euskera', '2020-03-12', '08:11', 'Tramiteak', 'Hitzorduak', '12345678A'),
+('A000000002', 'Espanol', '2020-06-20', '09:32', 'Tramiteak', 'Kexak', '12345678A'),
+('A000000003', 'Euskera', '2020-09-05', '10:43', 'Tramiteak', 'Galdutakoak', '12345678A'),
+('A000000004', 'Espanol', '2021-01-14', '11:24', 'Tramiteak', 'Errolda', '12345678A'),
+('A000000005', 'Euskera', '2021-04-22', '12:05', 'Tramiteak', 'Kitapenak', '23456789B'),
+('A000000006', 'Espanol', '2021-07-30', '13:56', 'Tramiteak', 'Bestelakoak', '23456789B'),
+('A000000007', 'Euskera', '2021-11-11', '14:17', 'Sailak', 'Alkateordea', '12345678A'),
+('A000000008', 'Espanol', '2022-02-02', '15:38', 'Sailak', 'Alkatetza', '23456789B'),
+('A000000009', 'Euskera', '2022-05-18', '16:19', 'Sailak', 'ATB', '12345678A'),
+('A000000010', 'Espanol', '2022-08-25', '17:40', 'Sailak', 'Artxibo', '23456789B'),
+('A000000011', 'Euskera', '2022-10-12', '18:21', 'Sailak', 'Azoka', '12345678A'),
+('A000000012', 'Espanol', '2022-12-01', '19:02', 'Sailak', 'Behargintza', '23456789B'),
+('A000000013', 'Euskera', '2023-01-20', '08:43', 'Sailak', 'Beruala', '23456789B'),
+('A000000014', 'Espanol', '2023-03-15', '09:54', 'Sailak', 'Diru-Bilketa', '12345678A'),
+('A000000015', 'Euskera', '2023-05-09', '10:35', 'Sailak', 'Diruzaintza', '23456789B'),
+('A000000016', 'Espanol', '2023-07-22', '11:16', 'Sailak', 'Epaitegia', '34567890C'),
+('A000000017', 'Euskera', '2023-09-30', '12:57', 'Sailak', 'Erosketak', '12345678A'),
+('A000000018', 'Espanol', '2023-11-14', '14:28', 'Sailak', 'Errentak', '12345678A'),
+('A000000019', 'Euskera', '2024-01-05', '15:19', 'Sailak', 'Euskera', '12345678A'),
+('A000000020', 'Espanol', '2024-02-28', '16:30', 'Sailak', 'GIZ (Gazteria)', '34567890C'),
+('A000000021', 'Euskera', '2024-04-12', '17:21', 'Sailak', 'Gizarte Ongizate', '34567890C'),
+('A000000022', 'Espanol', '2024-06-19', '18:52', 'Sailak', 'Idazkaritza', '34567890C'),
+('A000000023', 'Euskera', '2024-08-03', '08:23', 'Sailak', 'Kirol Patronatua', '34567890C'),
+('A000000024', 'Espanol', '2024-10-21', '10:14', 'Sailak', 'Ingurumena', '34567890C'),
+('A000000025', 'Euskera', '2024-12-15', '12:45', 'Sailak', 'Jakinarazleak', '34567890C'),
+('A000000026', 'Espanol', '2025-01-10', '13:16', 'Sailak', 'Kontabilitatea', '34567890C'),
+('A000000027', 'Euskera', '2025-02-20', '15:57', 'Sailak', 'Kontu-Hartzailetza', '45678901D'),
+('A000000028', 'Espanol', '2025-03-05', '17:08', 'Sailak', 'Kultura', '45678901D'),
+('A000000029', 'Euskera', '2025-04-18', '19:39', 'Sailak', 'Lanbide Hastapena', '45678901D'),
+('A000000030', 'Espanol', '2026-04-20', '11:00', 'Sailak', 'Langileria', '45678901D'),
+('A000000031', 'Espanol', '2026-04-24', '11:33', 'Informazioa', 'Informazioa', '45678901D');
