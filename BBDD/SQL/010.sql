@@ -16,17 +16,17 @@ CREATE TABLE usuarios (
 );
 
 CREATE TABLE temas(
-    nombre VARCHAR(70) PRIMARY KEY,
+    cod_tema VARCHAR(10) PRIMARY KEY,
+    nombre VARCHAR(70),
     tipo VARCHAR(15)
 );
 
 CREATE TABLE consultas(
     cod_consulta VARCHAR(10) PRIMARY KEY,
     idioma VARCHAR(50),
-    fecha VARCHAR(10),
-    hora VARCHAR(5),
-    tema VARCHAR(15),
-    departamento VARCHAR(70),
+    fecha DATETIME,
     dni_usuario VARCHAR(9),
-    CONSTRAINT fk_usuario FOREIGN KEY (DNI_Usuario) REFERENCES Usuarios(DNI)
+    cod_tema VARCHAR(10),
+    CONSTRAINT fk_usuario FOREIGN KEY (dni_usuario) REFERENCES usuarios(dni),
+    CONSTRAINT fk_tema FOREIGN KEY (cod_tema) REFERENCES temas(cod_tema)
 );
