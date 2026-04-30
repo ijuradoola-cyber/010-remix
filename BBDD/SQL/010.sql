@@ -12,7 +12,7 @@ CREATE TABLE usuarios (
     telefono VARCHAR(20),
     direccion VARCHAR(100),
     correo VARCHAR(100),
-    rol VARCHAR(20)
+    rol int
 );
 
 CREATE TABLE temas(
