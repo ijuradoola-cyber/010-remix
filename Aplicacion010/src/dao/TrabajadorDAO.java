@@ -18,7 +18,7 @@ public class TrabajadorDAO {
 
 		try (Connection con = Conexion.getConexion();
 				PreparedStatement ps = con.prepareStatement(sql);
-				ResultSet rs = ps.executeQuery()) {
+				ResultSet rs = ps.executeQuery(sql)) {
 
 			while (rs.next()) {
 
