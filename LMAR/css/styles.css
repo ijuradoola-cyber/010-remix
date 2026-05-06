@@ -15,6 +15,20 @@ body{
     height: 100vh;
 }
 
+.hyf{
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.6);
+}
+
+svg{
+    margin-right: 3px;
+}
+
+#fecha{
+    margin-right: 20px;
+}
+
 .row{
     background-color: rgba(255, 255, 255, 0.4);
     border-radius: 10px;
@@ -62,3 +76,109 @@ table tr:last-child td:nth-last-child(2){
     border-radius: 0 0 0 5px;
 }
 
+form{
+    font-weight: bold;
+}
+
+footer{
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        background-color: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 768px) {
+
+    *{
+        font-size: 18px;
+    }
+
+    body{
+        background-image: url(../images/MEDIUM.jpg);
+    }
+
+    label{
+        margin-top: 10px;
+        font-size: 22px;
+    }
+
+    .fcontainer{
+        display: flex;
+        justify-content: center;
+    }
+
+    input, select, textarea{
+        border-radius: 5px;
+        padding: 5px 10px;
+        border: none;
+    }
+
+    select, #fnan{
+        width: 50vh;
+        height: 7vw;
+    }
+
+    textarea{
+        width: 50vh;
+    }
+    
+    .bidali{
+        display: block; /* Para que funcione el margin auto */
+        margin: 10px auto 0;
+    }
+
+    footer{
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        background-color: rgba(255, 255, 255, 0.5);
+    }
+}
+
+@media (max-width: 576px) {
+
+    *{
+        font-size: 18px;
+    }
+
+    body{
+        background-image: url(../images/SMALL.png);
+    }
+
+    label{
+        margin-top: 10px;
+        font-size: 22px;
+    }
+
+    .fcontainer{
+        display: flex;
+        justify-content: center;
+    }
+
+    input, select, textarea{
+        border-radius: 5px;
+        padding: 5px 10px;
+        border: none;
+    }
+
+    select, #fnan{
+        width: 50vh;
+        height: 7vw;
+    }
+
+    textarea{
+        width: 50vh;
+    }
+    
+    .bidali{
+        display: block; /* Para que funcione el margin auto */
+        margin: 10px auto 0;
+    }
+
+    footer{
+        display: flex;
+        justify-content: center;
+        align-items: end;
+        background-color: rgba(255, 255, 255, 0.5);
+    }
+}
