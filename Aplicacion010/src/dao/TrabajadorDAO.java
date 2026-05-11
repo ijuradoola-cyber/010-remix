@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import model.Trabajador;
 
 public class TrabajadorDAO {
-	
+
 	public ArrayList<Trabajador> getTrabajadores() {
 
 		ArrayList<Trabajador> lista = new ArrayList<>();

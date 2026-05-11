@@ -18,7 +18,7 @@ public class Consulta {
 
 	public Consulta(String codConsulta, String idioma, String fecha, String dniUsuario, String codTema, String nomTema,
 			String departamento) {
-		
+
 		this.codConsulta = codConsulta;
 		this.idioma = idioma;
 		this.fecha = fecha;
@@ -26,7 +26,7 @@ public class Consulta {
 		this.codTema = codTema;
 		this.nomTema = nomTema;
 		this.departamento = departamento;
-		
+
 	}
 
 	// GETTERS Y SETTERS
@@ -94,11 +94,12 @@ public class Consulta {
 		return "Consulta [codConsulta=" + codConsulta + ", idioma=" + idioma + ", fecha=" + fecha + ", dniUsuario="
 				+ dniUsuario + ", codTema=" + codTema + ", nomTema=" + nomTema + ", departamento=" + departamento + "]";
 	}
-	
+
 	public String vistaTrabajador() {
-		
-		return "Consulta [idioma=" + idioma + ", fecha=" + fecha + ", nomTema=" + nomTema + ", departamento=" + departamento + "]";
-		
+
+		return "Consulta [idioma=" + idioma + ", fecha=" + fecha + ", nomTema=" + nomTema + ", departamento="
+				+ departamento + "]";
+
 	}
 
 }
