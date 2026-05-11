@@ -1,0 +1,82 @@
+package dao;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+import model.Usuario;
+
+public class UsuarioDAO {
+
+	public void crearUsuario(Usuario u) {
+
+		String sql = "INSERT INTO usuarios VALUES (?,?,?,?,?,?,?,?,?)";
+
+		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+			ps.setString(1, u.getDni());
+			ps.setString(2, u.getNombre());
+			ps.setString(3, u.getApellidos());
+			ps.setString(4, u.getUsername());
+			ps.setString(5, u.getContrasena());
+			ps.setString(6, u.getTelefono());
+			ps.setString(7, u.getDireccion());
+			ps.setString(8, u.getCorreo());
+			ps.setInt(9, u.getRol());
+
+			ps.executeUpdate();
+
+		} catch (SQLException e) {
+
+			System.out.println("Error en el metodo crearUsuario(usuario): " + e.getMessage());
+
+		}
+
+	}
+
+	public void eliminarUsuario(String dniEliminar) {
+
+		String sql = "DELETE FROM usuarios WHERE dni = ?";
+
+		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+			ps.setString(1, dniEliminar);
+
+			ps.executeUpdate();
+
+		} catch (SQLException e) {
+
+			System.out.println("Error en el metodo eliminarUsuario(usuario): " + e.getMessage());
+
+		}
+
+	}
+
+	public void modificarUsuario(Usuario u) {
+
+		String sql = "UPDATE usuarios SET nombre = ?, apellidos = ?, username = ?, contrasena = ?, telefono = ?,"
+				+ "direccion = ?, correo = ?, rol = ? WHERE dni = ?";
+
+		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+			ps.setString(1, u.getNombre());
+			ps.setString(2, u.getApellidos());
+			ps.setString(3, u.getUsername());
+			ps.setString(4, u.getContrasena());
+			ps.setString(5, u.getTelefono());
+			ps.setString(6, u.getDireccion());
+			ps.setString(7, u.getCorreo());
+			ps.setInt(8, u.getRol());
+			ps.setString(9, u.getDni());
+
+			ps.executeUpdate();
+
+		} catch (SQLException e) {
+
+			System.out.println("Error en el metodo modificarUsuario(usuario): " + e.getMessage());
+
+		}
+
+	}
+
+}
