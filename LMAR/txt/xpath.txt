@@ -1,0 +1,8 @@
+<!-- Todas las consultas en las que tema empiece por "I", ruta absoluta -->
+/consultas/consulta/tema[starts-with(., "I")]/..
+
+<!-- Texto de la etiqueta idioma de la última opción, ruta relativa -->
+//consulta[last()]/idioma/text()
+
+<!-- El texto de todas las etiquetas tema, ruta relativa -->
+//tema/text()

@@ -1,0 +1,4 @@
+<!ELEMENT opciones (opcion+)>
+<!ELEMENT opcion (gaia, tramBs)>
+<!ELEMENT gaia (#PCDATA)>
+<!ELEMENT tramBs (#PCDATA)>
