@@ -1,9 +1,7 @@
 package dao;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.io.*;
+import java.sql.*;
 import java.util.ArrayList;
 
 import model.Tema;
@@ -42,6 +40,7 @@ public class TemaDAO {
 	}
 
 	public void crearTema(Tema t) {
+		boolean yets = true;
 
 		String sql = "INSERT INTO temas VALUES (?,?,?)";
 
@@ -54,11 +53,17 @@ public class TemaDAO {
 			ps.executeUpdate();
 
 		} catch (SQLException e) {
-
+			yets = false;
 			System.out.println("Error en el metodo crearTema(tema): " + e.getMessage());
 
 		}
 
+		if (yets) {
+			String insert = "INSERT INTO temas VALUES ('" + t.getCodTema() + "','" + t.getNombre() + "','" + t.getTipo()
+					+ "')";
+
+			escribirInsert(insert);
+		}
 	}
 
 	public void eliminarTema(String name) {
@@ -78,23 +83,33 @@ public class TemaDAO {
 		}
 
 	}
-	
+
 	public void modificarTema(String[] datos) {
 
 		String sql = "UPDATE temas SET nombre =? WHERE nombre=?;";
 
 		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
 
-			ps.setString(1, datos[0]);
-			ps.setString(2, datos[1]);
+			ps.setString(1, datos[1]);
+			ps.setString(2, datos[0]);
 
 			ps.executeUpdate();
 
 		} catch (SQLException e) {
-
 			System.out.println("Error en el metodo modificarTema(tema): " + e.getMessage());
-
 		}
 
+	}
+
+	public void escribirInsert(String insert) {
+		try {
+			BufferedWriter bw = new BufferedWriter(new FileWriter("historial_Inserts.txt", true));
+			bw.write(insert + "\n");
+			bw.flush();
+			bw.close();
+		} catch (IOException e) {
+			System.out.println("Error al escribir el Insert en el fichero");
+			e.printStackTrace();
+		}
 	}
 }

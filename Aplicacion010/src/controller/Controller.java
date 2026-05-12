@@ -55,12 +55,25 @@ public class Controller {
 
 	}
 
+	public void crearConsulta(String[] datos) {
+
+		Consulta con = new Consulta();
+
+		con.setCodConsulta(datos[0]);
+		con.setIdioma(datos[1]);
+		con.setFecha(datos[2]);
+		con.setDniUsuario(datos[3]);
+		con.setCodTema(datos[4]);
+
+		daoConsulta.crearConsulta(con);
+	}
+
 	public void eliminarUsuario(String dniEliminar) {
 
 		daoUsu.eliminarUsuario(dniEliminar);
 
 	}
-	
+
 	public void eliminarTema(String name) {
 
 		daoTema.eliminarTema(name);
@@ -75,7 +88,7 @@ public class Controller {
 		daoUsu.modificarUsuario(usu);
 
 	}
-	
+
 	public void modificarTema(String[] datos) {
 		daoTema.modificarTema(datos);
 	}

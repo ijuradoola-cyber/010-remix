@@ -41,14 +41,16 @@ public class VentanaLogin extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
-		
+
 		JLabel logoBermeo = new JLabel("");
-		logoBermeo.setIcon(new ImageIcon("C:\\Users\\1AWA-14\\Desktop\\RETO\\reto-unavarrocas\\Aplicacion010\\images\\logo_login.png"));
+		logoBermeo.setIcon(new ImageIcon(
+				"C:\\Users\\1AWA-14\\Desktop\\RETO\\reto-unavarrocas\\Aplicacion010\\images\\logo_login.png"));
 		logoBermeo.setBounds(147, 72, 358, 197);
 		contentPane.add(logoBermeo);
-		
+
 		JLabel imagenFondo = new JLabel("");
-		imagenFondo.setIcon(new ImageIcon("C:\\Users\\1AWA-14\\Desktop\\RETO\\reto-unavarrocas\\Aplicacion010\\images\\login.png"));
+		imagenFondo.setIcon(
+				new ImageIcon("C:\\Users\\1AWA-14\\Desktop\\RETO\\reto-unavarrocas\\Aplicacion010\\images\\login.png"));
 		imagenFondo.setBounds(-211, 10, 1497, 715);
 		contentPane.add(imagenFondo);
 

@@ -182,7 +182,7 @@ public class MainPruebas {
 				datosTem[1] = sc.nextLine();
 				System.out.println("Tipo");
 				datosTem[2] = sc.nextLine();
-				
+
 				controller.crearTema(datosTem);
 
 				break;
@@ -258,6 +258,22 @@ public class MainPruebas {
 
 				break;
 
+			case 2:
+
+				String[] consDatos = new String[5];
+
+				System.out.println("codigo");
+				consDatos[0] = sc.nextLine();
+				System.out.println("idioma");
+				consDatos[1] = sc.nextLine();
+				consDatos[2] = "2020-03-12 08:11:34";
+				consDatos[3] = "12345678A";
+				consDatos[4] = "A000000001";
+
+				controller.crearConsulta(consDatos);
+
+				break;
+
 			default:
 
 				if (opcionMenu != 0) {
@@ -280,6 +296,7 @@ public class MainPruebas {
 
 		System.out.println("\n--- MENU TRABAJADOR ---\n");
 		System.out.println("[1] Revisar consultas (Permisos reducidos)");
+		System.out.println("[2] Insertar consulta");
 		System.out.println("[0] SALIR");
 		System.out.println("\n--- MENU TRABAJADOR ---\n");
 

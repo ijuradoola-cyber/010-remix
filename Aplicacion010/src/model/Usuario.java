@@ -18,8 +18,8 @@ public class Usuario {
 
 	}
 
-	public Usuario(String dni, String nombre, String apellidos, String contrasena, String username, String direccion,
-			String telefono, String correo, int rol) {
+	public Usuario(String dni, String nombre, String apellidos, String username, String contrasena, String telefono,
+			String direccion, String correo, int rol) {
 
 		this.dni = dni;
 		this.nombre = nombre;
@@ -34,7 +34,7 @@ public class Usuario {
 	}
 
 	// GETTERS Y SETTERS
-	
+
 	public String getDni() {
 		return dni;
 	}
@@ -108,12 +108,12 @@ public class Usuario {
 	}
 
 	// toString
-	
+
 	@Override
 	public String toString() {
 		return "Usuario [dni=" + dni + ", nombre=" + nombre + ", apellidos=" + apellidos + ", contrasena=" + contrasena
 				+ ", username=" + username + ", direccion=" + direccion + ", telefono=" + telefono + ", correo="
 				+ correo + ", rol=" + rol + "]";
 	}
-	
+
 }
