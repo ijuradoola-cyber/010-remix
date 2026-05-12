@@ -1,5 +1,8 @@
 package dao;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
@@ -9,6 +12,7 @@ import model.Usuario;
 public class UsuarioDAO {
 
 	public void crearUsuario(Usuario u) {
+		boolean yets = true;
 
 		String sql = "INSERT INTO usuarios VALUES (?,?,?,?,?,?,?,?,?)";
 
@@ -27,9 +31,17 @@ public class UsuarioDAO {
 			ps.executeUpdate();
 
 		} catch (SQLException e) {
-
+			yets = false;
 			System.out.println("Error en el metodo crearUsuario(usuario): " + e.getMessage());
 
+		}
+
+		if (yets) {
+			String insert = "INSERT INTO usuarios VALUES ('" + u.getDni() + "','" + u.getNombre() + "','"
+					+ u.getApellidos() + "','" + u.getUsername() + "','" + u.getContrasena() + "','" + u.getTelefono()
+					+ "','" + u.getDireccion() + "','" + u.getCorreo() + "'," + u.getRol() + ")";
+
+			escribirInsert(insert);
 		}
 
 	}
@@ -77,6 +89,18 @@ public class UsuarioDAO {
 
 		}
 
+	}
+
+	public void escribirInsert(String insert) {
+		try {
+			BufferedWriter bw = new BufferedWriter(new FileWriter("historial_Inserts.txt", true));
+			bw.write(insert + "\n");
+			bw.flush();
+			bw.close();
+		} catch (IOException e) {
+			System.out.println("Error al escribir el Insert en el fichero");
+			e.printStackTrace();
+		}
 	}
 
 }

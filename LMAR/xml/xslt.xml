@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="../xslt/xslt.xsl"?>
+<consultas>
+    <consulta cod="A0000001">
+        <idioma>Euskera</idioma>
+        <fecha>2020-03-12 08:11:34</fecha>
+        <tema>Beste Sailak</tema>
+        <tipo>Alkateordea</tipo>
+    </consulta>
+    <consulta cod="A0000002">
+        <idioma>Gaztelania</idioma>
+        <fecha>2020-06-20 09:32:22</fecha>
+        <tema>Tramiteak</tema>
+        <tipo>Hitzorduak</tipo>
+    </consulta>
+    <consulta cod="A0000003">
+        <idioma>Euskera</idioma>
+        <fecha>2020-09-05 10:43:12</fecha>
+        <tema>Informazioa</tema>
+        <tipo>-</tipo>
+    </consulta>
+    <consulta cod="A0000004">
+        <idioma>Gaztelania</idioma>
+        <fecha>2021-01-14 11:24:34</fecha>
+        <tema>Beste Sailak</tema>
+        <tipo>ATB</tipo>
+    </consulta>
+    <consulta cod="A0000005">
+        <idioma>Euskera</idioma>
+        <fecha>2021-04-22 12:05:54</fecha>
+        <tema>Tramiteak</tema>
+        <tipo>Kexak</tipo>
+    </consulta>
+    <consulta cod="A0000006">
+        <idioma>Gaztelania</idioma>
+        <fecha>2021-07-30 13:56:34</fecha>
+        <tema>Beste Sailak</tema>
+        <tipo>Azoka</tipo>
+    </consulta>
+    <consulta cod="A0000007">
+        <idioma>Euskera</idioma>
+        <fecha>2021-11-11 14:17:45</fecha>
+        <tema>Tramiteak</tema>
+        <tipo>Galdutakoak</tipo>
+    </consulta>
+    <consulta cod="A0000008">
+        <idioma>Gaztelania</idioma>
+        <fecha>2022-02-02 15:38:12</fecha>
+        <tema>Informazioa</tema>
+        <tipo>-</tipo>
+    </consulta>
+    <consulta cod="A0000009">
+        <idioma>Euskera</idioma>
+        <fecha>2022-05-18 16:19:00</fecha>
+        <tema>Tramiteak</tema>
+        <tipo>Hitzorduak</tipo>
+    </consulta>
+    <consulta cod="A0000010">
+        <idioma>Gaztelania</idioma>
+        <fecha>2022-08-25 17:40:19</fecha>
+        <tema>Beste Sailak</tema>
+        <tipo>Alkateordea</tipo>
+    </consulta>
+    <consulta cod="A0000011">
+        <idioma>Euskera</idioma>
+        <fecha>2023-09-05 11:11:11</fecha>
+        <tema>Informazioa</tema>
+        <tipo>-</tipo>
+    </consulta>
+    <consulta cod="A0000012">
+        <idioma>Euskera</idioma>
+        <fecha>2024-09-05 08:40:44</fecha>
+        <tema>Informazioa</tema>
+        <tipo>-</tipo>
+    </consulta>
+    <consulta cod="A0000013">
+        <idioma>Euskera</idioma>
+        <fecha>2025-09-05 10:43:02</fecha>
+        <tema>Informazioa</tema>
+        <tipo>-</tipo>
+    </consulta>
+    <consulta cod="A0000014">
+        <idioma>Euskera</idioma>
+        <fecha>2026-05-05 15:33:02</fecha>
+        <tema>Informazioa</tema>
+        <tipo>-</tipo>
+    </consulta>
+</consultas>

@@ -1,0 +1,326 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+body {
+    background-image: url(../images/BIG.png);
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.center {
+    background-color: rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
+    height: 96vh;
+    width: 96vw;
+    /* Para que funcione mt auto en el footer, sino no funciona */
+    display: flex;
+    flex-direction: column;
+}
+
+.hyf {
+    margin: 2% 2% 0 3%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.hyf div {
+    display: flex;
+    align-items: center;
+}
+
+svg {
+    margin-right: 3px;
+}
+
+#fecha {
+    margin-right: 20px;
+}
+
+.hizk div {
+    margin-left: 7px;
+}
+
+.hiz {
+    background-color: white;
+    padding: 3px 7px;
+    border-radius: 5px;
+    border: 1px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+.hiz:hover {
+    background-color: #2596be;
+}
+
+.hiz a {
+    text-decoration: none;
+    color: black;
+    transition: 0.5s;
+}
+
+.hiz a:hover {
+    color: white;
+}
+
+/* Para no aplicar los estílos por defecto de bootstrap */
+.row {
+    margin-left: 0;
+    margin-right: 0;
+    /* Controla el espacio horizontal entre columnas dentro de un .row */
+    --bs-gutter-x: 0;
+}
+
+#gaiakForm {
+    position: absolute;
+    top: 577px;
+    right: 1250px;
+}
+
+#gaiakForm input {
+    display: none;
+}
+
+#gaiakForm label {
+    background-color: #0075af;
+    border-radius: 3px;
+    box-shadow: 0 2px 3px 0 rgba(0, 0, 0, .1);
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 200;
+    height: fit-content;
+    padding: 0 0 5px 3px;
+}
+
+.tcontainer {
+    /* Se pone como block para poder aplicar width, overflow, max-height y margin */
+    display: block;
+    max-height: 473px;
+    overflow: auto;
+    margin: 20px auto 0;
+    /* Tan ancho como lo que tiene dentro y para que acepte el margin por ser más estrecho que el padre */
+    width: fit-content;
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+}
+
+table {
+    text-align: center;
+    border-radius: 10px;
+}
+
+th,
+td {
+    padding: 10px;
+}
+
+th {
+    position: sticky;
+    top: 0;
+    background-color: #f4f4f4;
+}
+
+.btl {
+    border-radius: 10px 0 0 0;
+}
+
+.btr {
+    border-radius: 0 10px 0 0;
+}
+
+td {
+    background-color: rgb(255, 255, 255);
+}
+
+form {
+    font-weight: bold;
+}
+
+.fcontainer {
+    display: flex;
+    justify-content: center;
+    font-size: 23.5px;
+}
+
+.fcontainer label {
+    margin-top: 26px;
+}
+
+input,
+select,
+textarea {
+    border-radius: 5px;
+    padding: 5px 10px;
+    border: none;
+}
+
+select,
+#fnan {
+    width: 50vh;
+    height: 50px;
+}
+
+textarea {
+    width: 50vh;
+    height: 196px;
+}
+
+.bidali {
+    /* Para que funcione el margin auto */
+    display: block;
+    margin: 10px auto 0;
+    transition: 0.5s;
+    font-size: 22px;
+}
+
+.bidali:hover {
+    background-color: #2596be;
+    color: white;
+}
+
+.icontainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    background-color: rgba(255, 255, 255, 0.3);
+    margin-top: auto;
+    border-radius: 0 0 10px 10px;
+}
+
+@media (max-width: 768px) {
+
+    * {
+        font-size: 18px;
+    }
+
+    body {
+        background-image: url(../images/MEDIUM.png);
+    }
+
+    label {
+        margin-top: 10px;
+        font-size: 22px;
+    }
+
+    .fcontainer {
+        display: flex;
+        justify-content: center;
+    }
+
+    #gaiakForm {
+        top: 557px;
+        right: 550px;
+    }
+
+    input,
+    select,
+    textarea {
+        border-radius: 5px;
+        padding: 5px 10px;
+        border: none;
+    }
+
+    select,
+    #fnan {
+        width: 47vh;
+        height: 7vw;
+    }
+
+    textarea {
+        width: 47vh;
+        height: 196px;
+    }
+
+    .icontainer {
+        /* Para ocultarlo y sacarlo del flujo */
+        display: none;
+    }
+
+    footer {
+        display: flex;
+        justify-content: center;
+        align-items: end;
+    }
+}
+
+@media (max-width: 576px) {
+
+    * {
+        font-size: 18px;
+    }
+
+    body {
+        background-image: url(../images/SMALL.png);
+    }
+
+    .tcontainer {
+        /* Se pone como block para poder aplicar width, overflow, max-height y margin */
+        display: block;
+        max-height: 188px;
+        overflow: auto;
+        margin: 20px auto 0;
+        /* Tan ancho como lo que tiene dentro y para que acepte el margin por ser más estrecho que el padre */
+        width: fit-content;
+    }
+
+    #gaiakForm {
+        top: 80px;
+        right: 420px;
+    }
+
+    label {
+        margin-top: 10px;
+        font-size: 22px;
+    }
+
+    .fcontainer {
+        display: flex;
+        justify-content: center;
+    }
+
+    .fcontainer label {
+        margin-top: 5px;
+    }
+
+    input,
+    select,
+    textarea {
+        border-radius: 5px;
+        padding: 5px 10px;
+        border: none;
+    }
+
+    select,
+    #fnan {
+        width: 50vh;
+        height: 7vw;
+    }
+
+    textarea {
+        width: 50vh;
+        height: 130px;
+    }
+
+    footer {
+        display: flex;
+        justify-content: center;
+        align-items: end;
+    }
+}

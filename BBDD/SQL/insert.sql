@@ -2,10 +2,10 @@ USE a010;
 
 INSERT INTO usuarios (dni, nombre, apellidos, username, contrasena, telefono, direccion, correo, rol)
 VALUES 
-('12345678A', 'Carlos', 'Garcia Lopez', 'Carlos', 'pass123', '600111222', 'Calle Mayor 1', 'carlos@mail.com', 'Trabajador'),
-('23456789B', 'Elena', 'Martinez Soler', 'Elena', 'pass456', '600333444', 'Avenida Libertad 10', 'elena@mail.com', 'Trabajador'),
-('34567890C', 'Jorge', 'Ruiz Gomez', 'Jorge', 'pass789', '600555666', 'Plaza Espana 5', 'jorge@mail.com', 'Trabajador'),
-('45678901D', 'Ana', 'Sanz Torres', 'Ana', 'admin2024', '600777888', 'Calle Real 20', 'ana@mail.com', 'Administrador');
+('12345678A', 'Carlos', 'Garcia Lopez', 'Carlos', 'pass123', '600111222', 'Calle Mayor 1', 'carlos@mail.com', '1'),
+('23456789B', 'Elena', 'Martinez Soler', 'Elena', 'pass456', '600333444', 'Avenida Libertad 10', 'elena@mail.com', '1'),
+('34567890C', 'Jorge', 'Ruiz Gomez', 'Jorge', 'pass789', '600555666', 'Plaza Espana 5', 'jorge@mail.com', '1'),
+('45678901D', 'Ana', 'Sanz Torres', 'Ana', 'admin2024', '600777888', 'Calle Real 20', 'ana@mail.com', '0');
 
 INSERT INTO temas (cod_tema, nombre, tipo)
 VALUES 
