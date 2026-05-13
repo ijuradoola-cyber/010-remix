@@ -70,7 +70,6 @@ public class AddTema extends JFrame implements ActionListener {
 		contentPane.add(lblGaia);
 
 		comboBox = new JComboBox();
-		comboBox.setModel(new DefaultComboBoxModel(new String[] { "" }));
 		comboBox.addItem("Tramiteak");
 		comboBox.addItem("Sailak");
 		comboBox.setBounds(253, 63, 147, 22);
