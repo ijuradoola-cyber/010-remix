@@ -14,7 +14,7 @@ public class UsuarioDAO {
 
 	public void crearUsuario(Usuario u) {
 		boolean yets = true;
-
+		int num = u.getRol();
 		String sql = "INSERT INTO usuarios VALUES (?,?,?,?,?,?,?,?,?)";
 
 		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -27,7 +27,11 @@ public class UsuarioDAO {
 			ps.setString(6, u.getTelefono());
 			ps.setString(7, u.getDireccion());
 			ps.setString(8, u.getCorreo());
-			ps.setInt(9, u.getRol());
+			if (num == 1) {
+				ps.setString(9, "Trabajador");
+			} else {
+				ps.setString(9, "Administrador");
+			}
 
 			ps.executeUpdate();
 
@@ -66,7 +70,8 @@ public class UsuarioDAO {
 	}
 
 	public void modificarUsuario(Usuario u) {
-
+		int num = 0;
+		num = u.getRol();
 		String sql = "UPDATE usuarios SET nombre = ?, apellidos = ?, username = ?, contrasena = ?, telefono = ?,"
 				+ "direccion = ?, correo = ?, rol = ? WHERE dni = ?";
 
@@ -79,7 +84,12 @@ public class UsuarioDAO {
 			ps.setString(5, u.getTelefono());
 			ps.setString(6, u.getDireccion());
 			ps.setString(7, u.getCorreo());
-			ps.setInt(8, u.getRol());
+
+			if (num == 1) {
+				ps.setString(8, "Trabajador");
+			} else {
+				ps.setString(8, "Administrador");
+			}
 			ps.setString(9, u.getDni());
 
 			ps.executeUpdate();

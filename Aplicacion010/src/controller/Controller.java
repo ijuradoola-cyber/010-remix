@@ -68,9 +68,23 @@ public class Controller {
 		daoConsulta.crearConsulta(con);
 	}
 
-	public void eliminarUsuario(String dniEliminar) {
+	public boolean eliminarUsuario(String dni) {
+		boolean yets = false;
 
-		daoUsu.eliminarUsuario(dniEliminar);
+		for (int i = 0; i < daoAdmin.getAdministradores().size(); i++) {
+			if (dni.equalsIgnoreCase(daoAdmin.getAdministradores().get(i).getDni())) {
+				yets = true;
+			}
+		}
+
+		for (int i = 0; i < daoTrabajador.getTrabajadores().size(); i++) {
+			if (dni.equalsIgnoreCase(daoTrabajador.getTrabajadores().get(i).getDni())) {
+				yets = true;
+			}
+		}
+
+		daoUsu.eliminarUsuario(dni);
+		return yets;
 
 	}
 

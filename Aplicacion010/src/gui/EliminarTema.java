@@ -49,13 +49,13 @@ public class EliminarTema extends JFrame implements ActionListener {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 450, 300);
 		contentPane = new JPanel();
-		contentPane.setBackground(new Color(128, 128, 255));
+		contentPane.setBackground(new Color(0, 128, 192));
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 
 		JLabel lblAtala = new JLabel("Atala");
-		lblAtala.setBounds(335, 55, 43, 21);
+		lblAtala.setBounds(309, 56, 83, 21);
 		lblAtala.setHorizontalAlignment(SwingConstants.CENTER);
 		lblAtala.setFont(new Font("Trebuchet MS", Font.BOLD, 18));
 		contentPane.add(lblAtala);

@@ -39,7 +39,7 @@ public class Admin extends JFrame implements ActionListener {
 	public Admin() {
 		setBackground(new Color(240, 240, 240));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 450, 300);
+		setBounds(100, 100, 1300, 750);
 		contentPane = new JPanel();
 		contentPane.setBackground(new Color(0, 128, 192));
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
@@ -51,12 +51,12 @@ public class Admin extends JFrame implements ActionListener {
 
 		btnUsu = new JButton("Erabiltzaileak");
 		btnUsu.addActionListener(this);
-		btnUsu.setBounds(32, 75, 125, 32);
+		btnUsu.setBounds(87, 253, 184, 58);
 		contentPane.add(btnUsu);
 
 		btnTem = new JButton("Gaiak");
 		btnTem.addActionListener(this);
-		btnTem.setBounds(32, 118, 125, 32);
+		btnTem.setBounds(87, 326, 184, 58);
 		contentPane.add(btnTem);
 
 	}
