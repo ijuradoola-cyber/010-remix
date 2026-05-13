@@ -1,0 +1,74 @@
+package controller;
+
+import java.awt.event.*;
+import gui.*;
+
+public class ControladorAdminUsuarios {
+
+	private VentanaAdminUsuarios vista;
+
+	public ControladorAdminUsuarios(VentanaAdminUsuarios vista) {
+		this.vista = vista;
+
+		// Accion del boton btnAdd
+		this.vista.btnAdd.addActionListener(new ActionListener() {
+
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				VentanaAddUsuario crear = new VentanaAddUsuario();
+				crear.setVisible(true);
+				vista.dispose();
+			}
+
+		});
+
+		// Accion del boton btnAld
+		this.vista.btnAld.addActionListener(new ActionListener() {
+
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				VentanaEditarUsuario editar = new VentanaEditarUsuario();
+				editar.setVisible(true);
+				vista.dispose();
+			}
+
+		});
+
+		// Accion del boton btnEzbt
+		this.vista.btnEzbt.addActionListener(new ActionListener() {
+
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				VentanaEliminarUsuario eliminar = new VentanaEliminarUsuario();
+				eliminar.setVisible(true);
+				vista.dispose();
+			}
+
+		});
+
+		// Accion del boton btnLog
+		this.vista.btnLog.addActionListener(new ActionListener() {
+
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				VentanaLogin log = new VentanaLogin();
+				log.setVisible(true);
+				vista.dispose();
+			}
+
+		});
+
+		// Accion del boton btnAtz
+		this.vista.btnAtz.addActionListener(new ActionListener() {
+
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				VentanaAdmin admin = new VentanaAdmin();
+				admin.setVisible(true);
+				vista.dispose();
+			}
+
+		});
+	}
+
+}

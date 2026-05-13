@@ -5,16 +5,24 @@ import java.awt.EventQueue;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+
+import controller.ControladorAdmin;
+import controller.ControladorAdminUsuarios;
+
 import java.awt.Color;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
 
-public class AdminUsuarios extends JFrame implements ActionListener {
+public class VentanaAdminUsuarios extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JButton btnAdd, btnEzbt, btnAld, btnLog, btnAtz;
+	public JButton btnAdd = new JButton("Gehitu");
+	public JButton btnEzbt = new JButton("Ezabatu");
+	public JButton btnAld = new JButton("Aldatu");
+	public JButton btnLog = new JButton("Login");
+	public JButton btnAtz = new JButton("Atzera");
 
 	/**
 	 * Launch the application.
@@ -23,7 +31,7 @@ public class AdminUsuarios extends JFrame implements ActionListener {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					AdminUsuarios frame = new AdminUsuarios();
+					VentanaAdminUsuarios frame = new VentanaAdminUsuarios();
 					frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -35,7 +43,7 @@ public class AdminUsuarios extends JFrame implements ActionListener {
 	/**
 	 * Create the frame.
 	 */
-	public AdminUsuarios() {
+	public VentanaAdminUsuarios() {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, 1300, 750);
 		contentPane = new JPanel();
@@ -47,60 +55,23 @@ public class AdminUsuarios extends JFrame implements ActionListener {
 		setResizable(false);
 		setLocationRelativeTo(null);
 
-		btnAdd = new JButton("Gehitu");
-		btnAdd.addActionListener(this);
 		btnAdd.setBounds(10, 138, 185, 69);
 		contentPane.add(btnAdd);
 
-		btnEzbt = new JButton("Ezabatu");
-		btnEzbt.addActionListener(this);
 		btnEzbt.setBounds(10, 217, 185, 69);
 		contentPane.add(btnEzbt);
 
-		btnAld = new JButton("Aldatu");
-		btnAld.addActionListener(this);
 		btnAld.setBounds(10, 296, 185, 69);
 		contentPane.add(btnAld);
 
-		btnLog = new JButton("Login");
-		btnLog.addActionListener(this);
 		btnLog.setBounds(10, 375, 185, 69);
 		contentPane.add(btnLog);
 
-		btnAtz = new JButton("Atzera");
-		btnAtz.addActionListener(this);
 		btnAtz.setBounds(10, 454, 185, 69);
 		contentPane.add(btnAtz);
 
-	}
-
-	@Override
-	public void actionPerformed(ActionEvent e) {
-		if (btnAdd == e.getSource()) {
-			AddUsuario crear = new AddUsuario();
-			crear.setVisible(true);
-			this.dispose();
-		}
-		if (btnAld == e.getSource()) {
-			EditarUsuario editar = new EditarUsuario();
-			editar.setVisible(true);
-			this.dispose();
-		}
-		if (btnEzbt == e.getSource()) {
-			EliminarUsuario eliminar = new EliminarUsuario();
-			eliminar.setVisible(true);
-			this.dispose();
-		}
-		if (btnLog == e.getSource()) {
-			VentanaLogin log = new VentanaLogin();
-			log.setVisible(true);
-			this.dispose();
-		}
-		if (btnAtz == e.getSource()) {
-			Admin admin = new Admin();
-			admin.setVisible(true);
-			this.dispose();
-		}
+		new ControladorAdminUsuarios(this);
 
 	}
+
 }

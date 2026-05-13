@@ -27,11 +27,7 @@ public class UsuarioDAO {
 			ps.setString(6, u.getTelefono());
 			ps.setString(7, u.getDireccion());
 			ps.setString(8, u.getCorreo());
-			if (num == 1) {
-				ps.setString(9, "Trabajador");
-			} else {
-				ps.setString(9, "Administrador");
-			}
+			ps.setInt(9, u.getRol());
 
 			ps.executeUpdate();
 
@@ -57,7 +53,7 @@ public class UsuarioDAO {
 
 		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
 
-			ps.setString(1, dniEliminar);
+			ps.setString(1, dniEliminar.toUpperCase());
 
 			ps.executeUpdate();
 
@@ -84,12 +80,7 @@ public class UsuarioDAO {
 			ps.setString(5, u.getTelefono());
 			ps.setString(6, u.getDireccion());
 			ps.setString(7, u.getCorreo());
-
-			if (num == 1) {
-				ps.setString(8, "Trabajador");
-			} else {
-				ps.setString(8, "Administrador");
-			}
+			ps.setInt(8, u.getRol());
 			ps.setString(9, u.getDni());
 
 			ps.executeUpdate();
