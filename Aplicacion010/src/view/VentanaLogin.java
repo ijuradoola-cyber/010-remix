@@ -15,9 +15,12 @@ import javax.swing.JButton;
 public class VentanaLogin extends JFrame {
 
     private static final long serialVersionUID = 1L;
-    private JLayeredPane contentPane;
-    private JPasswordField jPasswd;
-    private JTextField jErabiltzaile;
+    public JLayeredPane contentPane;
+    public JPasswordField jPasswd;
+    public JTextField jErabiltzaile;
+    
+    public JButton btnOnartu;
+    public JButton btnIrten;
 
     /**
      * Create the frame.
@@ -65,11 +68,15 @@ public class VentanaLogin extends JFrame {
         contentPane.add(jErabiltzaile);
         jErabiltzaile.setColumns(10);
         
-        JButton btnOnartu = new JButton("Onartu");
+        // Boton "Onartu"
+        
+        btnOnartu = new JButton("Onartu");
         btnOnartu.setBounds(212, 580, 98, 30);
         contentPane.add(btnOnartu);
         
-        JButton btnIrten = new JButton("Irten");
+        // Boton "Irten"
+        
+        btnIrten = new JButton("Irten");
         btnIrten.setBounds(345, 580, 98, 30);
         contentPane.add(btnIrten);
         

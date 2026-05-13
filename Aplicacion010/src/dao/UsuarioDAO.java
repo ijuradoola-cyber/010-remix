@@ -5,6 +5,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import model.Usuario;
@@ -101,6 +102,46 @@ public class UsuarioDAO {
 			System.out.println("Error al escribir el Insert en el fichero");
 			e.printStackTrace();
 		}
+	}
+	
+	public Usuario comprobarLogin (String usu, String passwd) {
+		
+		String sql = "SELECT * FROM usuarios WHERE username = ? AND contrasena = ?";
+		
+		try (Connection con = Conexion.getConexion();
+			PreparedStatement ps = con.prepareStatement(sql)) {
+			
+			ps.setString(1, usu);
+			ps.setString(2, passwd);
+			
+			ResultSet rs = ps.executeQuery();
+			
+			if (rs.next()) {
+				
+				Usuario usuLogin = new Usuario();
+				
+				usuLogin.setDni(rs.getString("dni"));
+				usuLogin.setNombre(rs.getString("nombre"));
+				usuLogin.setApellidos(rs.getString("apellidos"));
+				usuLogin.setUsername(rs.getString("username"));
+				usuLogin.setContrasena(rs.getString("contrasena"));
+				usuLogin.setTelefono(rs.getString("telefono"));
+				usuLogin.setDireccion(rs.getString("direccion"));
+				usuLogin.setCorreo(rs.getString("correo"));
+				usuLogin.setRol(rs.getInt("rol"));
+				
+				return usuLogin;
+				
+			}
+			
+		} catch (SQLException e) {
+			
+			System.out.println("Error en el metodo comprobarLogin(usu,passwd): " + e.getMessage());
+			
+		}
+		
+		return null;
+		
 	}
 
 }

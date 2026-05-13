@@ -17,8 +17,6 @@ public class TrabajadorTramiteak extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	
-	public JRadioButton radio
 
 	/**
 	 * Launch the application.
