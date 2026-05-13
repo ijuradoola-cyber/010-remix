@@ -16,13 +16,6 @@ public class MenuTrabajador extends JFrame {
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
 	private JTable table;
-	
-	public JButton btnTramiteak;
-	public JButton btnInformazioa;
-	public JButton btnBesteS;
-	public JButton btnKontzultak;
-	public JButton btnAtzera;
-	public JButton btnIrten;
 
 	/**
 	 * Launch the application.
@@ -53,9 +46,7 @@ public class MenuTrabajador extends JFrame {
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
 		
-		// Boton tramiteak
-		
-		btnTramiteak = new JButton("Tramiteak");
+		JButton btnTramiteak = new JButton("Tramiteak");
 		btnTramiteak.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
@@ -63,37 +54,19 @@ public class MenuTrabajador extends JFrame {
 		btnTramiteak.setBounds(103, 201, 121, 20);
 		contentPane.add(btnTramiteak);
 		
-		// Boton informazioa
-		
-		btnInformazioa = new JButton("Informazioa");
+		JButton btnInformazioa = new JButton("Informazioa");
 		btnInformazioa.setBounds(103, 251, 121, 20);
 		contentPane.add(btnInformazioa);
 		
-		// Boton beste sailak
-		
-		btnBesteS = new JButton("Beste Sailak");
+		JButton btnBesteS = new JButton("Beste Sailak");
 		btnBesteS.setBounds(103, 302, 121, 20);
 		contentPane.add(btnBesteS);
 		
-		// Boton kontzultak
-		
-		btnKontzultak = new JButton("Kontzultak");
-		btnKontzultak.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
-		btnKontzultak.setBounds(103, 352, 121, 20);
-		contentPane.add(btnKontzultak);
-		
-		// Boton atzera
-		
-		btnAtzera = new JButton("Atzera");
+		JButton btnAtzera = new JButton("Atzera");
 		btnAtzera.setBounds(73, 396, 84, 20);
 		contentPane.add(btnAtzera);
 		
-		// Boton irten
-		
-		btnIrten = new JButton("Irten");
+		JButton btnIrten = new JButton("Irten");
 		btnIrten.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 			}
@@ -104,6 +77,14 @@ public class MenuTrabajador extends JFrame {
 		table = new JTable();
 		table.setBounds(367, 127, 847, 480);
 		contentPane.add(table);
+		
+		JButton btnKontzultak = new JButton("Kontzultak");
+		btnKontzultak.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+			}
+		});
+		btnKontzultak.setBounds(103, 352, 121, 20);
+		contentPane.add(btnKontzultak);
 
 	}
 }

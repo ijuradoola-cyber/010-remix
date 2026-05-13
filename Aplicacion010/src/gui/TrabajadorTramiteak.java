@@ -17,6 +17,24 @@ public class TrabajadorTramiteak extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
+	
+	public JRadioButton radio
+
+	/**
+	 * Launch the application.
+	 */
+	public static void main(String[] args) {
+		EventQueue.invokeLater(new Runnable() {
+			public void run() {
+				try {
+					TrabajadorTramiteak frame = new TrabajadorTramiteak();
+					frame.setVisible(true);
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
+			}
+		});
+	}
 
 	/**
 	 * Create the frame.
@@ -30,7 +48,7 @@ public class TrabajadorTramiteak extends JFrame {
 		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
 		setContentPane(contentPane);
 		contentPane.setLayout(null);
-
+		
 		JButton btnTramiteak = new JButton("Tramiteak");
 		btnTramiteak.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -38,19 +56,19 @@ public class TrabajadorTramiteak extends JFrame {
 		});
 		btnTramiteak.setBounds(103, 201, 121, 20);
 		contentPane.add(btnTramiteak);
-
+		
 		JButton btnInformazioa = new JButton("Informazioa");
 		btnInformazioa.setBounds(103, 251, 121, 20);
 		contentPane.add(btnInformazioa);
-
+		
 		JButton btnBesteS = new JButton("Beste Sailak");
 		btnBesteS.setBounds(103, 302, 121, 20);
 		contentPane.add(btnBesteS);
-
+		
 		JButton btnAtzera = new JButton("Atzera");
 		btnAtzera.setBounds(73, 396, 84, 20);
 		contentPane.add(btnAtzera);
-
+		
 		JButton btnIrten = new JButton("Irten");
 		btnIrten.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -58,7 +76,7 @@ public class TrabajadorTramiteak extends JFrame {
 		});
 		btnIrten.setBounds(190, 396, 84, 20);
 		contentPane.add(btnIrten);
-
+		
 		JButton btnKontzultak = new JButton("Kontzultak");
 		btnKontzultak.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -66,7 +84,7 @@ public class TrabajadorTramiteak extends JFrame {
 		});
 		btnKontzultak.setBounds(103, 352, 121, 20);
 		contentPane.add(btnKontzultak);
-
+		
 		JPanel panelTramiteak = new JPanel();
 		panelTramiteak.setBounds(385, 0, 901, 713);
 		contentPane.add(panelTramiteak);
