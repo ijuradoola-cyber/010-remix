@@ -19,9 +19,9 @@ public class ControladorAdmin {
 				users.setVisible(true);
 				vista.dispose();
 			}
-			
+
 		});
-		
+
 		//Accion del boton Temas
 		this.vista.btnTem.addActionListener(new ActionListener() {
 
@@ -31,9 +31,22 @@ public class ControladorAdmin {
 				temas.setVisible(true);
 				vista.dispose();
 			}
-			
+
 		});
 
+		// Accion del boton Logout
+		if (this.vista.btnLogout != null) {
+			this.vista.btnLogout.addActionListener(new ActionListener() {
+
+				@Override
+				public void actionPerformed(ActionEvent e) {
+					VentanaLogin login = new VentanaLogin();
+					login.setVisible(true);
+					vista.dispose();
+				}
+
+			});
+		}
 	}
 
 }

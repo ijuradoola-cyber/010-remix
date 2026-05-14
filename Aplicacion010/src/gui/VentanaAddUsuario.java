@@ -1,51 +1,55 @@
 package gui;
 
+import java.awt.Color;
 import java.awt.EventQueue;
+import java.awt.Font;
 
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import controller.ControladorAddUsuario;
+import gui.style.CardPanel;
+import gui.style.IconFactory;
+import gui.style.ModernButton;
+import gui.style.ModernComboBox;
+import gui.style.ModernTextField;
+import gui.style.SidebarPanel;
+import gui.style.UIConstants;
 
-import java.awt.Color;
-import javax.swing.JButton;
-import java.awt.event.ActionListener;
-import java.awt.event.ActionEvent;
-import javax.swing.JLabel;
-import java.awt.Font;
-import javax.swing.SwingConstants;
-import javax.swing.JTextField;
 import javax.swing.JComboBox;
+import javax.swing.JTextField;
 
+/**
+ * Erabiltzaile berria gehitzeko leihoa.
+ *
+ * @author Iker Jurado & Unax Navarro
+ */
 public class VentanaAddUsuario extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	public JButton btnAdd = new JButton("Gehitu");
-	public JButton btnEzbt = new JButton("Ezabatu");
-	public JButton btnAld = new JButton("Aldatu");
-	public JButton btnLog = new JButton("Login");
-	public JButton btnAtz = new JButton("Atzera");
-	public JButton btnGorde = new JButton("Gorde");
-	public JTextField textNan = new JTextField();
-	public JTextField textIzena = new JTextField();
-	public JTextField textAbizenak = new JTextField();
-	public JTextField textPasahitza = new JTextField();
-	public JTextField textUsername = new JTextField();
-	public JTextField textTelefonoa = new JTextField();
-	public JTextField textHelbidea = new JTextField();
-	public JTextField textPosta = new JTextField();
-	public JComboBox comboBox = new JComboBox();
-	private JLabel lblIzena;
-	private JLabel lblNan;
-	private JLabel lblAbizenak;
-	private JLabel lblPasahitza;
-	private JLabel lblUsername;
-	private JLabel lblTelefonoa;
-	private JLabel lblHelbidea;
-	private JLabel lblPosta;
-	private JLabel lblRola;
+
+	public JButton btnAdd;
+	public JButton btnEzbt;
+	public JButton btnAld;
+	public JButton btnLog;
+	public JButton btnAtz;
+	public ModernButton btnGorde;
+
+	public JTextField textNan;
+	public JTextField textIzena;
+	public JTextField textAbizenak;
+	public JTextField textPasahitza;
+	public JTextField textUsername;
+	public JTextField textTelefonoa;
+	public JTextField textHelbidea;
+	public JTextField textPosta;
+	public JComboBox comboBox;
 
 	/**
 	 * Launch the application.
@@ -67,137 +71,154 @@ public class VentanaAddUsuario extends JFrame {
 	 * Create the frame.
 	 */
 	public VentanaAddUsuario() {
+		setTitle("010 Zerbitzua - Erabiltzailea Gehitu");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setBounds(100, 100, 1300, 750);
-		contentPane = new JPanel();
-		contentPane.setBackground(new Color(0, 128, 192));
-		contentPane.setBorder(new EmptyBorder(5, 5, 5, 5));
-		setContentPane(contentPane);
-		contentPane.setLayout(null);
-
+		setBounds(100, 100, UIConstants.WINDOW_W, UIConstants.WINDOW_H);
 		setResizable(false);
 		setLocationRelativeTo(null);
 
-		btnAdd.setBounds(10, 144, 185, 69);
-		contentPane.add(btnAdd);
+		contentPane = new JPanel();
+		contentPane.setBackground(UIConstants.BG_MAIN);
+		contentPane.setBorder(new EmptyBorder(0, 0, 0, 0));
+		contentPane.setLayout(null);
+		setContentPane(contentPane);
 
-		btnEzbt.setBounds(10, 223, 185, 69);
-		contentPane.add(btnEzbt);
+		// ── Alboko barra ────────────────────────────────────────
+		SidebarPanel sidebar = new SidebarPanel();
+		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
+		contentPane.add(sidebar);
 
-		btnAld.setBounds(10, 302, 185, 69);
-		contentPane.add(btnAld);
+		JLabel lblLogo = new JLabel("");
+		lblLogo.setIcon(new ImageIcon("images/logo_login.png"));
+		lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
+		lblLogo.setBounds(30, 15, 160, 55);
+		sidebar.add(lblLogo);
 
-		btnLog.setBounds(10, 381, 185, 69);
-		contentPane.add(btnLog);
+		JLabel lblSection = new JLabel("ERABILTZAILEAK");
+		lblSection.setFont(new Font("Segoe UI", Font.BOLD, 11));
+		lblSection.setForeground(new Color(120, 160, 190));
+		lblSection.setBounds(20, 90, 180, 16);
+		sidebar.add(lblSection);
 
-		btnAtz.setBounds(10, 460, 185, 69);
-		contentPane.add(btnAtz);
+		btnAdd = SidebarPanel.createNavButton("Gehitu", IconFactory.addIcon(16, Color.WHITE), true);
+		btnAdd.setBounds(0, 115, UIConstants.SIDEBAR_WIDTH, 44);
+		sidebar.add(btnAdd);
 
-		btnGorde.setBounds(808, 624, 120, 41);
-		contentPane.add(btnGorde);
+		btnEzbt = SidebarPanel.createNavButton("Ezabatu", IconFactory.deleteIcon(16, new Color(180, 200, 220)), false);
+		btnEzbt.setBounds(0, 162, UIConstants.SIDEBAR_WIDTH, 44);
+		sidebar.add(btnEzbt);
 
-		textIzena.setFont(new Font("Tahoma", Font.PLAIN, 22));
-		textIzena.setColumns(10);
-		textIzena.setBounds(606, 214, 192, 51);
-		contentPane.add(textIzena);
+		btnAld = SidebarPanel.createNavButton("Aldatu", IconFactory.editIcon(16, new Color(180, 200, 220)), false);
+		btnAld.setBounds(0, 209, UIConstants.SIDEBAR_WIDTH, 44);
+		sidebar.add(btnAld);
 
-		lblIzena = new JLabel("Izena");
-		lblIzena.setHorizontalAlignment(SwingConstants.CENTER);
-		lblIzena.setFont(new Font("Trebuchet MS", Font.BOLD, 24));
-		lblIzena.setBounds(507, 224, 89, 21);
-		contentPane.add(lblIzena);
+		btnLog = SidebarPanel.createNavButton("Saioa hasi", IconFactory.loginIcon(16, new Color(180, 200, 220)), false);
+		btnLog.setBounds(0, 295, UIConstants.SIDEBAR_WIDTH, 44);
+		sidebar.add(btnLog);
 
-		textNan.setFont(new Font("Tahoma", Font.PLAIN, 22));
-		textNan.setColumns(10);
-		textNan.setBounds(606, 110, 195, 51);
-		contentPane.add(textNan);
+		btnAtz = SidebarPanel.createNavButton("Atzera", IconFactory.backIcon(16, new Color(180, 200, 220)), false);
+		btnAtz.setBounds(0, 342, UIConstants.SIDEBAR_WIDTH, 44);
+		sidebar.add(btnAtz);
 
-		lblNan = new JLabel("NAN");
-		lblNan.setHorizontalAlignment(SwingConstants.CENTER);
-		lblNan.setFont(new Font("Trebuchet MS", Font.BOLD, 24));
-		lblNan.setBounds(507, 125, 89, 21);
-		contentPane.add(lblNan);
+		// ── Eduki nagusia ───────────────────────────────────────
+		int cx = UIConstants.SIDEBAR_WIDTH + 40;
 
-		textAbizenak.setFont(new Font("Tahoma", Font.PLAIN, 22));
-		textAbizenak.setColumns(10);
-		textAbizenak.setBounds(606, 315, 192, 51);
-		contentPane.add(textAbizenak);
+		JLabel lblTitle = new JLabel("Erabiltzaile berria gehitu");
+		lblTitle.setFont(UIConstants.TITLE);
+		lblTitle.setForeground(UIConstants.TEXT_PRIMARY);
+		lblTitle.setBounds(cx, 25, 500, 36);
+		contentPane.add(lblTitle);
 
-		lblAbizenak = new JLabel("Abizenak");
-		lblAbizenak.setHorizontalAlignment(SwingConstants.CENTER);
-		lblAbizenak.setFont(new Font("Trebuchet MS", Font.BOLD, 24));
-		lblAbizenak.setBounds(467, 325, 139, 21);
-		contentPane.add(lblAbizenak);
+		JLabel lblDesc = new JLabel("Bete beheko eremuak erabiltzaile berri bat sortzeko");
+		lblDesc.setFont(UIConstants.BODY);
+		lblDesc.setForeground(UIConstants.TEXT_SECONDARY);
+		lblDesc.setBounds(cx, 62, 600, 20);
+		contentPane.add(lblDesc);
 
-		textPasahitza.setFont(new Font("Tahoma", Font.PLAIN, 22));
-		textPasahitza.setColumns(10);
-		textPasahitza.setBounds(606, 500, 192, 51);
-		contentPane.add(textPasahitza);
+		// ── Formulario txartela ─────────────────────────────────
+		CardPanel formCard = new CardPanel();
+		formCard.setBounds(cx, 95, 990, 590);
+		contentPane.add(formCard);
 
-		lblPasahitza = new JLabel("Pasahitza");
-		lblPasahitza.setHorizontalAlignment(SwingConstants.CENTER);
-		lblPasahitza.setFont(new Font("Trebuchet MS", Font.BOLD, 24));
-		lblPasahitza.setBounds(467, 521, 139, 21);
-		contentPane.add(lblPasahitza);
+		int col1X = 30;
+		int col2X = 510;
+		int fieldW = 430;
+		int labelH = 18;
+		int fieldH = UIConstants.INPUT_HEIGHT;
+		int rowGap = 72;
+		int startY = 25;
 
-		textUsername.setFont(new Font("Tahoma", Font.PLAIN, 22));
-		textUsername.setColumns(10);
-		textUsername.setBounds(606, 412, 192, 51);
-		contentPane.add(textUsername);
+		// NAN
+		addFormField(formCard, "NAN / DNI", col1X, startY, fieldW, labelH, fieldH);
+		textNan = new ModernTextField("12345678A");
+		textNan.setBounds(col1X, startY + labelH + 6, fieldW, fieldH);
+		formCard.add(textNan);
 
-		lblUsername = new JLabel("Username");
-		lblUsername.setHorizontalAlignment(SwingConstants.CENTER);
-		lblUsername.setFont(new Font("Trebuchet MS", Font.BOLD, 24));
-		lblUsername.setBounds(467, 422, 139, 21);
-		contentPane.add(lblUsername);
+		// Izena
+		addFormField(formCard, "Izena", col1X, startY + rowGap, fieldW, labelH, fieldH);
+		textIzena = new ModernTextField("Izena");
+		textIzena.setBounds(col1X, startY + rowGap + labelH + 6, fieldW, fieldH);
+		formCard.add(textIzena);
 
-		lblTelefonoa = new JLabel("Telefonoa");
-		lblTelefonoa.setHorizontalAlignment(SwingConstants.CENTER);
-		lblTelefonoa.setFont(new Font("Trebuchet MS", Font.BOLD, 24));
-		lblTelefonoa.setBounds(863, 125, 139, 21);
-		contentPane.add(lblTelefonoa);
+		// Abizenak
+		addFormField(formCard, "Abizenak", col1X, startY + rowGap * 2, fieldW, labelH, fieldH);
+		textAbizenak = new ModernTextField("Abizenak");
+		textAbizenak.setBounds(col1X, startY + rowGap * 2 + labelH + 6, fieldW, fieldH);
+		formCard.add(textAbizenak);
 
-		textTelefonoa = new JTextField();
-		textTelefonoa.setFont(new Font("Tahoma", Font.PLAIN, 22));
-		textTelefonoa.setColumns(10);
-		textTelefonoa.setBounds(1012, 110, 195, 51);
-		contentPane.add(textTelefonoa);
-		textHelbidea.setFont(new Font("Tahoma", Font.PLAIN, 22));
+		// Username
+		addFormField(formCard, "Erabiltzaile izena", col1X, startY + rowGap * 3, fieldW, labelH, fieldH);
+		textUsername = new ModernTextField("username");
+		textUsername.setBounds(col1X, startY + rowGap * 3 + labelH + 6, fieldW, fieldH);
+		formCard.add(textUsername);
 
-		textHelbidea.setColumns(10);
-		textHelbidea.setBounds(1012, 214, 192, 51);
-		contentPane.add(textHelbidea);
+		// Pasahitza
+		addFormField(formCard, "Pasahitza", col1X, startY + rowGap * 4, fieldW, labelH, fieldH);
+		textPasahitza = new ModernTextField("********");
+		textPasahitza.setBounds(col1X, startY + rowGap * 4 + labelH + 6, fieldW, fieldH);
+		formCard.add(textPasahitza);
 
-		lblHelbidea = new JLabel("Helbidea");
-		lblHelbidea.setHorizontalAlignment(SwingConstants.CENTER);
-		lblHelbidea.setFont(new Font("Trebuchet MS", Font.BOLD, 24));
-		lblHelbidea.setBounds(881, 224, 121, 21);
-		contentPane.add(lblHelbidea);
-		textPosta.setFont(new Font("Tahoma", Font.PLAIN, 22));
+		// Telefonoa
+		addFormField(formCard, "Telefonoa", col2X, startY, fieldW, labelH, fieldH);
+		textTelefonoa = new ModernTextField("600 000 000");
+		textTelefonoa.setBounds(col2X, startY + labelH + 6, fieldW, fieldH);
+		formCard.add(textTelefonoa);
 
-		textPosta.setColumns(10);
-		textPosta.setBounds(1012, 320, 192, 51);
-		contentPane.add(textPosta);
+		// Helbidea
+		addFormField(formCard, "Helbidea", col2X, startY + rowGap, fieldW, labelH, fieldH);
+		textHelbidea = new ModernTextField("Kalea, Zk.");
+		textHelbidea.setBounds(col2X, startY + rowGap + labelH + 6, fieldW, fieldH);
+		formCard.add(textHelbidea);
 
-		lblPosta = new JLabel("Posta");
-		lblPosta.setHorizontalAlignment(SwingConstants.CENTER);
-		lblPosta.setFont(new Font("Trebuchet MS", Font.BOLD, 24));
-		lblPosta.setBounds(897, 330, 89, 21);
-		contentPane.add(lblPosta);
+		// Posta
+		addFormField(formCard, "Posta elektronikoa", col2X, startY + rowGap * 2, fieldW, labelH, fieldH);
+		textPosta = new ModernTextField("erabiltzailea@email.com");
+		textPosta.setBounds(col2X, startY + rowGap * 2 + labelH + 6, fieldW, fieldH);
+		formCard.add(textPosta);
 
-		lblRola = new JLabel("Rola");
-		lblRola.setHorizontalAlignment(SwingConstants.CENTER);
-		lblRola.setFont(new Font("Trebuchet MS", Font.BOLD, 24));
-		lblRola.setBounds(917, 411, 69, 21);
-		contentPane.add(lblRola);
-
-		comboBox.setFont(new Font("Tahoma", Font.PLAIN, 22));
-		comboBox.setBounds(1012, 407, 192, 51);
+		// Rola
+		addFormField(formCard, "Rola", col2X, startY + rowGap * 3, fieldW, labelH, fieldH);
+		comboBox = new ModernComboBox();
 		comboBox.addItem("Erabiltzailea");
 		comboBox.addItem("Admin");
-		contentPane.add(comboBox);
+		comboBox.setBounds(col2X, startY + rowGap * 3 + labelH + 6, fieldW, fieldH);
+		formCard.add(comboBox);
+
+		// Gorde botoia
+		btnGorde = new ModernButton("Gorde", UIConstants.SUCCESS, UIConstants.SUCCESS_HOVER);
+		btnGorde.setIconLeft(IconFactory.saveIcon(16, Color.WHITE));
+		btnGorde.setFont(new Font("Segoe UI", Font.BOLD, 15));
+		btnGorde.setBounds(col2X + fieldW - 200, 510, 200, 50);
+		formCard.add(btnGorde);
 
 		new ControladorAddUsuario(this);
 	}
 
+	private void addFormField(JPanel parent, String label, int x, int y, int w, int labelH, int fieldH) {
+		JLabel lbl = new JLabel(label);
+		lbl.setFont(UIConstants.LABEL_FONT);
+		lbl.setForeground(UIConstants.TEXT_SECONDARY);
+		lbl.setBounds(x, y, w, labelH);
+		parent.add(lbl);
+	}
 }
