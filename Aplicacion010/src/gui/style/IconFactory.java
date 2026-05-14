@@ -255,4 +255,96 @@ public class IconFactory {
 		g2.dispose();
 		return new ImageIcon(img);
 	}
+
+	// ── Dokumentua / Tramitea (orria ikonoa) ────────────────────
+	public static ImageIcon documentIcon(int size, Color color) {
+		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g2 = createGraphics(img);
+		g2.setColor(color);
+		g2.setStroke(new BasicStroke(size / 12f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		float s = size / 24f;
+		GeneralPath doc = new GeneralPath();
+		doc.moveTo(6 * s, 2 * s);
+		doc.lineTo(14 * s, 2 * s);
+		doc.lineTo(19 * s, 7 * s);
+		doc.lineTo(19 * s, 22 * s);
+		doc.lineTo(6 * s, 22 * s);
+		doc.closePath();
+		g2.draw(doc);
+		g2.draw(new Line2D.Float(14 * s, 2 * s, 14 * s, 7 * s));
+		g2.draw(new Line2D.Float(14 * s, 7 * s, 19 * s, 7 * s));
+		g2.draw(new Line2D.Float(9 * s, 12 * s, 16 * s, 12 * s));
+		g2.draw(new Line2D.Float(9 * s, 16 * s, 16 * s, 16 * s));
+		g2.dispose();
+		return new ImageIcon(img);
+	}
+
+	// ── Informazioa (i zirkulua) ────────────────────────────────
+	public static ImageIcon infoIcon(int size, Color color) {
+		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g2 = createGraphics(img);
+		g2.setColor(color);
+		g2.setStroke(new BasicStroke(size / 12f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		float s = size / 24f;
+		g2.draw(new Ellipse2D.Float(2 * s, 2 * s, 20 * s, 20 * s));
+		g2.fill(new Ellipse2D.Float(10.5f * s, 6 * s, 3 * s, 3 * s));
+		g2.draw(new Line2D.Float(12 * s, 11 * s, 12 * s, 18 * s));
+		g2.draw(new Line2D.Float(9 * s, 18 * s, 15 * s, 18 * s));
+		g2.dispose();
+		return new ImageIcon(img);
+	}
+
+	// ── Eraikina / Sailak (building ikonoa) ─────────────────────
+	public static ImageIcon buildingIcon(int size, Color color) {
+		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g2 = createGraphics(img);
+		g2.setColor(color);
+		g2.setStroke(new BasicStroke(size / 12f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		float s = size / 24f;
+		g2.draw(new java.awt.geom.Rectangle2D.Float(4 * s, 4 * s, 16 * s, 18 * s));
+		g2.draw(new Line2D.Float(4 * s, 22 * s, 20 * s, 22 * s));
+		g2.fill(new java.awt.geom.Rectangle2D.Float(7 * s, 7 * s, 3 * s, 3 * s));
+		g2.fill(new java.awt.geom.Rectangle2D.Float(14 * s, 7 * s, 3 * s, 3 * s));
+		g2.fill(new java.awt.geom.Rectangle2D.Float(7 * s, 13 * s, 3 * s, 3 * s));
+		g2.fill(new java.awt.geom.Rectangle2D.Float(14 * s, 13 * s, 3 * s, 3 * s));
+		g2.draw(new java.awt.geom.Rectangle2D.Float(10 * s, 17 * s, 4 * s, 5 * s));
+		g2.dispose();
+		return new ImageIcon(img);
+	}
+
+	// ── Zerrenda / Kontzultak (list ikonoa) ─────────────────────
+	public static ImageIcon listIcon(int size, Color color) {
+		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g2 = createGraphics(img);
+		g2.setColor(color);
+		g2.setStroke(new BasicStroke(size / 12f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		float s = size / 24f;
+		float[] rows = {5, 10, 15, 20};
+		for (float ry : rows) {
+			g2.fill(new Ellipse2D.Float(4 * s, ry * s - 1.2f * s, 2.4f * s, 2.4f * s));
+			g2.draw(new Line2D.Float(9 * s, ry * s, 20 * s, ry * s));
+		}
+		g2.dispose();
+		return new ImageIcon(img);
+	}
+
+	// ── Iragazkia / Filtroa (funnel ikonoa) ─────────────────────
+	public static ImageIcon filterIcon(int size, Color color) {
+		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+		Graphics2D g2 = createGraphics(img);
+		g2.setColor(color);
+		g2.setStroke(new BasicStroke(size / 12f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+		float s = size / 24f;
+		GeneralPath funnel = new GeneralPath();
+		funnel.moveTo(3 * s, 4 * s);
+		funnel.lineTo(21 * s, 4 * s);
+		funnel.lineTo(14 * s, 12 * s);
+		funnel.lineTo(14 * s, 19 * s);
+		funnel.lineTo(10 * s, 21 * s);
+		funnel.lineTo(10 * s, 12 * s);
+		funnel.closePath();
+		g2.draw(funnel);
+		g2.dispose();
+		return new ImageIcon(img);
+	}
 }

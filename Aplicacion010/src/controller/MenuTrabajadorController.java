@@ -6,89 +6,103 @@ import java.awt.event.ActionListener;
 import dao.ConsultaDAO;
 import dao.TemaDAO;
 import gui.MenuTrabajador;
+import gui.TrabajadorTramiteak;
+import gui.TrabajadorInformazioa;
+import gui.TrabajadorBesteSailak;
+import gui.TrabajadorKontzultak;
 import model.Usuario;
 import view.VentanaLogin;
 
 public class MenuTrabajadorController implements ActionListener {
-	
+
 	private MenuTrabajador vt;
 	private ConsultaDAO daoCons;
 	private TemaDAO daoTema;
-	
+	private Usuario usuarioLogeado;
+
 	public MenuTrabajadorController(MenuTrabajador ventana, Usuario usuarioLogeado) {
-		
-		this.vt = new MenuTrabajador();
+
+		this.vt = ventana;
 		this.daoCons = new ConsultaDAO();
 		this.daoTema = new TemaDAO();
-		
+		this.usuarioLogeado = usuarioLogeado;
+
 		// Asociacion botones a ActionListener
-		
+
 		this.vt.btnTramiteak.addActionListener(this);
 		this.vt.btnInformazioa.addActionListener(this);
 		this.vt.btnBesteS.addActionListener(this);
 		this.vt.btnKontzultak.addActionListener(this);
 		this.vt.btnAtzera.addActionListener(this);
 		this.vt.btnIrten.addActionListener(this);
-		
+
 		this.vt.setVisible(true);
-		
+
 	}
-	
+
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		
+
 		// Boton tramiteak
-		
+
 		if (e.getSource() == vt.btnTramiteak) {
-			
-			
-			
-		}
-		
-		// Boton informazioa
-		
-		if (e.getSource() == vt.btnInformazioa) {
-			
-			
-			
-		}
-		
-		// Boton beste sailak
-		
-		if (e.getSource() == vt.btnBesteS) {
-			
-			
-			
-		}
-		
-		// Boton kontzultak
-		
-		if (e.getSource() == vt.btnKontzultak) {
-			
-			
-			
-		}
-		
-		// Boton atzera
-		
-		if (e.getSource() == vt.btnAtzera) {
-			
-			VentanaLogin ventanaLogin = new VentanaLogin();
-			
-			new LoginController(ventanaLogin);
-			
+
+			TrabajadorTramiteak tramiteak = new TrabajadorTramiteak();
+			new TrabajadorViewController(tramiteak, usuarioLogeado);
 			vt.dispose();
-			
+
 		}
-		
+
+		// Boton informazioa
+
+		if (e.getSource() == vt.btnInformazioa) {
+
+			TrabajadorInformazioa info = new TrabajadorInformazioa();
+			new TrabajadorViewController(info, usuarioLogeado);
+			vt.dispose();
+
+		}
+
+		// Boton beste sailak
+
+		if (e.getSource() == vt.btnBesteS) {
+
+			TrabajadorBesteSailak sailak = new TrabajadorBesteSailak();
+			new TrabajadorViewController(sailak, usuarioLogeado);
+			vt.dispose();
+
+		}
+
+		// Boton kontzultak
+
+		if (e.getSource() == vt.btnKontzultak) {
+
+			TrabajadorKontzultak kontzultak = new TrabajadorKontzultak();
+			new TrabajadorViewController(kontzultak, usuarioLogeado);
+			vt.dispose();
+
+		}
+
+		// Boton atzera
+
+		if (e.getSource() == vt.btnAtzera) {
+
+			VentanaLogin ventanaLogin = new VentanaLogin();
+
+			new LoginController(ventanaLogin);
+
+			vt.dispose();
+
+		}
+
 		// Boton irten
-		
+
 		if (e.getSource() == vt.btnIrten) {
-			
+
 			System.exit(0);
-			
+
 		}
-		
+
 	}
 
 }
