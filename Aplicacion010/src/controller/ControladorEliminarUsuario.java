@@ -2,7 +2,7 @@ package controller;
 
 import java.awt.event.*;
 import gui.*;
-import model.*;
+import view.VentanaLogin;
 import dao.*;
 
 public class ControladorEliminarUsuario {
@@ -55,8 +55,8 @@ public class ControladorEliminarUsuario {
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				VentanaLogin log = new VentanaLogin();
-				log.setVisible(true);
+				VentanaLogin login = new VentanaLogin();
+				new LoginController(login);
 				vista.dispose();
 			}
 

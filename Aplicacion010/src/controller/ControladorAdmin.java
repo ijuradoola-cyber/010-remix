@@ -2,6 +2,7 @@ package controller;
 
 import java.awt.event.*;
 import gui.*;
+import view.VentanaLogin;
 
 public class ControladorAdmin {
 
@@ -22,7 +23,7 @@ public class ControladorAdmin {
 
 		});
 
-		//Accion del boton Temas
+		// Accion del boton Temas
 		this.vista.btnTem.addActionListener(new ActionListener() {
 
 			@Override
@@ -41,7 +42,7 @@ public class ControladorAdmin {
 				@Override
 				public void actionPerformed(ActionEvent e) {
 					VentanaLogin login = new VentanaLogin();
-					login.setVisible(true);
+					new LoginController(login);
 					vista.dispose();
 				}
 

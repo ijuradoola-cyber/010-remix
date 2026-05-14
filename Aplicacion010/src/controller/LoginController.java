@@ -35,7 +35,7 @@ public class LoginController implements ActionListener {
 		if (e.getSource() == ventanaLogin.btnOnartu) {
 
 			String usu = ventanaLogin.jErabiltzaile.getText();
-			String passwd = ventanaLogin.jPasswd.getText();
+			String passwd = new String(ventanaLogin.jPasswd.getPassword());
 
 			Usuario usuarioLogeado = daoUsu.comprobarLogin(usu, passwd);
 
@@ -44,7 +44,7 @@ public class LoginController implements ActionListener {
 				// Comprobacion de tipo de usuario
 				if (usuarioLogeado.getRol() == 0) {
 
-					Admin ventanaAdmin = new Admin();
+					VentanaAdmin ventanaAdmin = new VentanaAdmin();
 
 					ventanaAdmin.setVisible(true);
 

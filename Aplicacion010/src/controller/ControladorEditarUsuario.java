@@ -2,6 +2,7 @@ package controller;
 
 import java.awt.event.*;
 import gui.*;
+import view.VentanaLogin;
 import model.*;
 import dao.*;
 
@@ -55,8 +56,8 @@ public class ControladorEditarUsuario {
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				VentanaLogin log = new VentanaLogin();
-				log.setVisible(true);
+				VentanaLogin login = new VentanaLogin();
+				new LoginController(login);
 				vista.dispose();
 			}
 
@@ -101,7 +102,7 @@ public class ControladorEditarUsuario {
 
 		item = vista.comboBox.getSelectedItem().toString();
 
-		if (item == "Admin") {
+		if (item.equals("Admin")) {
 			rol = 0;
 		} else {
 			rol = 1;

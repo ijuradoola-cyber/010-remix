@@ -2,6 +2,7 @@ package controller;
 
 import java.awt.event.*;
 import gui.*;
+import view.VentanaLogin;
 
 public class ControladorAdminUsuarios {
 
@@ -51,8 +52,8 @@ public class ControladorAdminUsuarios {
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				VentanaLogin log = new VentanaLogin();
-				log.setVisible(true);
+				VentanaLogin login = new VentanaLogin();
+				new LoginController(login);
 				vista.dispose();
 			}
 
