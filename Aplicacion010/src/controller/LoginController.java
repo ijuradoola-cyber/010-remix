@@ -41,8 +41,6 @@ public class LoginController implements ActionListener {
 
 			if (usuarioLogeado != null) {
 
-				System.out.println("Usuario " + usu + " ha ingreso al sistema.");
-
 				// Comprobacion de tipo de usuario
 				if (usuarioLogeado.getRol() == 0) {
 
@@ -56,7 +54,7 @@ public class LoginController implements ActionListener {
 
 					MenuTrabajador ventanaTrabajador = new MenuTrabajador();
 
-					ventanaTrabajador.setVisible(true);
+					new MenuTrabajadorController(ventanaTrabajador, usuarioLogeado);
 
 					ventanaLogin.dispose();
 
