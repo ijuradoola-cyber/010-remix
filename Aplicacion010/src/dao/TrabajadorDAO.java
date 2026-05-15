@@ -8,8 +8,23 @@ import java.util.ArrayList;
 
 import model.Trabajador;
 
+/**
+ * Clase para la gestión de los trabajadores del sistema. Permite visualizar
+ * todos los trabajadores del sistema.
+ * 
+ * @author Iker
+ * @version 1.0
+ * @since 15-05-2026
+ */
 public class TrabajadorDAO {
 
+	/**
+	 * Método que realiza una consulta a la base de datos, recoge todos los
+	 * trabajadores del sistema en forma de ArrayList y los devuelve.
+	 * 
+	 * @return ArrayList que contiene todos los trabajadores.
+	 * @throws SQLException si no se consiguió ejecutar la consulta select.
+	 */
 	public ArrayList<Trabajador> getTrabajadores() {
 
 		ArrayList<Trabajador> lista = new ArrayList<>();
@@ -18,7 +33,7 @@ public class TrabajadorDAO {
 
 		try (Connection con = Conexion.getConexion();
 				PreparedStatement ps = con.prepareStatement(sql);
-				ResultSet rs = ps.executeQuery(sql)) {
+				ResultSet rs = ps.executeQuery()) {
 
 			while (rs.next()) {
 

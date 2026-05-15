@@ -8,8 +8,23 @@ import java.util.ArrayList;
 
 import model.Administrador;
 
+/**
+ * Clase para la gestión de los administradores del sistema. Permite visualizar
+ * todos los administradores del sistema.
+ * 
+ * @author Iker
+ * @version 1.0
+ * @since 15-05-2026
+ */
 public class AdministradorDAO {
 
+	/**
+	 * Método que realiza una consulta a la base de datos, recoge todos los
+	 * administradores del sistema en forma de ArrayList y los devuelve.
+	 * 
+	 * @return ArrayList que contiene todos los administradores.
+	 * @throws SQLException si no se consiguió ejecutar la consulta select.
+	 */
 	public ArrayList<Administrador> getAdministradores() {
 
 		ArrayList<Administrador> lista = new ArrayList<>();
@@ -18,7 +33,7 @@ public class AdministradorDAO {
 
 		try (Connection con = Conexion.getConexion();
 				PreparedStatement ps = con.prepareStatement(sql);
-				ResultSet rs = ps.executeQuery(sql)) {
+				ResultSet rs = ps.executeQuery()) {
 
 			while (rs.next()) {
 

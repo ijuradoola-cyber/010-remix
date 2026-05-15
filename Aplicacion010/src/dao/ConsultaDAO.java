@@ -12,18 +12,39 @@ import java.util.ArrayList;
 import model.Consulta;
 import model.Usuario;
 
+/**
+ * Clase para administrar las consultas del sistema.
+ * 
+ * Permite:
+ * <ul>
+ * <li>Recibir las consultas.</li>
+ * <li>Crear consultas.</li>
+ * </ul>
+ * 
+ * @author Unax
+ * @version 1.0
+ * @since 15-05-2026
+ */
 public class ConsultaDAO {
 
+	/**
+	 * Método permite obtener todas las consultas. Realiza una consulta a la base de
+	 * datos, recoge todas las consultas con el nombre del tema y su departamento en
+	 * forma de ArrayList y los devuelve.
+	 * 
+	 * @return ArrayList que contiene todas las consultas.
+	 * @throws SQLException si no se consiguió ejecutar la consulta select.
+	 */
 	public ArrayList<Consulta> getConsultas() {
 
 		ArrayList<Consulta> lista = new ArrayList<>();
 
-		String sql = "SELECT c.cod_consulta, c.idioma, c.fecha, c.dni_usuario, t.*" + "FROM consultas c "
+		String sql = "SELECT c.cod_consulta, c.idioma, c.fecha, c.dni_usuario, t.* FROM consultas c "
 				+ "INNER JOIN temas t ON t.cod_tema = c.cod_tema";
 
 		try (Connection con = Conexion.getConexion();
 				PreparedStatement ps = con.prepareStatement(sql);
-				ResultSet rs = ps.executeQuery(sql)) {
+				ResultSet rs = ps.executeQuery()) {
 
 			while (rs.next()) {
 
@@ -51,8 +72,18 @@ public class ConsultaDAO {
 
 	}
 
+	/**
+	 * Metodo que permite insertar una consulta (de una llamada) en la tabla
+	 * consulta de la base de datos. Prepara una consulta (a la base de datos),
+	 * introduce la información de la consulta (de llamada) a insertar y ejecuta la
+	 * consulta (a la base de datos). Imprime la consulta en un fichero.
+	 * 
+	 * @param c Objeto consulta (de llamada) del que se obtendrá la información
+	 *          requerida para realizar la consulta a la base de datos.
+	 * @throws SQLException si no se consiguió ejecutar la consulta insert.
+	 */
 	public void crearConsulta(Consulta c) {
-		boolean yets = true;
+		boolean yes = true;
 
 		String sql = "INSERT INTO consultas VALUES (?,?,?,?,?)";
 
@@ -67,12 +98,12 @@ public class ConsultaDAO {
 			ps.executeUpdate();
 
 		} catch (SQLException e) {
-			yets = false;
+			yes = false;
 			System.out.println("Error en el metodo crearConsulta(consulta): " + e.getMessage());
 
 		}
 
-		if (yets) {
+		if (yes) {
 			String insert = "INSERT INTO consultas VALUES ('" + c.getCodConsulta() + "','" + c.getIdioma() + "','"
 					+ c.getFecha() + "','" + c.getDniUsuario() + "','" + c.getCodTema() + "');";
 
@@ -81,9 +112,18 @@ public class ConsultaDAO {
 
 	}
 
+	/**
+	 * Método que permite escribir las consultas realizadas a la base de datos en un
+	 * fichero (historial_Inserts.txt sin sobreescribirlo (solo se utiliza para
+	 * inserts).
+	 * 
+	 * @param insert String que contiene la consulta insert que se realizó a la base
+	 *               de datos.
+	 * @throws IOException si no se pudo escribir el fichero.
+	 */
 	public void escribirInsert(String insert) {
 		try {
-			BufferedWriter bw = new BufferedWriter(new FileWriter("historial_Inserts.txt", true));
+			BufferedWriter bw = new BufferedWriter(new FileWriter("inserts/historial_Inserts.txt", true));
 			bw.write(insert + "\n");
 			bw.flush();
 			bw.close();

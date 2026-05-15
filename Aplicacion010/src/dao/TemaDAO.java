@@ -6,8 +6,32 @@ import java.util.ArrayList;
 
 import model.Tema;
 
+/**
+ * Clase para administrar los temas del sistema.
+ * 
+ * Permite:
+ * <ul>
+ * <li>Recibir los nombres y tipos de temas.</li>
+ * <li>Crear temas.</li>
+ * <li>Eliminar temas.</li>
+ * <li>Modificar temas.</li>
+ * <li>Recopilar los inserts</li>
+ * </ul>
+ * 
+ * @author Unax
+ * @version 1.0
+ * @since 15-05-2026
+ */
 public class TemaDAO {
 
+	/**
+	 * Método que permite obtener todos los temas. Realiza una consulta a la base de
+	 * datos, recoge todos los temas con sus nombres y tipos en forma de ArrayList y
+	 * los devuelve.
+	 * 
+	 * @return ArrayList que contiene todos los temas.
+	 * @throws SQLException si no se consiguió ejecutar la consulta select.
+	 */
 	public ArrayList<Tema> getTemas() {
 
 		ArrayList<Tema> lista = new ArrayList<>();
@@ -16,7 +40,7 @@ public class TemaDAO {
 
 		try (Connection con = Conexion.getConexion();
 				PreparedStatement ps = con.prepareStatement(sql);
-				ResultSet rs = ps.executeQuery(sql)) {
+				ResultSet rs = ps.executeQuery()) {
 
 			while (rs.next()) {
 
@@ -39,8 +63,17 @@ public class TemaDAO {
 
 	}
 
+	/**
+	 * Metodo que permite insertar un tema en la base de datos. Prepara una
+	 * consulta, introduce la información del tema a insertar y ejecuta la consulta.
+	 * Imprime la consulta en un fichero.
+	 * 
+	 * @param t Objeto tema del que se obtendrá la información requerida para
+	 *          realizar la consulta.
+	 * @throws SQLException si no se consiguió ejecutar la consulta insert.
+	 */
 	public void crearTema(Tema t) {
-		boolean yets = true;
+		boolean yes = true;
 
 		String sql = "INSERT INTO temas VALUES (?,?,?)";
 
@@ -53,12 +86,12 @@ public class TemaDAO {
 			ps.executeUpdate();
 
 		} catch (SQLException e) {
-			yets = false;
+			yes = false;
 			System.out.println("Error en el metodo crearTema(tema): " + e.getMessage());
 
 		}
 
-		if (yets) {
+		if (yes) {
 			String insert = "INSERT INTO temas VALUES ('" + t.getCodTema() + "','" + t.getNombre() + "','" + t.getTipo()
 					+ "')";
 
@@ -66,6 +99,13 @@ public class TemaDAO {
 		}
 	}
 
+	/**
+	 * Método que permite eliminar un tema en la base de datos. Prepara una
+	 * consulta, introduce el nombre del tema a eliminar y ejecuta la consulta.
+	 * 
+	 * @param name Nombre del tema a eliminar.
+	 * @throws SQLException si no se consiguió ejecutar la consulta delete.
+	 */
 	public void eliminarTema(String name) {
 
 		String sql = "DELETE FROM temas WHERE nombre = ?";
@@ -84,6 +124,14 @@ public class TemaDAO {
 
 	}
 
+	/**
+	 * Método que permite actualizar el nombre de un tema. Prepara una consulta, la
+	 * introduce el nombre nuevo y el actual y ejecuta la consulta.
+	 * 
+	 * @param datos Array de Strings que contiene el nuevo nombre y el nombre por el
+	 *              que se buscará el tema.
+	 * @throws SQLException si no se consiguió ejecutar la consulta update.
+	 */
 	public void modificarTema(String[] datos) {
 
 		String sql = "UPDATE temas SET nombre =? WHERE nombre=?;";
@@ -101,9 +149,18 @@ public class TemaDAO {
 
 	}
 
+	/**
+	 * Método que permite escribir las consultas realizadas a la base de datos en un
+	 * fichero (historial_Inserts.txt) sin sobreescribirlo (solo se utiliza para
+	 * inserts).
+	 * 
+	 * @param insert String que contiene la consulta insert que se realizó a la base
+	 *               de datos.
+	 * @throws IOException si no se pudo escribir el fichero.
+	 */
 	public void escribirInsert(String insert) {
 		try {
-			BufferedWriter bw = new BufferedWriter(new FileWriter("historial_Inserts.txt", true));
+			BufferedWriter bw = new BufferedWriter(new FileWriter("inserts/historial_Inserts.txt", true));
 			bw.write(insert + "\n");
 			bw.flush();
 			bw.close();
