@@ -156,12 +156,13 @@ public class TrabajadorKontzultak extends JFrame {
 		int fGap = 20;
 
 		addFilterLabel(filterCard, "Urtea", 20, fY1);
-		textUrtea = new ModernTextField("2025");
+		textUrtea = new ModernTextField("2026");
 		textUrtea.setBounds(20, fY1 + 20, fFieldW, 38);
 		filterCard.add(textUrtea);
 
 		addFilterLabel(filterCard, "Hilea", 20 + fFieldW + fGap, fY1);
 		cbHilea = new ModernComboBox();
+		cbHilea.addItem("-");
 		cbHilea.addItem("Urtarrila");
 		cbHilea.addItem("Otsaila");
 		cbHilea.addItem("Martxoa");
@@ -179,6 +180,7 @@ public class TrabajadorKontzultak extends JFrame {
 
 		addFilterLabel(filterCard, "Hizkuntza", 20 + (fFieldW + fGap) * 2, fY1);
 		cbHizkuntza = new ModernComboBox();
+		cbHizkuntza.addItem("-");
 		cbHizkuntza.addItem("Euskera");
 		cbHizkuntza.addItem("Gaztelera");
 		cbHizkuntza.setBounds(20 + (fFieldW + fGap) * 2, fY1 + 20, fFieldW, 38);
@@ -189,6 +191,7 @@ public class TrabajadorKontzultak extends JFrame {
 
 		addFilterLabel(filterCard, "Gaia", 20, fY2);
 		cbGaia = new ModernComboBox();
+		cbGaia.addItem("-");
 		cbGaia.addItem("Tramitea");
 		cbGaia.addItem("Informazioa");
 		cbGaia.addItem("Beste Saila");

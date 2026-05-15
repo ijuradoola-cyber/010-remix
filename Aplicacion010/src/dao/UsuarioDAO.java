@@ -218,8 +218,6 @@ public class UsuarioDAO {
 	        		
 	        	}
 	        	
-	        	System.out.println(u.toString());
-	        	
 	        }
 			
 		}
@@ -271,7 +269,7 @@ public class UsuarioDAO {
         if (!file.exists()) {
 
             System.out.println("No existe el fichero de backup.");
-            return listaUsu; // Se envia el ArrayList vacio para que la tabla se muestre sin valores y no de error al poner null
+            return listaUsu; // Se envia el ArrayList vacio para que no de error al poner null
             
         }
 
