@@ -20,11 +20,6 @@ import gui.style.UIConstants;
 
 import javax.swing.JButton;
 
-/**
- * Erabiltzaileen kudeaketa leihoa - Alboko barra nabigazioarekin.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class VentanaAdminUsuarios extends JFrame {
 
 	private static final long serialVersionUID = 1L;

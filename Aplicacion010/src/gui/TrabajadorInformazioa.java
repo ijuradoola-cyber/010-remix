@@ -18,11 +18,6 @@ import gui.style.UIConstants;
 
 import java.awt.GridLayout;
 
-/**
- * Langilearen informazioa leihoa.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class TrabajadorInformazioa extends JFrame {
 
 	private static final long serialVersionUID = 1L;

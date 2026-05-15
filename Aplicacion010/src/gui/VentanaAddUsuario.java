@@ -24,11 +24,6 @@ import gui.style.UIConstants;
 import javax.swing.JComboBox;
 import javax.swing.JTextField;
 
-/**
- * Erabiltzaile berria gehitzeko leihoa.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class VentanaAddUsuario extends JFrame {
 
 	private static final long serialVersionUID = 1L;

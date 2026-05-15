@@ -23,11 +23,6 @@ import gui.style.ModernTextField;
 import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
-/**
- * Erabiltzailea editatzeko leihoa.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class VentanaEditarUsuario extends JFrame {
 
 	private static final long serialVersionUID = 1L;

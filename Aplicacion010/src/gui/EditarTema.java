@@ -23,11 +23,6 @@ import gui.style.ModernTextField;
 import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
-/**
- * Gaia editatzeko leihoa.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class EditarTema extends JFrame implements ActionListener {
 
 	private static final long serialVersionUID = 1L;

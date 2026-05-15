@@ -21,11 +21,6 @@ import gui.style.ModernTextField;
 import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
-/**
- * Erabiltzailea ezabatzeko leihoa.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class VentanaEliminarUsuario extends JFrame {
 
 	private static final long serialVersionUID = 1L;

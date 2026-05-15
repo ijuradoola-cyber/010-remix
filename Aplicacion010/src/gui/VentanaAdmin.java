@@ -25,11 +25,6 @@ import gui.style.ModernButton;
 import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
-/**
- * Admin panel nagusia - Dashboard diseinu modernoarekin.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class VentanaAdmin extends JFrame {
 
 	private static final long serialVersionUID = 1L;

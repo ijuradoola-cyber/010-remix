@@ -25,11 +25,6 @@ import gui.style.ModernTextField;
 import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
-/**
- * Langilearen kontsultak leihoa - Iragazkiekin eta taula batekin.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class TrabajadorKontzultak extends JFrame {
 
 	private static final long serialVersionUID = 1L;

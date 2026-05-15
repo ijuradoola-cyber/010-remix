@@ -26,11 +26,6 @@ import gui.style.UIConstants;
 import javax.swing.JComboBox;
 import javax.swing.JButton;
 
-/**
- * Gai berria gehitzeko leihoa.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class AddTema extends JFrame implements ActionListener {
 
 	private static final long serialVersionUID = 1L;

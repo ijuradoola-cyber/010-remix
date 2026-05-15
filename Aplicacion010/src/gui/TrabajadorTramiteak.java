@@ -21,11 +21,6 @@ import gui.style.UIConstants;
 
 import java.awt.GridLayout;
 
-/**
- * Langilearen tramiteak leihoa.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class TrabajadorTramiteak extends JFrame {
 
 	private static final long serialVersionUID = 1L;

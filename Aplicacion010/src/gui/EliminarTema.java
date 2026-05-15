@@ -23,11 +23,6 @@ import gui.style.ModernTextField;
 import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
-/**
- * Gaia ezabatzeko leihoa.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class EliminarTema extends JFrame implements ActionListener {
 
 	private static final long serialVersionUID = 1L;

@@ -18,11 +18,6 @@ import gui.style.ModernButton;
 import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
-/**
- * Gaien kudeaketa leihoa (Admin Temas).
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class AdminTemas extends JFrame {
 
 	private static final long serialVersionUID = 1L;

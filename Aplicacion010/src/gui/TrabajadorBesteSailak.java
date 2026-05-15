@@ -18,11 +18,6 @@ import gui.style.UIConstants;
 
 import java.awt.GridLayout;
 
-/**
- * Langilearen beste sailak leihoa.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class TrabajadorBesteSailak extends JFrame {
 
 	private static final long serialVersionUID = 1L;
