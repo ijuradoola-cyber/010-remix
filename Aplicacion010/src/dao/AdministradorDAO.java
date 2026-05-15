@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import model.Administrador;
 
 /**
- * Clase para la gestión de los administradores del sistema. Permite visualizar
- * todos los administradores del sistema.
+ * Clase para la gestión de los administradores de la base de datos. Permite
+ * visualizar todos los administradores del sistema.
  * 
  * @author Iker
  * @version 1.0

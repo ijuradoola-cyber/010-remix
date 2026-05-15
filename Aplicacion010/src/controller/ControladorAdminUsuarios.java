@@ -4,10 +4,35 @@ import java.awt.event.*;
 import gui.*;
 import view.VentanaLogin;
 
+/**
+ * Clase que controla las funcionalidades de la ventana AdminUsuarios.
+ * 
+ * Permite:
+ * <ul>
+ * <li>Navegar a la ventana AddUsuario</li>
+ * <li>Navegar a la ventana EditarUsuario</li>
+ * <li>Navegar a la ventana EliminarUsuario</li>
+ * <li>Navegar a la ventana Login</li>
+ * <li>Navegar a la ventana Admin</li>
+ * </ul>
+ * 
+ * @author Iker
+ * @version 1.0
+ * @since 15-05-2026
+ */
 public class ControladorAdminUsuarios {
 
+	/**
+	 * Ventana para administrar el menú de gestión de usuarios
+	 */
 	private VentanaAdminUsuarios vista;
 
+	/**
+	 * Constructor del controlador de AdminUsuarios. Permite escuchar los eventos de
+	 * la ventana y ejecutar lo relacionado a cada evento.
+	 * 
+	 * @param vista VentanaAdminUsuarios, la ventana que recibe.
+	 */
 	public ControladorAdminUsuarios(VentanaAdminUsuarios vista) {
 		this.vista = vista;
 

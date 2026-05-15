@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import model.Usuario;
 
 /**
- * Clase para la gestión de los usuarios del sistema.
+ * Clase para la gestión de los usuarios de la base de datos.
  * 
  * Permite:
  * <ul>

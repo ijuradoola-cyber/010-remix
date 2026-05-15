@@ -6,11 +6,41 @@ import view.VentanaLogin;
 import model.*;
 import dao.*;
 
+/**
+ * Clase que controla las funcionalidades de la ventana EditarUsuario.
+ * 
+ * Permite:
+ * <ul>
+ * <li>Navegar a la ventana AddUsuario</li>
+ * <li>Navegar a la ventana EditarUsuario</li>
+ * <li>Navegar a la ventana EliminarUsuario</li>
+ * <li>Navegar a la ventana Login</li>
+ * <li>Navegar a la ventana Admin</li>
+ * <li>Editar usuarios</li>
+ * </ul>
+ * 
+ * @author Iker
+ * @version 1.0
+ * @since 15-05-2026
+ */
 public class ControladorEditarUsuario {
 
+	/**
+	 * Ventana para editar usuarios
+	 */
 	private VentanaEditarUsuario vista;
+
+	/**
+	 * DAO del usuario
+	 */
 	private UsuarioDAO usuarioDAO;
 
+	/**
+	 * Constructor del controlador de EditarUsuario. Permite escuchar los eventos de
+	 * la ventana y ejecutar lo relacionado a cada evento.
+	 * 
+	 * @param vista VentanaEditarUsuario, la ventana que recibe.
+	 */
 	public ControladorEditarUsuario(VentanaEditarUsuario vista) {
 		this.vista = vista;
 		this.usuarioDAO = new UsuarioDAO();
@@ -86,6 +116,9 @@ public class ControladorEditarUsuario {
 		});
 	}
 
+	/**
+	 * Método que recoge información para llamar al DAO y modificar un usuario.
+	 */
 	private void editarUsuario() {
 		String item = "";
 

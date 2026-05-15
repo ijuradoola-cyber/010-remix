@@ -9,8 +9,8 @@ import java.util.ArrayList;
 import model.Trabajador;
 
 /**
- * Clase para la gestión de los trabajadores del sistema. Permite visualizar
- * todos los trabajadores del sistema.
+ * Clase para la gestión de los trabajadores de la base de datos. Permite
+ * visualizar todos los trabajadores del sistema.
  * 
  * @author Iker
  * @version 1.0

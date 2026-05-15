@@ -6,11 +6,41 @@ import view.VentanaLogin;
 import model.*;
 import dao.*;
 
+/**
+ * Clase que controla las funcionalidades de la ventana AddUsuario.
+ * 
+ * Permite:
+ * <ul>
+ * <li>Navegar a la ventana AddUsuario</li>
+ * <li>Navegar a la ventana EditarUsuario</li>
+ * <li>Navegar a la ventana EliminarUsuario</li>
+ * <li>Navegar a la ventana Login</li>
+ * <li>Navegar a la ventana Admin</li>
+ * <li>Añadir usuarios</li>
+ * </ul>
+ * 
+ * @author Iker
+ * @version 1.0
+ * @since 15-05-2026
+ */
 public class ControladorAddUsuario {
 
+	/**
+	 * Ventana para añadir usuarios
+	 */
 	private VentanaAddUsuario vista;
+
+	/**
+	 * DAO del usuario
+	 */
 	private UsuarioDAO usuarioDAO;
 
+	/**
+	 * Constructor del controlador de AddUsuario. Permite escuchar los eventos de la
+	 * ventana y ejecutar lo relacionado a cada evento.
+	 * 
+	 * @param vista VentanaAddUsuario, la ventana que recibe.
+	 */
 	public ControladorAddUsuario(VentanaAddUsuario vista) {
 		this.vista = vista;
 		this.usuarioDAO = new UsuarioDAO();
@@ -86,6 +116,9 @@ public class ControladorAddUsuario {
 		});
 	}
 
+	/**
+	 * Método que recoge información para llamar al DAO e insertar un usuario.
+	 */
 	private void crearUsuario() {
 		String item = "";
 

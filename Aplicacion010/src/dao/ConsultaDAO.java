@@ -13,7 +13,7 @@ import model.Consulta;
 import model.Usuario;
 
 /**
- * Clase para administrar las consultas del sistema.
+ * Clase para administrar las consultas de la base de datos.
  * 
  * Permite:
  * <ul>

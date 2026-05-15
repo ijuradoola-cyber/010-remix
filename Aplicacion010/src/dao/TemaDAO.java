@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import model.Tema;
 
 /**
- * Clase para administrar los temas del sistema.
+ * Clase para administrar los temas de la base de datos.
  * 
  * Permite:
  * <ul>

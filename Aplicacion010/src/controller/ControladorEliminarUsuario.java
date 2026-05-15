@@ -5,11 +5,41 @@ import gui.*;
 import view.VentanaLogin;
 import dao.*;
 
+/**
+ * Clase que controla las funcionalidades de la ventana EliminarUsuario.
+ * 
+ * Permite:
+ * <ul>
+ * <li>Navegar a la ventana AddUsuario</li>
+ * <li>Navegar a la ventana EditarUsuario</li>
+ * <li>Navegar a la ventana EliminarUsuario</li>
+ * <li>Navegar a la ventana Login</li>
+ * <li>Navegar a la ventana Admin</li>
+ * <li>Eliminar usuarios</li>
+ * </ul>
+ * 
+ * @author Iker
+ * @version 1.0
+ * @since 15-05-2026
+ */
 public class ControladorEliminarUsuario {
 
+	/**
+	 * Ventana para eliminar usuarios
+	 */
 	private VentanaEliminarUsuario vista;
+
+	/**
+	 * DAO del usuario
+	 */
 	private UsuarioDAO usuarioDAO;
 
+	/**
+	 * Constructor del controlador de EliminarUsuario. Permite escuchar los eventos
+	 * de la ventana y ejecutar lo relacionado a cada evento.
+	 * 
+	 * @param vista VentanaEliminarUsuario, la ventana que recibe.
+	 */
 	public ControladorEliminarUsuario(VentanaEliminarUsuario vista) {
 		this.vista = vista;
 		this.usuarioDAO = new UsuarioDAO();
@@ -85,6 +115,9 @@ public class ControladorEliminarUsuario {
 		});
 	}
 
+	/**
+	 * Recoge información para llamar al DAO y eliminar un usuario
+	 */
 	private void eliminarUsuario() {
 		String nan = vista.textNan.getText();
 
