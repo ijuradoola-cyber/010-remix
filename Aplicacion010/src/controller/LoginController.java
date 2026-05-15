@@ -10,11 +10,32 @@ import view.VentanaLogin;
 import gui.*;
 import model.Usuario;
 
+/**
+ * Clase que controla las funcionalidades de la ventana LoginController. Permite
+ * que los usuarios se logueen y los dirige a una pantalla u otra según su rol.
+ * 
+ * @author Unax
+ * @version 1.0
+ * @since 15-05-2026
+ */
 public class LoginController implements ActionListener {
 
+	/**
+	 * Ventana de login
+	 */
 	private VentanaLogin ventanaLogin;
+
+	/**
+	 * Ventana para el DAO del usuario
+	 */
 	private UsuarioDAO daoUsu;
 
+	/**
+	 * Constructor del controlador de VentanaLogin. Permite escuchar los eventos de
+	 * la ventana y ejecutar lo relacionado a cada evento.
+	 * 
+	 * @param ventana VentanaLogin, la ventana que recibe.
+	 */
 	public LoginController(VentanaLogin ventana) {
 
 		this.ventanaLogin = ventana;
@@ -29,6 +50,9 @@ public class LoginController implements ActionListener {
 
 	}
 
+	/**
+	 * Método que verifica el usuario y su rol para hacer posible el login.
+	 */
 	@Override
 	public void actionPerformed(ActionEvent e) {
 

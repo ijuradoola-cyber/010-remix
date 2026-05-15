@@ -15,10 +15,11 @@ import model.Usuario;
 import view.VentanaLogin;
 
 /**
- * Kontroladore generikoa langilearen azpileihoentzat.
- * Alboko barrako nabigazioa kudeatzen du.
- *
- * @author Iker Jurado & Unax Navarro
+ * Clase que controla las funcionalidades de muchas ventanas.
+ * 
+ * @author Unax
+ * @version 1.0
+ * @since 15-05-2026
  */
 public class TrabajadorViewController implements ActionListener {
 

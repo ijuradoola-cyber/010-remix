@@ -13,13 +13,40 @@ import gui.TrabajadorKontzultak;
 import model.Usuario;
 import view.VentanaLogin;
 
+/**
+ * Clase que controla las funcionalidades de la ventana MenuTrabajador. Permite
+ * navegar por el menú de trabajadores.
+ * 
+ * @author Unax
+ * @version 1.0
+ * @since 15-05-2026
+ */
 public class MenuTrabajadorController implements ActionListener {
 
+	/**
+	 * Ventana del menú del trabajador
+	 */
 	private MenuTrabajador vt;
+
+	/**
+	 * DAO de las consultas
+	 */
 	private ConsultaDAO daoCons;
+	/**
+	 * DAO de los temas
+	 */
 	private TemaDAO daoTema;
+	/**
+	 * Clase usuario
+	 */
 	private Usuario usuarioLogeado;
 
+	/**
+	 * Constructor del controlador de MenuTrabajador. Permite escuchar los eventos
+	 * de la ventana y ejecutar lo relacionado a cada evento.
+	 * 
+	 * @param ventana MenuTrabajador, la ventana que recibe.
+	 */
 	public MenuTrabajadorController(MenuTrabajador ventana, Usuario usuarioLogeado) {
 
 		this.vt = ventana;
@@ -40,6 +67,9 @@ public class MenuTrabajadorController implements ActionListener {
 
 	}
 
+	/**
+	 * Escucha los eventos y actúa según cuál se accione.
+	 */
 	@Override
 	public void actionPerformed(ActionEvent e) {
 
