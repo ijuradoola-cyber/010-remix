@@ -25,7 +25,7 @@ public class Tema {
 	/**
 	 * Constructor parametrizado
 	 * 
-	 * @param codTema Código del tema
+	 * @param codTema Código del tema (1 letra + 9 números)
 	 * @param nombre  Nombre del tema
 	 * @param tipo    Tipo del tema
 	 */

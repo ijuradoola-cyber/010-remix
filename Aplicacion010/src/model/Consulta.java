@@ -29,13 +29,14 @@ public class Consulta {
 	/**
 	 * Constructor parametrizado
 	 * 
-	 * @param codConsulta  Código de la consulta
+	 * @param codConsulta  Código de la consulta (1 letra + 9 números)
 	 * @param idioma       Idioma de la consulta
 	 * @param fecha        Fecha de la consulta
 	 * @param dniUsuario   DNI del usuario que hizo la consulta
 	 * @param codTema      Código del tema de la consulta
 	 * @param nomTema      Nombre del tema de la consulta
-	 * @param departamento Departamento del tema de la consulta
+	 * @param departamento Departamento del tema de la consulta (1 letra + 9
+	 *                     números)
 	 */
 	public Consulta(String codConsulta, String idioma, String fecha, String dniUsuario, String codTema, String nomTema,
 			String departamento) {

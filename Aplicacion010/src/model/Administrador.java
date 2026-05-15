@@ -9,7 +9,7 @@ package model;
  * @since 15-05-2026
  *
  */
-public final class Administrador extends Usuario {
+public class Administrador extends Usuario {
 
 	// CONSTRUCTORES
 	/**
@@ -23,15 +23,15 @@ public final class Administrador extends Usuario {
 	/**
 	 * Constructor parametrizado
 	 * 
-	 * @param dni        DNI del Administrador
-	 * @param nombre     Nombre del Administrador
-	 * @param apellidos  Apellidos del Administrador
-	 * @param contrasena Contraseña del Administrador
-	 * @param username   Username del Administrador
-	 * @param direccion  Direccion del Administrador
-	 * @param telefono   Telefono del Administrador
-	 * @param correo     Correo del Administrador
-	 * @param rol        Rol del Administrador
+	 * @param dni        DNI del administrador (8 números + 1 letra)
+	 * @param nombre     Nombre del administrador
+	 * @param apellidos  Apellidos del administrador
+	 * @param contrasena Contraseña del administrador
+	 * @param username   Username del administrador
+	 * @param direccion  Direccion del administrador
+	 * @param telefono   Telefono del administrador
+	 * @param correo     Correo del administrador
+	 * @param rol        Rol del administrador (0 Administrador - 1 Trabajador)
 	 */
 	public Administrador(String dni, String nombre, String apellidos, String contrasena, String username,
 			String direccion, String telefono, String correo, int rol) {
