@@ -1,6 +1,6 @@
 package model;
 
-public class Trabajador extends Usuario {
+public final class Trabajador extends Usuario {
 
 	// CONSTRUCTORES
 
