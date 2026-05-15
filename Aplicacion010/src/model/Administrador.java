@@ -1,8 +1,8 @@
 package model;
 
 /**
- * Representa un Administrador con sus características. Extiende el uso de la
- * clase {@code Usuario}.
+ * Representa un administrador del ayuntamiento con sus características básicas.
+ * Extiende el uso de la clase {@code Usuario}.
  * 
  * @author Iker
  * @version 1.0
