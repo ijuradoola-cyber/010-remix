@@ -33,10 +33,10 @@ public class Consulta {
 	 * @param idioma       Idioma de la consulta
 	 * @param fecha        Fecha de la consulta
 	 * @param dniUsuario   DNI del usuario que hizo la consulta
-	 * @param codTema      Código del tema de la consulta
+	 * @param codTema      Código del tema de la consulta (1 letra + 9 números)
 	 * @param nomTema      Nombre del tema de la consulta
-	 * @param departamento Departamento del tema de la consulta (1 letra + 9
-	 *                     números)
+	 * @param departamento Departamento del tema de la consulta (Tramiteak, Sailak o
+	 *                     Informazioa)
 	 */
 	public Consulta(String codConsulta, String idioma, String fecha, String dniUsuario, String codTema, String nomTema,
 			String departamento) {
@@ -55,7 +55,7 @@ public class Consulta {
 
 	/**
 	 * 
-	 * @return el código de la consulta
+	 * @return el código de la consulta (1 letra + 9 números)
 	 */
 	public String getCodConsulta() {
 		return codConsulta;
@@ -63,7 +63,7 @@ public class Consulta {
 
 	/**
 	 * 
-	 * @param codConsulta el código de la consulta a asignar
+	 * @param codConsulta el código de la consulta a asignar (1 letra + 9 números)
 	 */
 	public void setCodConsulta(String codConsulta) {
 		this.codConsulta = codConsulta;
@@ -119,7 +119,7 @@ public class Consulta {
 
 	/**
 	 * 
-	 * @return el código del tema de la consulta
+	 * @return el código del tema de la consulta (1 letra + 9 números)
 	 */
 	public String getCodTema() {
 		return codTema;
@@ -127,7 +127,8 @@ public class Consulta {
 
 	/**
 	 * 
-	 * @param codTema el código del tema de la consulta a asignar
+	 * @param codTema el código del tema de la consulta a asignar (1 letra + 9
+	 *                números)
 	 */
 	public void setCodTema(String codTema) {
 		this.codTema = codTema;
@@ -151,7 +152,8 @@ public class Consulta {
 
 	/**
 	 * 
-	 * @return departamento del tema de la consulta
+	 * @return departamento del tema de la consulta (Tramiteak, Sailak o
+	 *         Informazioa)
 	 */
 	public String getDepartamento() {
 		return departamento;
@@ -160,6 +162,7 @@ public class Consulta {
 	/**
 	 * 
 	 * @param departamento el departamento del tema de la consulta a asignar
+	 *                     (Tramiteak, Sailak o Informazioa)
 	 */
 	public void setDepartamento(String departamento) {
 		this.departamento = departamento;

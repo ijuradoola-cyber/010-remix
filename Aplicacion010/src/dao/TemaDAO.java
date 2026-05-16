@@ -11,7 +11,7 @@ import model.Tema;
  * 
  * Permite:
  * <ul>
- * <li>Recibir los nombres y tipos de temas.</li>
+ * <li>Recibir todos los temas.</li>
  * <li>Crear temas.</li>
  * <li>Eliminar temas.</li>
  * <li>Modificar temas.</li>
@@ -25,9 +25,49 @@ import model.Tema;
 public class TemaDAO {
 
 	/**
-	 * Método que permite obtener todos los temas. Realiza una consulta a la base de
-	 * datos, recoge todos los temas con sus nombres y tipos en forma de ArrayList y
-	 * los devuelve.
+	 * Método que permite obtener todos los temas con absolutamente toda su
+	 * información. Realiza una consulta a la base de datos, recoge todos los temas
+	 * con toda su información en forma de ArrayList y los devuelve.
+	 * 
+	 * @return ArrayList que contiene todos los temas.
+	 * @throws SQLException si no se consiguió ejecutar la consulta select.
+	 */
+	public ArrayList<Tema> getTemasCompletos() {
+
+		ArrayList<Tema> lista = new ArrayList<>();
+
+		String sql = "SELECT * FROM temas;";
+
+		try (Connection con = Conexion.getConexion();
+				PreparedStatement ps = con.prepareStatement(sql);
+				ResultSet rs = ps.executeQuery()) {
+
+			while (rs.next()) {
+
+				Tema t = new Tema();
+
+				t.setCodTema(rs.getString("cod_tema"));
+				t.setNombre(rs.getString("nombre"));
+				t.setTipo(rs.getString("tipo"));
+
+				lista.add(t);
+
+			}
+
+		} catch (SQLException e) {
+
+			System.out.println("Error en el metodo getTemasCompletos(): " + e.getMessage());
+
+		}
+
+		return lista;
+
+	}
+
+	/**
+	 * Método que permite obtener todos los temas pero solo con sus nombres y tipos.
+	 * Realiza una consulta a la base de datos, recoge todos los temas con sus
+	 * nombres y tipos en forma de ArrayList y los devuelve.
 	 * 
 	 * @return ArrayList que contiene todos los temas.
 	 * @throws SQLException si no se consiguió ejecutar la consulta select.

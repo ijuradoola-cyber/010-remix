@@ -27,7 +27,7 @@ public class Tema {
 	 * 
 	 * @param codTema Código del tema (1 letra + 9 números)
 	 * @param nombre  Nombre del tema
-	 * @param tipo    Tipo del tema
+	 * @param tipo    Tipo del tema (Tramiteak, Sailak o Informazioa)
 	 */
 	public Tema(String codTema, String nombre, String tipo) {
 
@@ -40,7 +40,7 @@ public class Tema {
 	// GETTERS Y SETTERS
 	/**
 	 * 
-	 * @return el código
+	 * @return el código (1 letra + 9 números)
 	 */
 	public String getCodTema() {
 		return codTema;
@@ -48,7 +48,7 @@ public class Tema {
 
 	/**
 	 * 
-	 * @param codTema el código a asignar
+	 * @param codTema el código a asignar (1 letra + 9 números)
 	 */
 	public void setCodTema(String codTema) {
 		this.codTema = codTema;
@@ -72,7 +72,7 @@ public class Tema {
 
 	/**
 	 * 
-	 * @return el tipo
+	 * @return el tipo (Tramiteak, Sailak o Informazioa)
 	 */
 	public String getTipo() {
 		return tipo;
@@ -80,7 +80,7 @@ public class Tema {
 
 	/**
 	 * 
-	 * @param tipo el tipo a asignar
+	 * @param tipo el tipo a asignar (Tramiteak, Sailak o Informazioa)
 	 */
 	public void setTipo(String tipo) {
 		this.tipo = tipo;

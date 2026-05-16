@@ -208,9 +208,9 @@ public class UsuarioDAO {
 
 	/**
 	 * Método para comprobar login. Primero lo intenta conectandose a la DB, si lo
-	 * consigue y el usuario se loguea sustituye el antiguo fichero binario por uno
-	 * con información nueva; si no pudo conectarse, utiliza el fichero binario para
-	 * que el usuario pueda loguearse.
+	 * consigue y el usuario se loguea sustituye el antiguo fichero binario
+	 * (uridadUsuarios.dat) por uno con información nueva; si no pudo conectarse,
+	 * utiliza el fichero binario para que el usuario pueda loguearse.
 	 * 
 	 * @param usu    Nombre del usuario.
 	 * @param passwd Contraseña del usuario.
