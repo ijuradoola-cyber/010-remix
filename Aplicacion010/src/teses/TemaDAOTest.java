@@ -71,4 +71,28 @@ class TemaDAOTest {
 		temDAO.eliminarTema(nom2);
 	}
 
+	@Test
+	void testGetTemasCompletos() {
+		// Creamos un ArrayList con el contenido de la base de datos y comprobamos que
+		// nos sea null
+		ArrayList<Tema> temas = temDAO.getTemasCompletos();
+		assertNotNull(temas);
+
+		// Introducimos un tema en la DB para comprobar que cambia (a +1) la longitud
+		// en un nuevo select
+		Tema t = new Tema("Z999999999", "Lizentziak", "Tramiteak");
+
+		temDAO.crearTema(t);
+
+		ArrayList<Tema> temas2 = temDAO.getTemasCompletos();
+
+		boolean validacion = temas2.size() == temas.size() + 1;
+
+		assertTrue(validacion);
+
+		// Eliminamos el tema para poder testear de nuevo
+		temDAO.eliminarTema(t.getNombre());
+
+	}
+
 }
