@@ -7,8 +7,11 @@ import java.util.ArrayList;
 import javax.swing.table.DefaultTableModel;
 
 import dao.ConsultaDAO;
+import gui.MenuTrabajador;
 import gui.TrabajadorKontzultak;
 import model.Consulta;
+import model.Usuario;
+import view.VentanaLogin;
 
 /**
  * Clase que controla las funcionalidades de la ventana TrabajadorKontzultak.
@@ -19,6 +22,7 @@ import model.Consulta;
  * @version 1.0
  * @since 15-05-2026
  */
+
 public class KontzultakController implements ActionListener {
 
 	/**
@@ -29,6 +33,8 @@ public class KontzultakController implements ActionListener {
 	 * DAO de las consultas
 	 */
 	private ConsultaDAO daoConsulta;
+	
+	private Usuario usuarioLogeado;
 
 	/**
 	 * Constructor del controlador de TrabajadorKontzultak. Permite escuchar los
@@ -36,11 +42,12 @@ public class KontzultakController implements ActionListener {
 	 * 
 	 * @param ventana TrabajadorKontzultak, la ventana que recibe.
 	 */
-	public KontzultakController(TrabajadorKontzultak ventana) {
+	public KontzultakController(TrabajadorKontzultak ventana, Usuario usuarioLogeado) {
 
 		this.konV = ventana;
 		this.daoConsulta = new ConsultaDAO();
-
+		this.usuarioLogeado = usuarioLogeado;
+		
 		// Asociacion botones a ActionListener
 
 		this.konV.btnTramiteak.addActionListener(this);
@@ -61,9 +68,47 @@ public class KontzultakController implements ActionListener {
 	@Override
 	public void actionPerformed(ActionEvent e) {
 
+		if (e.getSource() == konV.btnTramiteak) {
+
+			
+
+		}
+		
+		if (e.getSource() == konV.btnInformazioa) {
+
+			
+
+		}
+		
+		if (e.getSource() == konV.btnBesteS) {
+
+			
+
+		}
+		
 		if (e.getSource() == konV.btnBilatu) {
 
 			actualizarTabla(aplicarFiltro(daoConsulta.getConsultas()));
+
+		}
+		
+		if (e.getSource() == konV.btnAtzera) {
+
+			MenuTrabajador ventanaTrabajador = new MenuTrabajador();
+			
+			new MenuTrabajadorController(ventanaTrabajador, usuarioLogeado);
+			
+			konV.dispose();
+
+		}
+		
+		if (e.getSource() == konV.btnIrten) {
+
+			VentanaLogin ventanaLogin = new VentanaLogin();
+			
+			new LoginController(ventanaLogin);
+			
+			konV.dispose();
 
 		}
 
@@ -86,7 +131,7 @@ public class KontzultakController implements ActionListener {
 
 			Object[] fila = {
 
-					c.getFecha(), c.getIdioma(), c.getNomTema(), c.getDepartamento()
+					c.getFecha(), c.getIdioma(), c.getDepartamento(), c.getNomTema()
 
 			};
 
@@ -111,20 +156,37 @@ public class KontzultakController implements ActionListener {
 
 		ArrayList<Consulta> listaFiltrada = new ArrayList<>();
 
-		String año = konV.textUrtea.getText();
-		String mes = convertirMes((String) konV.cbHilea.getSelectedItem());
-		String idioma = (String) konV.cbHizkuntza.getSelectedItem();
-		String gaia = (String) konV.cbGaia.getSelectedItem();
-		String sailaTramitea = konV.textSailaTramitea.getText();
+		String añoFiltro = konV.textUrtea.getText().trim();
+		String mesFiltro = convertirMes((String) konV.cbHilea.getSelectedItem());
+		String idiomaFiltro = convertirIdioma((String) konV.cbHizkuntza.getSelectedItem());
+		String gaiaFiltro = convertirGaia((String) konV.cbGaia.getSelectedItem());
+		String sailaTramiteaFiltro = konV.textSailaTramitea.getText().trim().toLowerCase();
 
 		for (Consulta c : listaConsultas) {
 
-			if (c.getFecha().contains(año)) {
+			if (c.getFecha() == null)
+				continue;
+
+			String fechaCompleta = c.getFecha();
+			String añoObjeto = fechaCompleta.substring(0, 4);
+			String mesObjeto = fechaCompleta.substring(5, 7);
+
+			// Comprobacion para saber si pasa los filtros, si estan vacios pasan y no se
+			// toma en cuenta ese campo a la hora de filtrar
+
+			boolean pasaAño = añoFiltro.isEmpty() || añoObjeto.equals(añoFiltro);
+			boolean pasaMes = mesFiltro.equals("-") || mesObjeto.equals(mesFiltro);
+			boolean pasaIdioma = idiomaFiltro.equals("-")
+					|| (c.getIdioma() != null && c.getIdioma().equalsIgnoreCase(idiomaFiltro));
+			boolean pasaGaia = gaiaFiltro.equals("-")
+					|| (c.getDepartamento() != null && c.getDepartamento().equals(gaiaFiltro));
+			boolean pasaSaila = sailaTramiteaFiltro.isEmpty()
+					|| (c.getNomTema() != null && c.getNomTema().toLowerCase().contains(sailaTramiteaFiltro));
+
+			if (pasaAño && pasaMes && pasaIdioma && pasaGaia && pasaSaila) {
 
 				listaFiltrada.add(c);
-
 			}
-
 		}
 
 		return listaFiltrada;
@@ -216,9 +278,51 @@ public class KontzultakController implements ActionListener {
 
 			break;
 
+		default:
+
+			mesNumero = "-";
+
 		}
 
 		return mesNumero;
+
+	}
+
+	private String convertirIdioma(String idiomaSelec) {
+
+		if (idiomaSelec.equalsIgnoreCase("Gaztelera")) {
+
+			return "Espanol";
+
+		} else {
+
+			return idiomaSelec;
+
+		}
+
+	}
+
+	private String convertirGaia(String gaiaSelec) {
+
+		switch (gaiaSelec) {
+
+		case "Tramitea":
+
+			return "Tramiteak";
+
+		case "Beste Saila":
+
+			return "Sailak";
+
+		case "Informazioa":
+
+			return gaiaSelec;
+
+		default:
+
+			return "-";
+
+		}
 
 	}
 
