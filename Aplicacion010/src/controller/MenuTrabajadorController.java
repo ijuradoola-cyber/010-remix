@@ -108,7 +108,7 @@ public class MenuTrabajadorController implements ActionListener {
 		if (e.getSource() == vt.btnKontzultak) {
 
 			TrabajadorKontzultak kontzultak = new TrabajadorKontzultak();
-			new KontzultakController(kontzultak);
+			new KontzultakController(kontzultak, usuarioLogeado);
 			vt.dispose();
 
 		}
