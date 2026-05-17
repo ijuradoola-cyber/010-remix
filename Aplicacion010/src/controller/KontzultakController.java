@@ -8,7 +8,10 @@ import javax.swing.table.DefaultTableModel;
 
 import dao.ConsultaDAO;
 import gui.MenuTrabajador;
+import gui.TrabajadorBesteSailak;
+import gui.TrabajadorInformazioa;
 import gui.TrabajadorKontzultak;
+import gui.TrabajadorTramiteak;
 import model.Consulta;
 import model.Usuario;
 import view.VentanaLogin;
@@ -70,20 +73,36 @@ public class KontzultakController implements ActionListener {
 
 		if (e.getSource() == konV.btnTramiteak) {
 
+			TrabajadorTramiteak ventanaTramiteak = new TrabajadorTramiteak();
 			
+			new TramiteakController(ventanaTramiteak, usuarioLogeado);
 
 		}
 		
 		if (e.getSource() == konV.btnInformazioa) {
 
+			TrabajadorInformazioa ventanaInfo = new TrabajadorInformazioa();
 			
+			new InformazioaController (ventanaInfo, usuarioLogeado);
 
 		}
 		
 		if (e.getSource() == konV.btnBesteS) {
 
+			TrabajadorBesteSailak ventanaBesteS = new TrabajadorBesteSailak();
 			
+			new BesteSailakController (ventanaBesteS, usuarioLogeado);
 
+		}
+		
+		if (e.getSource() == konV.btnKontzultak) {
+			
+			TrabajadorKontzultak ventanaKontzultak = new TrabajadorKontzultak();
+			
+			new KontzultakController (ventanaKontzultak, usuarioLogeado);
+			
+			konV.dispose();
+			
 		}
 		
 		if (e.getSource() == konV.btnBilatu) {

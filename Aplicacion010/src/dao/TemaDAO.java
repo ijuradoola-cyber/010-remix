@@ -209,4 +209,40 @@ public class TemaDAO {
 			e.printStackTrace();
 		}
 	}
+	
+	// Metodo para recuperar los tramites (Opcion 0) o los departamentos (Opcion 1)
+	public ArrayList<String> getSailakTramiteak (int opcion) {
+		
+		ArrayList<String> lista = new ArrayList<>();
+		
+		String sql = "";
+		
+		switch (opcion) {
+		
+			case 0 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Tramiteak'";
+			case 1 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Sailak'";
+		
+		}
+		
+		try (Connection con = Conexion.getConexion();
+			PreparedStatement ps = con.prepareStatement(sql);
+			ResultSet rs = ps.executeQuery()) {
+			
+			while(rs.next()) {
+				
+				String dato = rs.getString("nombre");
+				
+				lista.add(dato);
+				
+			}
+			
+		} catch (SQLException e) {
+			
+			System.out.println("Error en el metodo getSailakTramiteak(): " + e.getMessage());
+			
+		}
+		
+		return lista;
+		
+	}
 }

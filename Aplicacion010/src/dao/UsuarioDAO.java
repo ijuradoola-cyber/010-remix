@@ -282,8 +282,8 @@ public class UsuarioDAO {
 			for (Usuario u : listaUsu) {
 
 				if (usu.equals(u.getUsername()) && passwd.equals(u.getContrasena())) {
-
-					return usuLogin;
+					
+					return u;
 
 				}
 
