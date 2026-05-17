@@ -1,16 +1,17 @@
 package gui;
 
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.EventQueue;
 import java.awt.Font;
 
+import javax.swing.ButtonGroup;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JRadioButton;
-import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
@@ -20,13 +21,12 @@ import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
 import java.awt.GridLayout;
+import java.util.ArrayList;
 
 public class TrabajadorTramiteak extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-
-	public JRadioButton radio;
 
 	public JButton btnTramiteak;
 	public JButton btnInformazioa;
@@ -34,7 +34,10 @@ public class TrabajadorTramiteak extends JFrame {
 	public JButton btnKontzultak;
 	public JButton btnAtzera;
 	public JButton btnIrten;
+	public JButton btnGorde;
 	public JPanel panelTramiteak;
+	
+	private ButtonGroup grupoRadio = new ButtonGroup();
 
 	/**
 	 * Launch the application.
@@ -137,15 +140,65 @@ public class TrabajadorTramiteak extends JFrame {
 		lblDesc.setBounds(cx, 62, 600, 20);
 		contentPane.add(lblDesc);
 
-		// Eduki txartela
+		// Eduki txartela — altura reducida para dejar hueco al botón
 		CardPanel card = new CardPanel();
-		card.setBounds(cx, 100, contentW, 590);
+		card.setBounds(cx, 100, contentW, 535);
 		contentPane.add(card);
 
 		panelTramiteak = new JPanel();
 		panelTramiteak.setBackground(Color.WHITE);
-		panelTramiteak.setBounds(15, 15, contentW - 30, 560);
-		panelTramiteak.setLayout(new GridLayout(0, 3, 10, 10));
+		panelTramiteak.setBounds(15, 15, contentW - 30, 505);
+		panelTramiteak.setLayout(new GridLayout(0, 1, 10, 10));
 		card.add(panelTramiteak);
+
+		// ── Botoia "Gorde" ──────────────────────────────────────
+		btnGorde = new JButton("Gorde");
+		btnGorde.setFont(new Font("Segoe UI", Font.BOLD, 14));
+		btnGorde.setBackground(new Color(30, 120, 200));
+		btnGorde.setForeground(Color.WHITE);
+		btnGorde.setFocusPainted(false);
+		btnGorde.setBorderPainted(false);
+		btnGorde.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+		// Posicionado en la parte inferior del área derecha, centrado horizontalmente
+		btnGorde.setBounds(cx + (contentW - 120) / 2, 650, 120, 36);
+		contentPane.add(btnGorde);
+	}
+	
+	public void cargaTramiteak(ArrayList<String> tramiteak) {
+	    
+		panelTramiteak.removeAll();
+
+	    for (String nombre : tramiteak) {
+	    	
+	        JRadioButton rb = new JRadioButton(nombre);
+	        rb.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+	        rb.setBackground(Color.WHITE);
+	        rb.setForeground(new Color(40, 40, 40));
+	        rb.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+	        grupoRadio.add(rb);
+	        panelTramiteak.add(rb);
+	        
+	    }
+
+	    panelTramiteak.revalidate();
+	    panelTramiteak.repaint();
+	}
+	
+	public String getSeleccionado() {
+		
+	    // Se recorren todos los componentes de panelTramiteak
+		for (Component c : panelTramiteak.getComponents()) {
+	    	
+	        // Unicamente se tienen en cuenta los que son un radioButton y si estan seleccionados
+			if (c instanceof JRadioButton rb && rb.isSelected()) {
+	        	
+	            return rb.getText();
+	            
+	        }
+	        
+	    }
+	    
+	    return null;
 	}
 }
