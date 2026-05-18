@@ -113,23 +113,29 @@ public class ControladorAddTema {
 		boolean yes = true;
 		String nombre = vista.txtGaia.getText();
 
-		ArrayList<Tema> lista = temaDAO.getTemasCompletos();
+		if (nombre.trim().isEmpty()) {
+			JOptionPane.showMessageDialog(vista, "Hutsunea bete", "Akatsa", JOptionPane.ERROR_MESSAGE);
+			yes = false;
+		}
 
-		for (int i = 0; i < lista.size(); i++) {
-			if (nombre.equalsIgnoreCase(lista.get(i).getNombre())) {
-				JOptionPane.showMessageDialog(vista, "Izen errepikatua", "Errorea", JOptionPane.ERROR_MESSAGE);
-				yes = false;
+		if (yes) {
+			ArrayList<Tema> lista = temaDAO.getTemasCompletos();
+			for (int i = 0; i < lista.size(); i++) {
+				if (nombre.equalsIgnoreCase(lista.get(i).getNombre())) {
+					JOptionPane.showMessageDialog(vista, "Izen errepikatua", "Akatsa", JOptionPane.ERROR_MESSAGE);
+					yes = false;
+				}
 			}
 		}
 
 		if (yes) {
 			String codTema = temaDAO.generarCodTema();
 			String tipo = vista.comboBox.getSelectedItem().toString();
-	
+
 			Tema t = new Tema(codTema, nombre, tipo);
 			temaDAO.crearTema(t);
 		}
-		
+
 	}
 
 }

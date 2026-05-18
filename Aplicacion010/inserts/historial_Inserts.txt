@@ -75,4 +75,6 @@ INSERT INTO usuarios VALUES ('12345678L','a','a','a','a','a','a','a@a.eus',1)
 INSERT INTO usuarios VALUES ('12345678S','a','a','s','a','a','a','r@r.rr',0)
 INSERT INTO usuarios VALUES ('12345678S','a','a','aaaaaaaa','a','a','a','a@aa.eus',1)
 INSERT INTO usuarios VALUES ('12345678D','a','a','aaaaaaaaaa','a','a','a','a@aaaa.eus',1)
-=======
+=======INSERT INTO temas VALUES ('A000000040','aa','Tramiteak')
+INSERT INTO temas VALUES ('A000000041','aaaa','Sailak')
+INSERT INTO temas VALUES ('A000000042','aaaaaa','Tramiteak')
