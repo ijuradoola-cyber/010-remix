@@ -39,7 +39,7 @@ public class ControladorAdmin {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				VentanaAdminUsuarios users = new VentanaAdminUsuarios();
-				users.setVisible(true);
+				new ControladorAdminUsuarios(users);
 				vista.dispose();
 			}
 
@@ -50,8 +50,8 @@ public class ControladorAdmin {
 
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				AdminTemas temas = new AdminTemas();
-				temas.setVisible(true);
+				VentanaAdminTemas temas = new VentanaAdminTemas();
+				new ControladorAdminTemas(temas);
 				vista.dispose();
 			}
 

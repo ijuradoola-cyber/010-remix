@@ -1,6 +1,6 @@
 package gui;
 
-import controller.LoginController;
+import controller.*;
 
 public class Main {
 

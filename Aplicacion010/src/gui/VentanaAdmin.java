@@ -35,22 +35,6 @@ public class VentanaAdmin extends JFrame {
 	public ModernButton btnLogout;
 
 	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					VentanaAdmin frame = new VentanaAdmin();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
-
-	/**
 	 * Create the frame.
 	 */
 	public VentanaAdmin() {
@@ -85,7 +69,6 @@ public class VentanaAdmin extends JFrame {
 		header.setBounds(0, 0, UIConstants.WINDOW_W, UIConstants.HEADER_HEIGHT);
 		contentPane.add(header);
 
-		// Logoa goiburuan
 		JLabel logoSmall = new JLabel("");
 		logoSmall.setIcon(new ImageIcon("images/logo_login.png"));
 		logoSmall.setBounds(20, 5, 160, 60);
@@ -97,13 +80,11 @@ public class VentanaAdmin extends JFrame {
 		lblHeaderTitle.setBounds(190, 18, 400, 34);
 		header.add(lblHeaderTitle);
 
-		// Logout botoia
 		btnLogout = new ModernButton("Itxi saioa", UIConstants.DANGER, UIConstants.DANGER_HOVER);
 		btnLogout.setIconLeft(IconFactory.logoutIcon(16, Color.WHITE));
 		btnLogout.setBounds(1120, 16, 150, 38);
 		header.add(btnLogout);
 
-		// ── Ongi etorri testua ──────────────────────────────────
 		JLabel lblWelcome = new JLabel("Zer egin nahi duzu?");
 		lblWelcome.setFont(UIConstants.TITLE);
 		lblWelcome.setForeground(UIConstants.TEXT_PRIMARY);
@@ -116,7 +97,6 @@ public class VentanaAdmin extends JFrame {
 		lblDesc.setBounds(80, 150, 500, 26);
 		contentPane.add(lblDesc);
 
-		// ── Erabiltzaileak txartela ─────────────────────────────
 		CardPanel cardUsers = createDashboardCard(
 				"Erabiltzaileak",
 				"Kudeatu sistemako erabiltzaileak: sortu, editatu eta ezabatu.",
@@ -149,12 +129,9 @@ public class VentanaAdmin extends JFrame {
 		lblInfo.setBounds(0, 680, UIConstants.WINDOW_W, 20);
 		contentPane.add(lblInfo);
 
-		new ControladorAdmin(this);
+		setVisible(true);
 	}
 
-	/**
-	 * Dashboard txartel bat sortzen du ikono eta deskribapen batekin.
-	 */
 	private CardPanel createDashboardCard(String title, String description, ImageIcon icon,
 			int x, int y, int w, int h) {
 		CardPanel card = new CardPanel();
