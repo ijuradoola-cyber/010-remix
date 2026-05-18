@@ -59,6 +59,10 @@ INSERT INTO temas VALUES ('Z999999999','Lizentziak','Tramiteak')
 INSERT INTO usuarios VALUES ('12345678X','Khabib','a','b','c','d','e','f',1)
 INSERT INTO temas VALUES ('','Tram','Tramiteak')
 INSERT INTO temas VALUES ('A000000040','Eri','Tramiteak')
+INSERT INTO consultas VALUES ('A000000032','Gazteleraz','2026-05-18 20:05:04','12345678A','A000000002');
+INSERT INTO consultas VALUES ('A000000032','Espanol','2026-05-18 20:22:35','12345678A','A000000001');
+INSERT INTO consultas VALUES ('A000000033','Euskera','2026-05-18 20:22:43','12345678A','A000000036');
+INSERT INTO consultas VALUES ('A000000034','Espanol','2026-05-18 20:33:40','12345678A','A000000006');
 INSERT INTO usuarios VALUES ('','Ana','','','','','','',1)
 INSERT INTO usuarios VALUES ('12345678Ñ','a','b','c','d','e','f','g',1)
 INSERT INTO temas VALUES ('A000000040','a','Tramiteak')
@@ -71,3 +75,4 @@ INSERT INTO usuarios VALUES ('12345678L','a','a','a','a','a','a','a@a.eus',1)
 INSERT INTO usuarios VALUES ('12345678S','a','a','s','a','a','a','r@r.rr',0)
 INSERT INTO usuarios VALUES ('12345678S','a','a','aaaaaaaa','a','a','a','a@aa.eus',1)
 INSERT INTO usuarios VALUES ('12345678D','a','a','aaaaaaaaaa','a','a','a','a@aaaa.eus',1)
+=======

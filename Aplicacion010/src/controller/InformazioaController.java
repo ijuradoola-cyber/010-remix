@@ -11,12 +11,40 @@ import gui.TrabajadorTramiteak;
 import gui.VentanaLogin;
 import model.Usuario;
 
+/**
+ * Clase que controla las funcionalidades de la ventana TrabajadorInformazioa.
+ * 
+ * Permite:
+ * <ul>
+ * <li>Navegar a la ventana de tramites "Tramiteak"</li>
+ * <li>Navegar a la ventana de otros departamentos "Beste Sailak"</li>
+ * <li>Navegar a la ventana de consultas "Kontzultak"</li>
+ * <li>Volver al menu principal del trabajador</li>
+ * <li>Volver al login</li>
+ * </ul>
+ * 
+ * @author Unax
+ * @version 1.1
+ * @since 18-05-2026
+ */
 public class InformazioaController implements ActionListener {
 
+	/**
+	 * Ventana que se emplea
+	 */
 	private TrabajadorInformazioa infoV;
 
+	/**
+	 * Usuario que ha iniciado sesion
+	 */
 	private Usuario usuarioLogeado;
 
+	/**
+	 * Constructor del controller de Informazioa. Permite a los botones estar en escucha y ser llamado en otros lugares.
+	 * 
+	 * @param ventana Ventana empleada en el controller
+	 * @param usuarioLogeado Usuario que ha iniciado sesion
+	 */
 	public InformazioaController(TrabajadorInformazioa ventana, Usuario usuarioLogeado) {
 
 		this.infoV = ventana;
@@ -33,6 +61,11 @@ public class InformazioaController implements ActionListener {
 
 	}
 
+	/**
+	 * Detecta que boton ha sido pulsado y se realiza una accion diferente en base a eso.
+	 * 
+	 * @param e Es la accion que ha ocurrido
+	 */
 	@Override
 	public void actionPerformed(ActionEvent e) {
 
