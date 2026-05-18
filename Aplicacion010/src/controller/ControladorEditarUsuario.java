@@ -191,7 +191,15 @@ public class ControladorEditarUsuario {
 			}
 
 			Usuario u = new Usuario(nan, izena, abizenak, username, pasahitza, telefonoa, helbidea, posta, rol);
-			usuarioDAO.modificarUsuario(u);
+			boolean bien = usuarioDAO.modificarUsuario(u);
+
+			if (bien) {
+				JOptionPane.showMessageDialog(vista, "Erabiltzailea aldatu egin da", "Informazioa",
+						JOptionPane.INFORMATION_MESSAGE);
+			} else {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da erabiltzailea aldatu", "Akatsa",
+						JOptionPane.ERROR_MESSAGE);
+			}
 		}
 
 	}

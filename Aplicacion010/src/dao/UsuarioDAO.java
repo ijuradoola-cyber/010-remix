@@ -90,8 +90,7 @@ public class UsuarioDAO {
 	 *          realizar la consulta.
 	 * @throws SQLException si no se consiguió ejecutar la consulta insert.
 	 */
-	public void crearUsuario(Usuario u) {
-		boolean yes = true;
+	public boolean crearUsuario(Usuario u) {
 		String sql = "INSERT INTO usuarios VALUES (?,?,?,?,?,?,?,?,?)";
 
 		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -108,18 +107,18 @@ public class UsuarioDAO {
 
 			ps.executeUpdate();
 
-		} catch (SQLException e) {
-			yes = false;
-			System.out.println("Error en el metodo crearUsuario(usuario): " + e.getMessage());
-
-		}
-
-		if (yes) {
 			String insert = "INSERT INTO usuarios VALUES ('" + u.getDni() + "','" + u.getNombre() + "','"
 					+ u.getApellidos() + "','" + u.getUsername() + "','" + u.getContrasena() + "','" + u.getTelefono()
 					+ "','" + u.getDireccion() + "','" + u.getCorreo() + "'," + u.getRol() + ")";
 
 			escribirInsert(insert);
+
+			return true;
+		} catch (SQLException e) {
+			System.out.println("Error en el metodo crearUsuario(usuario): " + e.getMessage());
+
+			return false;
+
 		}
 
 	}
@@ -131,7 +130,7 @@ public class UsuarioDAO {
 	 * @param dniEliminar DNI del usuario a eliminar.
 	 * @throws SQLException si no se consiguió ejecutar la consulta delete.
 	 */
-	public void eliminarUsuario(String dniEliminar) {
+	public boolean eliminarUsuario(String dniEliminar) {
 
 		String sql = "DELETE FROM usuarios WHERE dni = ?";
 
@@ -141,9 +140,13 @@ public class UsuarioDAO {
 
 			ps.executeUpdate();
 
+			return true;
+
 		} catch (SQLException e) {
 
 			System.out.println("Error en el metodo eliminarUsuario(usuario): " + e.getMessage());
+
+			return false;
 
 		}
 
@@ -156,7 +159,7 @@ public class UsuarioDAO {
 	 * @param u Objeto Usuario con los parámetros nuevos parámetros del usuario.
 	 * @throws SQLException si no se consiguió ejecutar la consulta update.
 	 */
-	public void modificarUsuario(Usuario u) {
+	public boolean modificarUsuario(Usuario u) {
 		String sql = "UPDATE usuarios SET nombre = ?, apellidos = ?, username = ?, contrasena = ?, telefono = ?,"
 				+ "direccion = ?, correo = ?, rol = ? WHERE dni = ?";
 
@@ -174,9 +177,12 @@ public class UsuarioDAO {
 
 			ps.executeUpdate();
 
+			return true;
 		} catch (SQLException e) {
 
 			System.out.println("Error en el metodo modificarUsuario(usuario): " + e.getMessage());
+
+			return false;
 
 		}
 

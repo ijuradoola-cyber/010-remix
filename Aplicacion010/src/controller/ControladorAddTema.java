@@ -133,7 +133,15 @@ public class ControladorAddTema {
 			String tipo = vista.comboBox.getSelectedItem().toString();
 
 			Tema t = new Tema(codTema, nombre, tipo);
-			temaDAO.crearTema(t);
+			boolean bien = temaDAO.crearTema(t);
+
+			if (bien) {
+				JOptionPane.showMessageDialog(vista, "Gaia gorde egin da", "Informazioa",
+						JOptionPane.INFORMATION_MESSAGE);
+			} else {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia gorde", "Akatsa",
+						JOptionPane.ERROR_MESSAGE);
+			}
 		}
 
 	}

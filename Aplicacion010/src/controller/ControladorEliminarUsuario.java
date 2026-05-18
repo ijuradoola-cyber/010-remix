@@ -138,7 +138,15 @@ public class ControladorEliminarUsuario {
 		}
 
 		if (yes) {
-			usuarioDAO.eliminarUsuario(nan);
+			boolean bien = usuarioDAO.eliminarUsuario(nan);
+
+			if (bien) {
+				JOptionPane.showMessageDialog(vista, "Erabiltzailea ezabatu egin da", "Informazioa",
+						JOptionPane.INFORMATION_MESSAGE);
+			} else {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da erabiltzailea ezabatu", "Akatsa",
+						JOptionPane.ERROR_MESSAGE);
+			}
 		}
 
 	}

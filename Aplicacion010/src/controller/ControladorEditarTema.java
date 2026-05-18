@@ -150,7 +150,14 @@ public class ControladorEditarTema {
 			datos[0] = nombre;
 			datos[1] = nombreN;
 
-			temaDAO.modificarTema(datos);
+			boolean bien = temaDAO.modificarTema(datos);
+
+			if (bien) {
+				JOptionPane.showMessageDialog(vista, "Gaia aldatu egin da", "Informazioa",
+						JOptionPane.INFORMATION_MESSAGE);
+			} else {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia aldatu", "Akatsa", JOptionPane.ERROR_MESSAGE);
+			}
 		}
 
 	}

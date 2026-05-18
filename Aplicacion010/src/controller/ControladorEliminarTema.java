@@ -135,7 +135,15 @@ public class ControladorEliminarTema {
 		}
 
 		if (yes) {
-			temaDAO.eliminarTema(nombre);
+			boolean bien = temaDAO.eliminarTema(nombre);
+
+			if (bien) {
+				JOptionPane.showMessageDialog(vista, "Gaia ezabatu egin da", "Informazioa",
+						JOptionPane.INFORMATION_MESSAGE);
+			} else {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia ezabatu", "Akatsa",
+						JOptionPane.ERROR_MESSAGE);
+			}
 		}
 
 	}

@@ -182,7 +182,15 @@ public class ControladorAddUsuario {
 			}
 
 			Usuario u = new Usuario(nan, izena, abizenak, username, pasahitza, telefonoa, helbidea, posta, rol);
-			usuarioDAO.crearUsuario(u);
+			boolean bien = usuarioDAO.crearUsuario(u);
+
+			if (bien) {
+				JOptionPane.showMessageDialog(vista, "Erabiltzailea gorde egin da", "Informazioa",
+						JOptionPane.INFORMATION_MESSAGE);
+			} else {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da erabiltzailea gorde", "Akatsa",
+						JOptionPane.ERROR_MESSAGE);
+			}
 		}
 
 	}
