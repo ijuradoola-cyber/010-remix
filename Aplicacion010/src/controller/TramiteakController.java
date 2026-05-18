@@ -4,6 +4,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 
+import javax.swing.JOptionPane;
+
 import dao.TemaDAO;
 import gui.MenuTrabajador;
 import gui.TrabajadorBesteSailak;
@@ -86,11 +88,29 @@ public class TramiteakController implements ActionListener {
 		
 		if (e.getSource() == trabV.btnGorde) {
 			
-		    String seleccionado = trabV.getSeleccionado();
+		    String tramSelecionado = trabV.getSeleccionado();
 		    
-		    if (seleccionado != null) {
+		    if (tramSelecionado != null) {
 		        
-		    	System.out.println(seleccionado);
+		    	String[] opciones = {"-", "Euskeraz", "Gazteleraz"};
+
+		    	String selecIdioma = (String) JOptionPane.showInputDialog(
+		    			
+		    	    null,
+		    	    "Zein hizkuntzatan zegoen deia",
+		    	    "Deiaren hizkuntza",
+		    	    JOptionPane.QUESTION_MESSAGE,
+		    	    null,
+		    	    opciones,
+		    	    opciones[0]
+		    	    		
+		    	);
+
+		    	if (selecIdioma != null && selecIdioma != "-") {
+		    		
+		    	    System.out.println("Elegido: " + selecIdioma);
+		    	    
+		    	}
 		    	
 		    }
 		    

@@ -35,22 +35,6 @@ public class MenuTrabajador extends JFrame {
 	public JButton btnIrten;
 
 	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					MenuTrabajador frame = new MenuTrabajador();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
-
-	/**
 	 * Create the frame.
 	 */
 	public MenuTrabajador() {
