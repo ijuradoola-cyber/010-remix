@@ -106,11 +106,12 @@ public class TemaDAO {
 	/**
 	 * Metodo que permite insertar un tema en la base de datos. Prepara una
 	 * consulta, introduce la información del tema a insertar y ejecuta la consulta.
-	 * Imprime la consulta en un fichero.
+	 * Imprime la consulta en un fichero. Devuelve si salió bien o no.
 	 * 
 	 * @param t Objeto tema del que se obtendrá la información requerida para
 	 *          realizar la consulta.
 	 * @throws SQLException si no se consiguió ejecutar la consulta insert.
+	 * @return True si el método se ejecutó correctamente. False en caso contrario.
 	 */
 	public boolean crearTema(Tema t) {
 
@@ -141,11 +142,13 @@ public class TemaDAO {
 	/**
 	 * Método que permite eliminar un tema en la base de datos. Prepara una
 	 * consulta, introduce el nombre del tema a eliminar y ejecuta la consulta.
+	 * Devuelve si salió bien, no afectó a ninguna línea o hubo un error.
 	 * 
 	 * @param name Nombre del tema a eliminar.
 	 * @throws SQLException si no se consiguió ejecutar la consulta delete.
+	 * @return 0 si todo va bien. 1 si se jecutó pero no afectó. 2 hubo un error.
 	 */
-	public boolean eliminarTema(String name) {
+	public int eliminarTema(String name) {
 
 		String sql = "DELETE FROM temas WHERE nombre = ?";
 
@@ -153,26 +156,35 @@ public class TemaDAO {
 
 			ps.setString(1, name);
 
-			ps.executeUpdate();
+			int num = ps.executeUpdate();
 
-			return true;
+			if (num == 0) {
+				return 1;
+			} else {
+				return 0;
+			}
 
+		} catch (SQLIntegrityConstraintViolationException e) {
+			System.out.println("Error por intentar eliminar FK: " + e.getMessage());
+			return 1;
 		} catch (SQLException e) {
 
 			System.out.println("Error en el metodo eliminarTema(tema): " + e.getMessage());
 
-			return false;
+			return 2;
 		}
 
 	}
 
 	/**
 	 * Método que permite actualizar el nombre de un tema. Prepara una consulta, la
-	 * introduce el nombre nuevo y el actual y ejecuta la consulta.
+	 * introduce el nombre nuevo y el actual y ejecuta la consulta. Devuelve si
+	 * salió bien o no.
 	 * 
 	 * @param datos Array de Strings que contiene el nuevo nombre y el nombre por el
 	 *              que se buscará el tema.
 	 * @throws SQLException si no se consiguió ejecutar la consulta update.
+	 * @return True si el método se ejecutó correctamente. False en caso contrario.
 	 */
 	public boolean modificarTema(String[] datos) {
 

@@ -135,12 +135,19 @@ public class ControladorEliminarTema {
 		}
 
 		if (yes) {
-			boolean bien = temaDAO.eliminarTema(nombre);
+			int num = temaDAO.eliminarTema(nombre);
 
-			if (bien) {
+			if (num == 0) {
 				JOptionPane.showMessageDialog(vista, "Gaia ezabatu egin da", "Informazioa",
 						JOptionPane.INFORMATION_MESSAGE);
-			} else {
+			}
+			
+			if (num == 1) {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia ezabatu, kontsultekin lotuta dago",
+						"Informazioa", JOptionPane.INFORMATION_MESSAGE);
+			}
+			
+			if(num == 2) {
 				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia ezabatu", "Akatsa",
 						JOptionPane.ERROR_MESSAGE);
 			}
