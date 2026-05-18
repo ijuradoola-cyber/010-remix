@@ -5,11 +5,11 @@ import java.awt.event.ActionListener;
 
 import gui.MenuTrabajador;
 import gui.TrabajadorTramiteak;
+import gui.VentanaLogin;
 import gui.TrabajadorInformazioa;
 import gui.TrabajadorBesteSailak;
 import gui.TrabajadorKontzultak;
 import model.Usuario;
-import view.VentanaLogin;
 
 /**
  * Clase que controla las funcionalidades de la ventana MenuTrabajador. Permite

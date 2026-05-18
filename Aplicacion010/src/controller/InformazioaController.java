@@ -8,8 +8,8 @@ import gui.TrabajadorBesteSailak;
 import gui.TrabajadorInformazioa;
 import gui.TrabajadorKontzultak;
 import gui.TrabajadorTramiteak;
+import gui.VentanaLogin;
 import model.Usuario;
-import view.VentanaLogin;
 
 public class InformazioaController implements ActionListener {
 	

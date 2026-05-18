@@ -12,9 +12,9 @@ import gui.TrabajadorBesteSailak;
 import gui.TrabajadorInformazioa;
 import gui.TrabajadorKontzultak;
 import gui.TrabajadorTramiteak;
+import gui.VentanaLogin;
 import model.Consulta;
 import model.Usuario;
-import view.VentanaLogin;
 
 /**
  * Clase que controla las funcionalidades de la ventana TrabajadorKontzultak.

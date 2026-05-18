@@ -6,7 +6,6 @@ import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
 
 import dao.UsuarioDAO;
-import view.VentanaLogin;
 import gui.*;
 import model.Usuario;
 

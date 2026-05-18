@@ -1,4 +1,4 @@
-package view;
+package gui;
 
 import javax.swing.JFrame;
 import javax.swing.border.EmptyBorder;

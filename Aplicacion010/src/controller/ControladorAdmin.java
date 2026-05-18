@@ -2,7 +2,6 @@ package controller;
 
 import java.awt.event.*;
 import gui.*;
-import view.VentanaLogin;
 
 /**
  * Clase que controla las funcionalidades de la ventana Admin.
