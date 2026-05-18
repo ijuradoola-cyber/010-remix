@@ -106,7 +106,7 @@ public class ControladorAddTema {
 	 * Método que recoge información para llamar al DAO e insertar un tema.
 	 */
 	private void crearTema() {
-		String codTema = "";
+		String codTema = temaDAO.generarCodTema();
 		String nombre = vista.txtGaia.getText();
 		String tipo = vista.comboBox.getSelectedItem().toString();
 

@@ -14,19 +14,19 @@ import gui.VentanaLogin;
 import model.Usuario;
 
 public class TramiteakController implements ActionListener {
-	
+
 	private TrabajadorTramiteak trabV;
-	
+
 	private TemaDAO daoTema;
-	
+
 	private Usuario usuarioLogeado;
-	
+
 	public TramiteakController(TrabajadorTramiteak ventana, Usuario usuarioLogeado) {
-		
+
 		this.trabV = ventana;
 		this.daoTema = new TemaDAO();
 		this.usuarioLogeado = usuarioLogeado;
-		
+
 		this.trabV.btnTramiteak.addActionListener(this);
 		this.trabV.btnInformazioa.addActionListener(this);
 		this.trabV.btnBesteS.addActionListener(this);
@@ -34,95 +34,95 @@ public class TramiteakController implements ActionListener {
 		this.trabV.btnGorde.addActionListener(this);
 		this.trabV.btnAtzera.addActionListener(this);
 		this.trabV.btnIrten.addActionListener(this);
-		
+
 		this.trabV.setVisible(true);
-		
+
 		cargarTramiteak();
-		
+
 	}
-	
+
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		
+
 		if (e.getSource() == trabV.btnTramiteak) {
 
 			TrabajadorTramiteak ventanaTramiteak = new TrabajadorTramiteak();
-			
+
 			new TramiteakController(ventanaTramiteak, usuarioLogeado);
-			
+
 			trabV.dispose();
 
 		}
-		
+
 		if (e.getSource() == trabV.btnInformazioa) {
 
 			TrabajadorInformazioa ventanaInfo = new TrabajadorInformazioa();
-			
-			new InformazioaController (ventanaInfo, usuarioLogeado);
-			
+
+			new InformazioaController(ventanaInfo, usuarioLogeado);
+
 			trabV.dispose();
 
 		}
-		
+
 		if (e.getSource() == trabV.btnBesteS) {
 
 			TrabajadorBesteSailak ventanaBesteS = new TrabajadorBesteSailak();
-			
-			new BesteSailakController (ventanaBesteS, usuarioLogeado);
-			
+
+			new BesteSailakController(ventanaBesteS, usuarioLogeado);
+
 			trabV.dispose();
 
 		}
-		
+
 		if (e.getSource() == trabV.btnKontzultak) {
-			
+
 			TrabajadorKontzultak ventanaKontzultak = new TrabajadorKontzultak();
-			
-			new KontzultakController (ventanaKontzultak, usuarioLogeado);
-			
+
+			new KontzultakController(ventanaKontzultak, usuarioLogeado);
+
 			trabV.dispose();
-			
+
 		}
-		
+
 		if (e.getSource() == trabV.btnGorde) {
-			
-		    String seleccionado = trabV.getSeleccionado();
-		    
-		    if (seleccionado != null) {
-		        
-		    	System.out.println(seleccionado);
-		    	
-		    }
-		    
+
+			String seleccionado = trabV.getSeleccionado();
+
+			if (seleccionado != null) {
+
+				System.out.println(seleccionado);
+
+			}
+
 		}
-		
+
 		if (e.getSource() == trabV.btnAtzera) {
 
 			MenuTrabajador ventanaTrabajador = new MenuTrabajador();
-			
+
 			new MenuTrabajadorController(ventanaTrabajador, usuarioLogeado);
-			
+
 			trabV.dispose();
 
 		}
-		
+
 		if (e.getSource() == trabV.btnIrten) {
 
 			VentanaLogin ventanaLogin = new VentanaLogin();
-			
+
 			new LoginController(ventanaLogin);
-			
+
 			trabV.dispose();
 
 		}
-		
+
 	}
-	
-    private void cargarTramiteak() {
-    	
-        ArrayList<String> tramiteak = daoTema.getSailakTramiteak(0);
-        trabV.cargaTramiteak(tramiteak);
-        
-    }
-	
+
+	private void cargarTramiteak() {
+
+		ArrayList<String> tramiteak = daoTema.getSailakTramiteak(0);
+		trabV.cargaTramiteak(tramiteak);
+
+	}
+
 }

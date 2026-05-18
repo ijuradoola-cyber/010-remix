@@ -209,40 +209,83 @@ public class TemaDAO {
 			e.printStackTrace();
 		}
 	}
-	
+
 	// Metodo para recuperar los tramites (Opcion 0) o los departamentos (Opcion 1)
-	public ArrayList<String> getSailakTramiteak (int opcion) {
-		
+	public ArrayList<String> getSailakTramiteak(int opcion) {
+
 		ArrayList<String> lista = new ArrayList<>();
-		
+
 		String sql = "";
-		
+
 		switch (opcion) {
-		
-			case 0 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Tramiteak'";
-			case 1 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Sailak'";
-		
+
+		case 0 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Tramiteak'";
+		case 1 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Sailak'";
+
 		}
-		
+
 		try (Connection con = Conexion.getConexion();
-			PreparedStatement ps = con.prepareStatement(sql);
-			ResultSet rs = ps.executeQuery()) {
-			
-			while(rs.next()) {
-				
+				PreparedStatement ps = con.prepareStatement(sql);
+				ResultSet rs = ps.executeQuery()) {
+
+			while (rs.next()) {
+
 				String dato = rs.getString("nombre");
-				
+
 				lista.add(dato);
-				
+
 			}
-			
+
 		} catch (SQLException e) {
-			
+
 			System.out.println("Error en el metodo getSailakTramiteak(): " + e.getMessage());
-			
+
 		}
-		
+
 		return lista;
-		
+
+	}
+
+	/**
+	 * Método para generar códigos de forma autoincremental en formato "1 letra + 9
+	 * dígitos". Recorre la base de datos hasta encontrar el código más alto y sumar
+	 * uno.
+	 * 
+	 * @return "A000000001" si no existen consultas. El código más alto posible en
+	 *         caso contrario.
+	 */
+	public String generarCodTema() {
+
+		ArrayList<Tema> lista = getTemasCompletos();
+
+		// Si la lista está vacía
+		if (lista.isEmpty()) {
+			return "A000000001";
+		}
+
+		// Buscamos el código más alto
+		String codMax = "A000000000";
+		for (Tema t : lista) {
+			if (t.getCodTema() != null && t.getCodTema().compareTo(codMax) > 0) {
+				codMax = t.getCodTema();
+			}
+		}
+
+		// Separamos la letra y el número
+		char letra = codMax.charAt(0);
+		int numero = Integer.parseInt(codMax.substring(1));
+
+		// Sumamos 1 al número
+		numero++;
+
+		// Si el número se pasa de 999999999, subimos letra y reiniciamos
+		if (numero > 999999999) {
+			letra++;
+			numero = 1;
+		}
+
+		// Formateamos: 1 letra + 9 dígitos rellenando con ceros a la izquierda
+		return letra + String.format("%09d", numero);
+
 	}
 }

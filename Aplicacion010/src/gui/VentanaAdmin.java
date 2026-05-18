@@ -97,11 +97,9 @@ public class VentanaAdmin extends JFrame {
 		lblDesc.setBounds(80, 150, 500, 26);
 		contentPane.add(lblDesc);
 
-		CardPanel cardUsers = createDashboardCard(
-				"Erabiltzaileak",
+		CardPanel cardUsers = createDashboardCard("Erabiltzaileak",
 				"Kudeatu sistemako erabiltzaileak: sortu, editatu eta ezabatu.",
-				IconFactory.usersIcon(48, UIConstants.PRIMARY),
-				80, 210, 520, 230);
+				IconFactory.usersIcon(48, UIConstants.PRIMARY), 80, 210, 520, 230);
 		contentPane.add(cardUsers);
 
 		btnUsu.setBounds(30, 170, 180, UIConstants.BUTTON_HEIGHT);
@@ -109,11 +107,8 @@ public class VentanaAdmin extends JFrame {
 		cardUsers.add(btnUsu);
 
 		// ── Gaiak txartela ──────────────────────────────────────
-		CardPanel cardTopics = createDashboardCard(
-				"Gaiak",
-				"Kudeatu kontsulta gaiak: tramiteak eta sailak.",
-				IconFactory.topicIcon(48, UIConstants.PRIMARY_LIGHT),
-				680, 210, 520, 230);
+		CardPanel cardTopics = createDashboardCard("Gaiak", "Kudeatu kontsulta gaiak: tramiteak eta sailak.",
+				IconFactory.topicIcon(48, UIConstants.PRIMARY_LIGHT), 680, 210, 520, 230);
 		contentPane.add(cardTopics);
 
 		btnTem.setBounds(30, 170, 180, UIConstants.BUTTON_HEIGHT);
@@ -132,8 +127,8 @@ public class VentanaAdmin extends JFrame {
 		setVisible(true);
 	}
 
-	private CardPanel createDashboardCard(String title, String description, ImageIcon icon,
-			int x, int y, int w, int h) {
+	private CardPanel createDashboardCard(String title, String description, ImageIcon icon, int x, int y, int w,
+			int h) {
 		CardPanel card = new CardPanel();
 		card.setBounds(x, y, w, h);
 		card.setCursor(new Cursor(Cursor.HAND_CURSOR));

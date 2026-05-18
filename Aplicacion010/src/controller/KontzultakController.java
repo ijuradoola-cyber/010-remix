@@ -36,7 +36,7 @@ public class KontzultakController implements ActionListener {
 	 * DAO de las consultas
 	 */
 	private ConsultaDAO daoConsulta;
-	
+
 	private Usuario usuarioLogeado;
 
 	/**
@@ -50,7 +50,7 @@ public class KontzultakController implements ActionListener {
 		this.konV = ventana;
 		this.daoConsulta = new ConsultaDAO();
 		this.usuarioLogeado = usuarioLogeado;
-		
+
 		// Asociacion botones a ActionListener
 
 		this.konV.btnTramiteak.addActionListener(this);
@@ -74,59 +74,59 @@ public class KontzultakController implements ActionListener {
 		if (e.getSource() == konV.btnTramiteak) {
 
 			TrabajadorTramiteak ventanaTramiteak = new TrabajadorTramiteak();
-			
+
 			new TramiteakController(ventanaTramiteak, usuarioLogeado);
 
 		}
-		
+
 		if (e.getSource() == konV.btnInformazioa) {
 
 			TrabajadorInformazioa ventanaInfo = new TrabajadorInformazioa();
-			
-			new InformazioaController (ventanaInfo, usuarioLogeado);
+
+			new InformazioaController(ventanaInfo, usuarioLogeado);
 
 		}
-		
+
 		if (e.getSource() == konV.btnBesteS) {
 
 			TrabajadorBesteSailak ventanaBesteS = new TrabajadorBesteSailak();
-			
-			new BesteSailakController (ventanaBesteS, usuarioLogeado);
+
+			new BesteSailakController(ventanaBesteS, usuarioLogeado);
 
 		}
-		
+
 		if (e.getSource() == konV.btnKontzultak) {
-			
+
 			TrabajadorKontzultak ventanaKontzultak = new TrabajadorKontzultak();
-			
-			new KontzultakController (ventanaKontzultak, usuarioLogeado);
-			
+
+			new KontzultakController(ventanaKontzultak, usuarioLogeado);
+
 			konV.dispose();
-			
+
 		}
-		
+
 		if (e.getSource() == konV.btnBilatu) {
 
 			actualizarTabla(aplicarFiltro(daoConsulta.getConsultas()));
 
 		}
-		
+
 		if (e.getSource() == konV.btnAtzera) {
 
 			MenuTrabajador ventanaTrabajador = new MenuTrabajador();
-			
+
 			new MenuTrabajadorController(ventanaTrabajador, usuarioLogeado);
-			
+
 			konV.dispose();
 
 		}
-		
+
 		if (e.getSource() == konV.btnIrten) {
 
 			VentanaLogin ventanaLogin = new VentanaLogin();
-			
+
 			new LoginController(ventanaLogin);
-			
+
 			konV.dispose();
 
 		}
