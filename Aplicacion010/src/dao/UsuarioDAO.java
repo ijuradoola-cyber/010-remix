@@ -158,8 +158,6 @@ public class UsuarioDAO {
 	 * @throws SQLException si no se consiguió ejecutar la consulta update.
 	 */
 	public void modificarUsuario(Usuario u) {
-		int num = 0;
-		num = u.getRol();
 		String sql = "UPDATE usuarios SET nombre = ?, apellidos = ?, username = ?, contrasena = ?, telefono = ?,"
 				+ "direccion = ?, correo = ?, rol = ? WHERE dni = ?";
 
