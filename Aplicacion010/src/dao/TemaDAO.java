@@ -210,7 +210,12 @@ public class TemaDAO {
 		}
 	}
 
-	// Metodo para recuperar los tramites (Opcion 0) o los departamentos (Opcion 1)
+	/**
+	 * Devuelve una lista con los nombres de los tramites o otros departamentos dependiendo del numero introducido por parametro.
+	 * 
+	 * @param opcion Se introduce un 0 para que la funcion devuelva los tramites y un 1 para que devuelva los otros departamentos
+	 * @return Retorna un ArrayList de tipo String con los nombres
+	 */
 	public ArrayList<String> getSailakTramiteak(int opcion) {
 
 		ArrayList<String> lista = new ArrayList<>();
@@ -219,8 +224,8 @@ public class TemaDAO {
 
 		switch (opcion) {
 
-		case 0 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Tramiteak'";
-		case 1 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Sailak'";
+			case 0 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Tramiteak'";
+			case 1 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Sailak'";
 
 		}
 
@@ -287,5 +292,44 @@ public class TemaDAO {
 		// Formateamos: 1 letra + 9 dígitos rellenando con ceros a la izquierda
 		return letra + String.format("%09d", numero);
 
+	}
+	
+	/**
+	 * Devuelve un objeto de tipo Tema introduciendo por paramentro el nombre del tema que quieres obtener.
+	 * 
+	 * @param nomTema Nombre del tema en formato String
+	 * @return Objeto de tipo Tema del nombre introducido y la informacion pertinente.
+	 */
+	public Tema devolverTema (String nomTema) {
+		
+		Tema t = new Tema();
+		
+		String sql = "SELECT * FROM temas WHERE nombre = ?";
+		
+		try (Connection con = Conexion.getConexion();
+			PreparedStatement ps = con.prepareStatement(sql)) {
+			
+			ps.setString(1, nomTema);
+			
+			try (ResultSet rs = ps.executeQuery()) {
+				
+				while(rs.next()) {
+					
+					t.setCodTema(rs.getString("cod_tema"));
+					t.setNombre(rs.getString("nombre"));
+					t.setTipo(rs.getString("tipo"));
+					
+				}
+				
+			}
+			
+		} catch (SQLException e) {
+			
+			System.out.println("Error en el metodo devolverTema(nomTema): " + e.getMessage());
+			
+		}
+		
+		return t;
+		
 	}
 }

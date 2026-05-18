@@ -21,6 +21,16 @@ import model.Usuario;
  * Permite filtrar seleccionar unas consultas concretas según los filtros
  * establecidos.
  * 
+ * Permite:
+ * <ul>
+ * <li>Navegar a la ventana de tramites "Tramiteak"</li>
+ * <li>Navegar a la ventana de informacion "Informazioa"</li>
+ * <li>Navegar a la ventana de otros departamentos "Beste Sailak"</li>
+ * <li>Realizar consultas de los registros con filtros</li>
+ * <li>Volver al menu principal del trabajador</li>
+ * <li>Volver al login</li>
+ * </ul>
+ * 
  * @author Unax
  * @version 1.0
  * @since 15-05-2026
@@ -37,6 +47,9 @@ public class KontzultakController implements ActionListener {
 	 */
 	private ConsultaDAO daoConsulta;
 
+	/**
+	 * Usuario que ha iniciado sesion
+	 */
 	private Usuario usuarioLogeado;
 
 	/**
@@ -44,6 +57,7 @@ public class KontzultakController implements ActionListener {
 	 * eventos de la ventana y ejecutar lo relacionado a cada evento.
 	 * 
 	 * @param ventana TrabajadorKontzultak, la ventana que recibe.
+	 * @param usuarioLogeado Usuario que ha iniciado sesion
 	 */
 	public KontzultakController(TrabajadorKontzultak ventana, Usuario usuarioLogeado) {
 
@@ -66,7 +80,9 @@ public class KontzultakController implements ActionListener {
 	}
 
 	/**
-	 * Método que llama al método para actualizar la tabla
+	 * Detecta que boton ha sido pulsado y se realiza una accion diferente en base a eso.
+	 * 
+	 * @param e Es la accion que ha ocurrido
 	 */
 	@Override
 	public void actionPerformed(ActionEvent e) {
@@ -213,11 +229,11 @@ public class KontzultakController implements ActionListener {
 	}
 
 	/**
-	 * Permite convertir de forma segura un mes en un entero para que sea más fácil
+	 * Transforma el mes seleccionado, de escrito a número en string para que sea más fácil
 	 * de gestionar a la hora de hacer una consulta.
 	 * 
 	 * @param mesEscrito Mes que se quiere convertir.
-	 * @return Entero que traduce el mes.
+	 * @return String del número del mes seleccionado
 	 */
 	private String convertirMes(String mesEscrito) {
 
@@ -307,6 +323,12 @@ public class KontzultakController implements ActionListener {
 
 	}
 
+	/**
+	 * Convierte el idioma seleccionado para adaptarlo a la base de datos
+	 * 
+	 * @param idiomaSelec Idioma seleccionado por el usuario
+	 * @return Idioma seleccionado por el usuario adaptado al formato de la DB
+	 */
 	private String convertirIdioma(String idiomaSelec) {
 
 		if (idiomaSelec.equalsIgnoreCase("Gaztelera")) {
@@ -321,6 +343,12 @@ public class KontzultakController implements ActionListener {
 
 	}
 
+	/**
+	 * Convierte el tema seleccionado para adaptarlo a la base de datos
+	 * 
+	 * @param gaiaSelec Tema seleccionado por el usuario
+	 * @return Tema seleccionado por el usuario adaptado a la DB
+	 */
 	private String convertirGaia(String gaiaSelec) {
 
 		switch (gaiaSelec) {
