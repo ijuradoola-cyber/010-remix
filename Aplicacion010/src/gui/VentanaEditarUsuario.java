@@ -31,7 +31,6 @@ public class VentanaEditarUsuario extends JFrame {
 	public JButton btnAdd;
 	public JButton btnEzbt;
 	public JButton btnAld;
-	public JButton btnLog;
 	public JButton btnAtz;
 	public ModernButton btnGorde;
 
@@ -89,10 +88,6 @@ public class VentanaEditarUsuario extends JFrame {
 		btnAld = SidebarPanel.createNavButton("Aldatu", IconFactory.editIcon(16, Color.WHITE), true);
 		btnAld.setBounds(0, 209, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAld);
-
-		btnLog = SidebarPanel.createNavButton("Saioa hasi", IconFactory.loginIcon(16, new Color(180, 200, 220)), false);
-		btnLog.setBounds(0, 295, UIConstants.SIDEBAR_WIDTH, 44);
-		sidebar.add(btnLog);
 
 		btnAtz = SidebarPanel.createNavButton("Atzera", IconFactory.backIcon(16, new Color(180, 200, 220)), false);
 		btnAtz.setBounds(0, 342, UIConstants.SIDEBAR_WIDTH, 44);

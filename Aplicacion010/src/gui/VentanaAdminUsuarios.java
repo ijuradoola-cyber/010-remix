@@ -28,7 +28,6 @@ public class VentanaAdminUsuarios extends JFrame {
 	public JButton btnAdd;
 	public JButton btnEzbt;
 	public JButton btnAld;
-	public JButton btnLog;
 	public JButton btnAtz;
 
 	/**
@@ -85,10 +84,6 @@ public class VentanaAdminUsuarios extends JFrame {
 		separator.setForeground(new Color(120, 160, 190));
 		separator.setBounds(20, 275, 180, 16);
 		sidebar.add(separator);
-
-		btnLog = SidebarPanel.createNavButton("Saioa hasi", IconFactory.loginIcon(16, new Color(180, 200, 220)), false);
-		btnLog.setBounds(0, 295, UIConstants.SIDEBAR_WIDTH, 44);
-		sidebar.add(btnLog);
 
 		btnAtz = SidebarPanel.createNavButton("Atzera", IconFactory.backIcon(16, new Color(180, 200, 220)), false);
 		btnAtz.setBounds(0, 342, UIConstants.SIDEBAR_WIDTH, 44);

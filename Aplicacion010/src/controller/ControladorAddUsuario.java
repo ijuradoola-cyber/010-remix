@@ -84,18 +84,6 @@ public class ControladorAddUsuario {
 
 		});
 
-		// Accion del boton btnLog
-		this.vista.btnLog.addActionListener(new ActionListener() {
-
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				VentanaLogin login = new VentanaLogin();
-				new LoginController(login);
-				vista.dispose();
-			}
-
-		});
-
 		// Accion del boton btnAtz
 		this.vista.btnAtz.addActionListener(new ActionListener() {
 
@@ -137,13 +125,13 @@ public class ControladorAddUsuario {
 		if (nan.trim().isEmpty() || izena.trim().isEmpty() || abizenak.trim().isEmpty() || username.trim().isEmpty()
 				|| pasahitza.trim().isEmpty() || telefonoa.trim().isEmpty() || helbidea.trim().isEmpty()
 				|| posta.trim().isEmpty()) {
-			JOptionPane.showMessageDialog(vista, "Eremu guztiak bete", "Errorea", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(vista, "Eremu guztiak bete", "Akatsa", JOptionPane.ERROR_MESSAGE);
 			yes = false;
 		}
 
 		if (yes) {
 			if (!posta.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
-				JOptionPane.showMessageDialog(vista, "Posta formatu okerra (adibidea@email.com)", "Errorea",
+				JOptionPane.showMessageDialog(vista, "Posta formatu okerra (adibidea@email.com)", "Akatsa",
 						JOptionPane.ERROR_MESSAGE);
 				yes = false;
 			}
@@ -151,7 +139,7 @@ public class ControladorAddUsuario {
 
 		if (yes) {
 			if (!nan.matches("^[0-9]{8}[a-zA-Z]$")) {
-				JOptionPane.showMessageDialog(vista, "NAN formatu okerra (12345678A)", "Errorea",
+				JOptionPane.showMessageDialog(vista, "NAN formatu okerra (12345678A)", "Akatsa",
 						JOptionPane.ERROR_MESSAGE);
 				yes = false;
 			}
@@ -162,18 +150,18 @@ public class ControladorAddUsuario {
 		if (yes) {
 			for (int i = 0; i < lista.size(); i++) {
 				if (nan.equalsIgnoreCase(lista.get(i).getDni())) {
-					JOptionPane.showMessageDialog(vista, "NAN errepikatua", "Errorea", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(vista, "NAN errepikatua", "Akatsa", JOptionPane.ERROR_MESSAGE);
 					yes = false;
 					break;
 				}
 				if (username.equalsIgnoreCase(lista.get(i).getUsername())) {
-					JOptionPane.showMessageDialog(vista, "Erabiltzaile izen errepikatua", "Errorea",
+					JOptionPane.showMessageDialog(vista, "Erabiltzaile izen errepikatua", "Akatsa",
 							JOptionPane.ERROR_MESSAGE);
 					yes = false;
 					break;
 				}
 				if (posta.equalsIgnoreCase(lista.get(i).getCorreo())) {
-					JOptionPane.showMessageDialog(vista, "Posta errepikatua", "Errorea", JOptionPane.ERROR_MESSAGE);
+					JOptionPane.showMessageDialog(vista, "Posta errepikatua", "Akatsa", JOptionPane.ERROR_MESSAGE);
 					yes = false;
 					break;
 				}

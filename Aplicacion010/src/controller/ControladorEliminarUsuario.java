@@ -84,18 +84,6 @@ public class ControladorEliminarUsuario {
 
 		});
 
-		// Accion del boton btnLog
-		this.vista.btnLog.addActionListener(new ActionListener() {
-
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				VentanaLogin login = new VentanaLogin();
-				new LoginController(login);
-				vista.dispose();
-			}
-
-		});
-
 		// Accion del boton btnAtz
 		this.vista.btnAtz.addActionListener(new ActionListener() {
 
@@ -129,8 +117,7 @@ public class ControladorEliminarUsuario {
 		nan = nan.toUpperCase();
 
 		if (nan.isEmpty() || !nan.matches("^[0-9]{8}[a-zA-Z]$")) {
-			JOptionPane.showMessageDialog(vista, "NAN formatu okerra (12345678A)", "Errorea",
-					JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(vista, "NAN formatu okerra (12345678A)", "Akatsa", JOptionPane.ERROR_MESSAGE);
 			yes = false;
 		}
 
@@ -145,7 +132,7 @@ public class ControladorEliminarUsuario {
 			}
 
 			if (!nanAurkitua) {
-				JOptionPane.showMessageDialog(vista, "NAN ezezaguna", "Errorea", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(vista, "NAN ezezaguna", "Akatsa", JOptionPane.ERROR_MESSAGE);
 				yes = false;
 			}
 		}

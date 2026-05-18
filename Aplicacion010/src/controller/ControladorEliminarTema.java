@@ -114,7 +114,7 @@ public class ControladorEliminarTema {
 		String nombre = vista.textTema.getText();
 
 		if (nombre.trim().isEmpty()) {
-			JOptionPane.showMessageDialog(vista, "Hutsunea bete", "Errorea", JOptionPane.ERROR_MESSAGE);
+			JOptionPane.showMessageDialog(vista, "Hutsunea bete", "Akatsa", JOptionPane.ERROR_MESSAGE);
 			yes = false;
 		}
 
@@ -129,7 +129,7 @@ public class ControladorEliminarTema {
 			}
 
 			if (!nomAurkitua) {
-				JOptionPane.showMessageDialog(vista, "Izen ezezaguna", "Errorea", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(vista, "Izen ezezaguna", "Akatsa", JOptionPane.ERROR_MESSAGE);
 				yes = false;
 			}
 		}

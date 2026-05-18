@@ -131,7 +131,7 @@ public class ControladorEditarTema {
 			}
 
 			if (!nomAurkitua) {
-				JOptionPane.showMessageDialog(vista, "Izen zahar ezezaguna", "Errorea", JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(vista, "Izen zahar ezezaguna", "Akatsa", JOptionPane.ERROR_MESSAGE);
 				yes = false;
 			}
 

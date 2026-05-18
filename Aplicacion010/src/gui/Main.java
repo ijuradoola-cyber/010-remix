@@ -6,9 +6,9 @@ public class Main {
 
 	public static void main(String[] args) {
 
-		VentanaAdmin login = new VentanaAdmin();
+		VentanaLogin login = new VentanaLogin();
 
-		new ControladorAdmin(login);
+		new LoginController(login);
 
 	}
 
