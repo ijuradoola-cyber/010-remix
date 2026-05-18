@@ -5,11 +5,11 @@ import java.awt.event.ActionListener;
 
 import gui.MenuTrabajador;
 import gui.TrabajadorTramiteak;
+import gui.VentanaLogin;
 import gui.TrabajadorInformazioa;
 import gui.TrabajadorBesteSailak;
 import gui.TrabajadorKontzultak;
 import model.Usuario;
-import view.VentanaLogin;
 
 /**
  * Clase que controla las funcionalidades de la ventana MenuTrabajador. Permite
@@ -64,53 +64,53 @@ public class MenuTrabajadorController implements ActionListener {
 		if (e.getSource() == vt.btnTramiteak) {
 
 			TrabajadorTramiteak ventanaTramiteak = new TrabajadorTramiteak();
-			
+
 			new TramiteakController(ventanaTramiteak, usuarioLogeado);
-			
+
 			vt.dispose();
 
 		}
-		
+
 		if (e.getSource() == vt.btnInformazioa) {
 
 			TrabajadorInformazioa ventanaInfo = new TrabajadorInformazioa();
-			
-			new InformazioaController (ventanaInfo, usuarioLogeado);
-			
+
+			new InformazioaController(ventanaInfo, usuarioLogeado);
+
 			vt.dispose();
 
 		}
-		
+
 		if (e.getSource() == vt.btnBesteS) {
 
 			TrabajadorBesteSailak ventanaBesteS = new TrabajadorBesteSailak();
-			
-			new BesteSailakController (ventanaBesteS, usuarioLogeado);
-			
+
+			new BesteSailakController(ventanaBesteS, usuarioLogeado);
+
 			vt.dispose();
 
 		}
-		
+
 		if (e.getSource() == vt.btnKontzultak) {
-			
+
 			TrabajadorKontzultak ventanaKontzultak = new TrabajadorKontzultak();
-			
-			new KontzultakController (ventanaKontzultak, usuarioLogeado);
-			
+
+			new KontzultakController(ventanaKontzultak, usuarioLogeado);
+
 			vt.dispose();
-			
+
 		}
-		
+
 		if (e.getSource() == vt.btnAtzera) {
 
 			VentanaLogin ventanaLogin = new VentanaLogin();
-			
-			new LoginController (ventanaLogin);
-			
+
+			new LoginController(ventanaLogin);
+
 			vt.dispose();
 
 		}
-		
+
 		if (e.getSource() == vt.btnIrten) {
 
 			System.exit(0);

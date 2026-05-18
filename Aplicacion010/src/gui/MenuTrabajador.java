@@ -70,23 +70,23 @@ public class MenuTrabajador extends JFrame {
 		sidebar.add(lblSection);
 
 		// Nabigazio botoiak
-		btnTramiteak = SidebarPanel.createNavButton("Tramiteak",
-				IconFactory.documentIcon(16, new Color(180, 200, 220)), false);
+		btnTramiteak = SidebarPanel.createNavButton("Tramiteak", IconFactory.documentIcon(16, new Color(180, 200, 220)),
+				false);
 		btnTramiteak.setBounds(0, 115, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnTramiteak);
 
-		btnInformazioa = SidebarPanel.createNavButton("Informazioa",
-				IconFactory.infoIcon(16, new Color(180, 200, 220)), false);
+		btnInformazioa = SidebarPanel.createNavButton("Informazioa", IconFactory.infoIcon(16, new Color(180, 200, 220)),
+				false);
 		btnInformazioa.setBounds(0, 162, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnInformazioa);
 
-		btnBesteS = SidebarPanel.createNavButton("Beste Sailak",
-				IconFactory.buildingIcon(16, new Color(180, 200, 220)), false);
+		btnBesteS = SidebarPanel.createNavButton("Beste Sailak", IconFactory.buildingIcon(16, new Color(180, 200, 220)),
+				false);
 		btnBesteS.setBounds(0, 209, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnBesteS);
 
-		btnKontzultak = SidebarPanel.createNavButton("Kontzultak",
-				IconFactory.listIcon(16, new Color(180, 200, 220)), false);
+		btnKontzultak = SidebarPanel.createNavButton("Kontzultak", IconFactory.listIcon(16, new Color(180, 200, 220)),
+				false);
 		btnKontzultak.setBounds(0, 256, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnKontzultak);
 
@@ -97,13 +97,11 @@ public class MenuTrabajador extends JFrame {
 		lblSep.setBounds(20, 330, 180, 16);
 		sidebar.add(lblSep);
 
-		btnAtzera = SidebarPanel.createNavButton("Atzera",
-				IconFactory.backIcon(16, new Color(180, 200, 220)), false);
+		btnAtzera = SidebarPanel.createNavButton("Atzera", IconFactory.backIcon(16, new Color(180, 200, 220)), false);
 		btnAtzera.setBounds(0, 355, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAtzera);
 
-		btnIrten = SidebarPanel.createNavButton("Irten",
-				IconFactory.logoutIcon(16, new Color(239, 100, 100)), false);
+		btnIrten = SidebarPanel.createNavButton("Irten", IconFactory.logoutIcon(16, new Color(239, 100, 100)), false);
 		btnIrten.setBounds(0, 402, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnIrten);
 
@@ -130,40 +128,28 @@ public class MenuTrabajador extends JFrame {
 		int gap = 30;
 
 		// Tramiteak txartela
-		CardPanel cardTram = createDashCard(
-				"Tramiteak",
+		CardPanel cardTram = createDashCard("Tramiteak",
 				"Kudeatu herritarren tramiteak: erregistroa, kontsultak eta izapideak.",
-				IconFactory.documentIcon(42, UIConstants.PRIMARY),
-				cx, 120, cardW, cardH);
+				IconFactory.documentIcon(42, UIConstants.PRIMARY), cx, 120, cardW, cardH);
 		contentPane.add(cardTram);
 
 		// Informazioa txartela
-		CardPanel cardInfo = createDashCard(
-				"Informazioa",
-				"Eskatu informazioa udal zerbitzu eta prozeduren inguruan.",
-				IconFactory.infoIcon(42, UIConstants.PRIMARY_LIGHT),
-				cx + cardW + gap, 120, cardW, cardH);
+		CardPanel cardInfo = createDashCard("Informazioa", "Eskatu informazioa udal zerbitzu eta prozeduren inguruan.",
+				IconFactory.infoIcon(42, UIConstants.PRIMARY_LIGHT), cx + cardW + gap, 120, cardW, cardH);
 		contentPane.add(cardInfo);
 
 		// Beste Sailak txartela
-		CardPanel cardSail = createDashCard(
-				"Beste Sailak",
-				"Bideratu kontsultak dagokien udal sailetara.",
-				IconFactory.buildingIcon(42, new Color(16, 150, 130)),
-				cx, 120 + cardH + gap, cardW, cardH);
+		CardPanel cardSail = createDashCard("Beste Sailak", "Bideratu kontsultak dagokien udal sailetara.",
+				IconFactory.buildingIcon(42, new Color(16, 150, 130)), cx, 120 + cardH + gap, cardW, cardH);
 		contentPane.add(cardSail);
 
 		// Kontzultak txartela
-		CardPanel cardKont = createDashCard(
-				"Kontzultak",
-				"Bilatu eta kudeatu egindako kontsulta guztiak iragazkiekin.",
-				IconFactory.listIcon(42, UIConstants.WARNING),
-				cx + cardW + gap, 120 + cardH + gap, cardW, cardH);
+		CardPanel cardKont = createDashCard("Kontzultak", "Bilatu eta kudeatu egindako kontsulta guztiak iragazkiekin.",
+				IconFactory.listIcon(42, UIConstants.WARNING), cx + cardW + gap, 120 + cardH + gap, cardW, cardH);
 		contentPane.add(cardKont);
 
 		// ── Beheko informazioa ───────────────────────────────────
-		JLabel lblFooter = new JLabel(
-				"010 Zerbitzua - Bermeoko Udala  |  Iker Jurado & Unax Navarro  |  DAW 2025/26");
+		JLabel lblFooter = new JLabel("010 Zerbitzua - Bermeoko Udala  |  Iker Jurado & Unax Navarro  |  DAW 2025/26");
 		lblFooter.setFont(UIConstants.SMALL);
 		lblFooter.setForeground(UIConstants.TEXT_SECONDARY);
 		lblFooter.setHorizontalAlignment(SwingConstants.CENTER);
@@ -174,8 +160,7 @@ public class MenuTrabajador extends JFrame {
 	/**
 	 * Dashboard txartel bat sortzen du.
 	 */
-	private CardPanel createDashCard(String title, String description, ImageIcon icon,
-			int x, int y, int w, int h) {
+	private CardPanel createDashCard(String title, String description, ImageIcon icon, int x, int y, int w, int h) {
 		CardPanel card = new CardPanel();
 		card.setBounds(x, y, w, h);
 		card.setCursor(new Cursor(Cursor.HAND_CURSOR));

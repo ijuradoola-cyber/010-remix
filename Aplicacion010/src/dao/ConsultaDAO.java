@@ -133,4 +133,51 @@ public class ConsultaDAO {
 		}
 	}
 
+	/**
+	 * Método para generar códigos de forma autoincremental en formato "1 letra + 9
+	 * dígitos". Recorre la base de datos hasta encontrar el código más alto y sumar
+	 * uno.
+	 * 
+	 * @return "A000000001" si no existen consultas. El código más alto posible en
+	 *         caso contrario.
+	 */
+	public String generarSiguienteCodConsulta() {
+
+		ArrayList<Consulta> lista = getConsultas();
+
+		// Si la lista está vacía
+		if (lista.isEmpty()) {
+			return "A000000001";
+		}
+
+		// Buscamos el código más alto
+		String codMax = "A000000000";
+		for (Consulta c : lista) {
+			if (c.getCodConsulta() != null && c.getCodConsulta().compareTo(codMax) > 0) {
+				codMax = c.getCodConsulta();
+			}
+		}
+
+		// Separamos la letra y el número
+		char letra = codMax.charAt(0);
+		int numero = Integer.parseInt(codMax.substring(1));
+
+		// Sumamos 1 al número
+		numero++;
+
+		// Si el número se pasa de 999999999, subimos letra y reiniciamos
+		if (numero > 999999999) {
+			if (letra == 'Z') {
+				// Ya no se puede generar más
+				return null;
+			}
+			letra++;
+			numero = 1;
+		}
+
+		// Formateamos: 1 letra + 9 dígitos rellenando con ceros a la izquierda
+		return letra + String.format("%09d", numero);
+
+	}
+
 }

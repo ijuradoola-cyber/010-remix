@@ -2,7 +2,6 @@ package controller;
 
 import java.awt.event.*;
 import gui.*;
-import view.VentanaLogin;
 
 /**
  * Clase que controla las funcionalidades de la ventana AdminUsuarios.
@@ -42,7 +41,7 @@ public class ControladorAdminUsuarios {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				VentanaAddUsuario crear = new VentanaAddUsuario();
-				crear.setVisible(true);
+				new ControladorAddUsuario(crear);
 				vista.dispose();
 			}
 
@@ -54,7 +53,7 @@ public class ControladorAdminUsuarios {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				VentanaEditarUsuario editar = new VentanaEditarUsuario();
-				editar.setVisible(true);
+				new ControladorEditarUsuario(editar);
 				vista.dispose();
 			}
 
@@ -66,7 +65,7 @@ public class ControladorAdminUsuarios {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				VentanaEliminarUsuario eliminar = new VentanaEliminarUsuario();
-				eliminar.setVisible(true);
+				new ControladorEliminarUsuario(eliminar);
 				vista.dispose();
 			}
 
@@ -90,7 +89,7 @@ public class ControladorAdminUsuarios {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				VentanaAdmin admin = new VentanaAdmin();
-				admin.setVisible(true);
+				new ControladorAdmin(admin);
 				vista.dispose();
 			}
 

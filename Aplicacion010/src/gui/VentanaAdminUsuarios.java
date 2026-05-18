@@ -32,22 +32,6 @@ public class VentanaAdminUsuarios extends JFrame {
 	public JButton btnAtz;
 
 	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					VentanaAdminUsuarios frame = new VentanaAdminUsuarios();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
-
-	/**
 	 * Create the frame.
 	 */
 	public VentanaAdminUsuarios() {
@@ -127,27 +111,21 @@ public class VentanaAdminUsuarios extends JFrame {
 		contentPane.add(lblDesc);
 
 		// Txartela - Gehitu
-		CardPanel cardAdd = createActionCard("Gehitu erabiltzailea",
-				"Erabiltzaile berri bat sortu sisteman",
-				IconFactory.addIcon(36, UIConstants.SUCCESS),
-				contentX, 120, contentW, 130);
+		CardPanel cardAdd = createActionCard("Gehitu erabiltzailea", "Erabiltzaile berri bat sortu sisteman",
+				IconFactory.addIcon(36, UIConstants.SUCCESS), contentX, 120, contentW, 130);
 		contentPane.add(cardAdd);
 
 		// Txartela - Ezabatu
-		CardPanel cardDel = createActionCard("Ezabatu erabiltzailea",
-				"Erabiltzaile bat ezabatu sistematik",
-				IconFactory.deleteIcon(36, UIConstants.DANGER),
-				contentX, 270, contentW, 130);
+		CardPanel cardDel = createActionCard("Ezabatu erabiltzailea", "Erabiltzaile bat ezabatu sistematik",
+				IconFactory.deleteIcon(36, UIConstants.DANGER), contentX, 270, contentW, 130);
 		contentPane.add(cardDel);
 
 		// Txartela - Aldatu
-		CardPanel cardEdit = createActionCard("Aldatu erabiltzailea",
-				"Erabiltzaile baten datuak eguneratu",
-				IconFactory.editIcon(36, UIConstants.WARNING),
-				contentX, 420, contentW, 130);
+		CardPanel cardEdit = createActionCard("Aldatu erabiltzailea", "Erabiltzaile baten datuak eguneratu",
+				IconFactory.editIcon(36, UIConstants.WARNING), contentX, 420, contentW, 130);
 		contentPane.add(cardEdit);
 
-		new ControladorAdminUsuarios(this);
+		setVisible(true);
 	}
 
 	private CardPanel createActionCard(String title, String desc, ImageIcon icon, int x, int y, int w, int h) {

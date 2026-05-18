@@ -46,22 +46,6 @@ public class VentanaEditarUsuario extends JFrame {
 	public JComboBox comboBox;
 
 	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					VentanaEditarUsuario frame = new VentanaEditarUsuario();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
-
-	/**
 	 * Create the frame.
 	 */
 	public VentanaEditarUsuario() {
@@ -174,7 +158,7 @@ public class VentanaEditarUsuario extends JFrame {
 
 		// Telefonoa
 		addFormField(formCard, "Telefonoa", col2X, startY, fieldW);
-		textTelefonoa = new ModernTextField("600 000 000");
+		textTelefonoa = new ModernTextField("600000000");
 		textTelefonoa.setBounds(col2X, startY + labelH + 6, fieldW, fieldH);
 		formCard.add(textTelefonoa);
 
@@ -205,7 +189,7 @@ public class VentanaEditarUsuario extends JFrame {
 		btnGorde.setBounds(col2X + fieldW - 220, 510, 220, 50);
 		formCard.add(btnGorde);
 
-		new ControladorEditarUsuario(this);
+		setVisible(true);
 	}
 
 	private void addFormField(JPanel parent, String label, int x, int y, int w) {

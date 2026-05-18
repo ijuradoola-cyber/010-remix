@@ -37,22 +37,6 @@ public class VentanaEliminarUsuario extends JFrame {
 	public JTextField textTelefonoa;
 
 	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					VentanaEliminarUsuario frame = new VentanaEliminarUsuario();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
-
-	/**
 	 * Create the frame.
 	 */
 	public VentanaEliminarUsuario() {
@@ -166,6 +150,6 @@ public class VentanaEliminarUsuario extends JFrame {
 		btnGorde.setBounds(30, 270, 200, 50);
 		formCard.add(btnGorde);
 
-		new ControladorEliminarUsuario(this);
+		setVisible(true);
 	}
 }

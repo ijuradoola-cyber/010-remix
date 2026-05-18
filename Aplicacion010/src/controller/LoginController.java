@@ -6,7 +6,6 @@ import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
 
 import dao.UsuarioDAO;
-import view.VentanaLogin;
 import gui.*;
 import model.Usuario;
 
@@ -70,7 +69,7 @@ public class LoginController implements ActionListener {
 
 					VentanaAdmin ventanaAdmin = new VentanaAdmin();
 
-					ventanaAdmin.setVisible(true);
+					new ControladorAdmin(ventanaAdmin);
 
 					ventanaLogin.dispose();
 

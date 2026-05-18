@@ -1,10 +1,7 @@
 package gui;
 
 import java.awt.Color;
-import java.awt.EventQueue;
 import java.awt.Font;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -15,7 +12,6 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-import controller.Controller;
 import gui.style.CardPanel;
 import gui.style.IconFactory;
 import gui.style.ModernButton;
@@ -23,35 +19,23 @@ import gui.style.ModernTextField;
 import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
-public class EditarTema extends JFrame implements ActionListener {
+public class VentanaEditarTema extends JFrame {
 
 	private static final long serialVersionUID = 1L;
 	private JPanel contentPane;
-	private JTextField textOld;
-	private JTextField textNew;
-	private ModernButton btnGorde;
-	Controller controller = new Controller();
 
-	/**
-	 * Launch the application.
-	 */
-	public static void main(String[] args) {
-		EventQueue.invokeLater(new Runnable() {
-			public void run() {
-				try {
-					EditarTema frame = new EditarTema();
-					frame.setVisible(true);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		});
-	}
+	public JTextField textOld;
+	public JTextField textNew;
+	public ModernButton btnGorde;
+	public JButton btnAdd;
+	public JButton btnEzbt;
+	public JButton btnAld;
+	public JButton btnAtz;
 
 	/**
 	 * Create the frame.
 	 */
-	public EditarTema() {
+	public VentanaEditarTema() {
 		setTitle("010 Zerbitzua - Gaia Aldatu");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setBounds(100, 100, UIConstants.WINDOW_W, UIConstants.WINDOW_H);
@@ -81,35 +65,20 @@ public class EditarTema extends JFrame implements ActionListener {
 		lblSection.setBounds(20, 90, 180, 16);
 		sidebar.add(lblSection);
 
-		JButton btnAddNav = SidebarPanel.createNavButton("Gehitu", IconFactory.addIcon(16, new Color(180, 200, 220)), false);
-		btnAddNav.setBounds(0, 115, UIConstants.SIDEBAR_WIDTH, 44);
-		btnAddNav.addActionListener(e -> {
-			AddTema add = new AddTema();
-			add.setVisible(true);
-			dispose();
-		});
-		sidebar.add(btnAddNav);
+		btnAdd = SidebarPanel.createNavButton("Gehitu", IconFactory.addIcon(16, new Color(180, 200, 220)), false);
+		btnAdd.setBounds(0, 115, UIConstants.SIDEBAR_WIDTH, 44);
+		sidebar.add(btnAdd);
 
-		JButton btnEzbtNav = SidebarPanel.createNavButton("Ezabatu", IconFactory.deleteIcon(16, new Color(180, 200, 220)), false);
-		btnEzbtNav.setBounds(0, 162, UIConstants.SIDEBAR_WIDTH, 44);
-		btnEzbtNav.addActionListener(e -> {
-			EliminarTema elim = new EliminarTema();
-			elim.setVisible(true);
-			dispose();
-		});
-		sidebar.add(btnEzbtNav);
+		btnEzbt = SidebarPanel.createNavButton("Ezabatu", IconFactory.deleteIcon(16, new Color(180, 200, 220)), false);
+		btnEzbt.setBounds(0, 162, UIConstants.SIDEBAR_WIDTH, 44);
+		sidebar.add(btnEzbt);
 
-		JButton btnAldNav = SidebarPanel.createNavButton("Aldatu", IconFactory.editIcon(16, Color.WHITE), true);
-		btnAldNav.setBounds(0, 209, UIConstants.SIDEBAR_WIDTH, 44);
-		sidebar.add(btnAldNav);
+		btnAld = SidebarPanel.createNavButton("Aldatu", IconFactory.editIcon(16, Color.WHITE), true);
+		btnAld.setBounds(0, 209, UIConstants.SIDEBAR_WIDTH, 44);
+		sidebar.add(btnAld);
 
-		JButton btnAtz = SidebarPanel.createNavButton("Atzera", IconFactory.backIcon(16, new Color(180, 200, 220)), false);
+		btnAtz = SidebarPanel.createNavButton("Atzera", IconFactory.backIcon(16, new Color(180, 200, 220)), false);
 		btnAtz.setBounds(0, 295, UIConstants.SIDEBAR_WIDTH, 44);
-		btnAtz.addActionListener(e -> {
-			AdminTemas temas = new AdminTemas();
-			temas.setVisible(true);
-			dispose();
-		});
 		sidebar.add(btnAtz);
 
 		// ── Eduki nagusia ───────────────────────────────────────
@@ -159,17 +128,8 @@ public class EditarTema extends JFrame implements ActionListener {
 		btnGorde.setIconLeft(IconFactory.saveIcon(16, Color.WHITE));
 		btnGorde.setFont(new Font("Segoe UI", Font.BOLD, 15));
 		btnGorde.setBounds(30, 250, 220, 50);
-		btnGorde.addActionListener(this);
 		formCard.add(btnGorde);
-	}
 
-	@Override
-	public void actionPerformed(ActionEvent e) {
-		if (btnGorde == e.getSource()) {
-			String[] datos = new String[2];
-			datos[0] = textOld.getText();
-			datos[1] = textNew.getText();
-			controller.modificarTema(datos);
-		}
+		setVisible(true);
 	}
 }

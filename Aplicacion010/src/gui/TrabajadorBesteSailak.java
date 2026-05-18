@@ -35,7 +35,7 @@ public class TrabajadorBesteSailak extends JFrame {
 	public JButton btnIrten;
 	public JButton btnGorde;
 	public JPanel panelSailak;
-	
+
 	private ButtonGroup grupoRadio = new ButtonGroup();
 
 	/**
@@ -71,23 +71,22 @@ public class TrabajadorBesteSailak extends JFrame {
 		lblSection.setBounds(20, 90, 180, 16);
 		sidebar.add(lblSection);
 
-		btnTramiteak = SidebarPanel.createNavButton("Tramiteak",
-				IconFactory.documentIcon(16, new Color(180, 200, 220)), false);
+		btnTramiteak = SidebarPanel.createNavButton("Tramiteak", IconFactory.documentIcon(16, new Color(180, 200, 220)),
+				false);
 		btnTramiteak.setBounds(0, 115, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnTramiteak);
 
-		btnInformazioa = SidebarPanel.createNavButton("Informazioa",
-				IconFactory.infoIcon(16, new Color(180, 200, 220)), false);
+		btnInformazioa = SidebarPanel.createNavButton("Informazioa", IconFactory.infoIcon(16, new Color(180, 200, 220)),
+				false);
 		btnInformazioa.setBounds(0, 162, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnInformazioa);
 
-		btnBesteS = SidebarPanel.createNavButton("Beste Sailak",
-				IconFactory.buildingIcon(16, Color.WHITE), true);
+		btnBesteS = SidebarPanel.createNavButton("Beste Sailak", IconFactory.buildingIcon(16, Color.WHITE), true);
 		btnBesteS.setBounds(0, 209, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnBesteS);
 
-		btnKontzultak = SidebarPanel.createNavButton("Kontzultak",
-				IconFactory.listIcon(16, new Color(180, 200, 220)), false);
+		btnKontzultak = SidebarPanel.createNavButton("Kontzultak", IconFactory.listIcon(16, new Color(180, 200, 220)),
+				false);
 		btnKontzultak.setBounds(0, 256, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnKontzultak);
 
@@ -97,13 +96,11 @@ public class TrabajadorBesteSailak extends JFrame {
 		lblSep.setBounds(20, 330, 180, 16);
 		sidebar.add(lblSep);
 
-		btnAtzera = SidebarPanel.createNavButton("Atzera",
-				IconFactory.backIcon(16, new Color(180, 200, 220)), false);
+		btnAtzera = SidebarPanel.createNavButton("Atzera", IconFactory.backIcon(16, new Color(180, 200, 220)), false);
 		btnAtzera.setBounds(0, 355, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAtzera);
 
-		btnIrten = SidebarPanel.createNavButton("Irten",
-				IconFactory.logoutIcon(16, new Color(239, 100, 100)), false);
+		btnIrten = SidebarPanel.createNavButton("Irten", IconFactory.logoutIcon(16, new Color(239, 100, 100)), false);
 		btnIrten.setBounds(0, 402, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnIrten);
 
@@ -145,42 +142,43 @@ public class TrabajadorBesteSailak extends JFrame {
 		btnGorde.setBounds(cx + (contentW - 120) / 2, 650, 120, 36);
 		contentPane.add(btnGorde);
 	}
-	
+
 	public void cargaSailak(ArrayList<String> tramiteak) {
-	    
+
 		panelSailak.removeAll();
 
-	    for (String nombre : tramiteak) {
-	    	
-	        JRadioButton rb = new JRadioButton(nombre);
-	        rb.setFont(new Font("Segoe UI", Font.PLAIN, 13));
-	        rb.setBackground(Color.WHITE);
-	        rb.setForeground(new Color(40, 40, 40));
-	        rb.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+		for (String nombre : tramiteak) {
 
-	        grupoRadio.add(rb);
-	        panelSailak.add(rb);
-	        
-	    }
+			JRadioButton rb = new JRadioButton(nombre);
+			rb.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+			rb.setBackground(Color.WHITE);
+			rb.setForeground(new Color(40, 40, 40));
+			rb.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
 
-	    panelSailak.revalidate();
-	    panelSailak.repaint();
+			grupoRadio.add(rb);
+			panelSailak.add(rb);
+
+		}
+
+		panelSailak.revalidate();
+		panelSailak.repaint();
 	}
-	
+
 	public String getSeleccionado() {
-		
-	    // Se recorren todos los componentes de panelTramiteak
+
+		// Se recorren todos los componentes de panelTramiteak
 		for (Component c : panelSailak.getComponents()) {
-	    	
-	        // Unicamente se tienen en cuenta los que son un radioButton y si estan seleccionados
+
+			// Unicamente se tienen en cuenta los que son un radioButton y si estan
+			// seleccionados
 			if (c instanceof JRadioButton rb && rb.isSelected()) {
-	        	
-	            return rb.getText();
-	            
-	        }
-	        
-	    }
-	    
-	    return null;
+
+				return rb.getText();
+
+			}
+
+		}
+
+		return null;
 	}
 }
