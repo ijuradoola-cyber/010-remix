@@ -3,10 +3,12 @@
     margin: 0;
     padding: 0;
     font-family: 'Times New Roman', Times, serif;
+    font-size: 18px;
 }
 
+/* Cuerpo */
 body {
-    background-image: url(../images/BIG.png);
+    background-image: url(../images/SMALL.webp);
     background-size: cover;
     display: flex;
     justify-content: center;
@@ -14,16 +16,18 @@ body {
     height: 100vh;
 }
 
+/* Div que contiene todo */
 .center {
     background-color: rgba(255, 255, 255, 0.4);
     border-radius: 10px;
     height: 96vh;
     width: 96vw;
-    /* Para que funcione mt auto en el footer, sino no funciona */
+    /* Para que funcione mt auto en el footer */
     display: flex;
     flex-direction: column;
 }
 
+/* Hora, fecha e idiomas */
 .hyf {
     margin: 2% 2% 0 3%;
     display: flex;
@@ -52,7 +56,6 @@ svg {
     background-color: white;
     padding: 3px 7px;
     border-radius: 5px;
-    border: 1px;
     cursor: pointer;
     transition: 0.5s;
 }
@@ -64,14 +67,14 @@ svg {
 .hiz a {
     text-decoration: none;
     color: black;
-    transition: 0.5s;
 }
 
 .hiz a:hover {
     color: white;
 }
 
-/* Para no aplicar los estílos por defecto de bootstrap */
+/* Rows */
+/* Para no aplicar los estilos por defecto de Bootstrap */
 .row {
     margin-left: 0;
     margin-right: 0;
@@ -79,10 +82,11 @@ svg {
     --bs-gutter-x: 0;
 }
 
+/* Tabla */
 #gaiakForm {
     position: absolute;
-    top: 577px;
-    right: 1250px;
+    top: 80px;
+    right: 420px;
 }
 
 #gaiakForm input {
@@ -102,14 +106,11 @@ svg {
 }
 
 .tcontainer {
-    /* Se pone como block para poder aplicar width, overflow, max-height y margin */
-    display: block;
-    max-height: 473px;
+    max-height: 188px;
     overflow: auto;
-    margin: 20px auto 0;
-    /* Tan ancho como lo que tiene dentro y para que acepte el margin por ser más estrecho que el padre */
+    /* Tan ancho como lo que tiene dentro */
     width: fit-content;
-    margin-top: 20px;
+    margin: 20px auto 0;
     display: flex;
     justify-content: center;
     align-items: start;
@@ -140,21 +141,23 @@ th {
 }
 
 td {
-    background-color: rgb(255, 255, 255);
+    background-color: #fff;
 }
 
-form {
-    font-weight: bold;
-}
-
+/* Formulario */
 .fcontainer {
     display: flex;
     justify-content: center;
     font-size: 23.5px;
 }
 
-.fcontainer label {
-    margin-top: 26px;
+form {
+    font-weight: bold;
+}
+
+label {
+    margin-top: 10px;
+    font-size: 22px;
 }
 
 input,
@@ -168,16 +171,16 @@ textarea {
 select,
 #fnan {
     width: 50vh;
-    height: 50px;
+    height: 7vw;
 }
 
 textarea {
     width: 50vh;
-    height: 196px;
+    height: 130px;
 }
 
 .bidali {
-    /* Para que funcione el margin auto */
+    /* Para que funcione el margin auto. Los input son elementos inline-block por defecto. Como inline-block solo ocupa lo justo, no hay espacio sobrante a los lados para que el margin: auto lo reparta */
     display: block;
     margin: 10px auto 0;
     transition: 0.5s;
@@ -189,12 +192,13 @@ textarea {
     color: white;
 }
 
+/* Imagen */
 .icontainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    /* Para ocultarlo y sacarlo del flujo */
+    display: none;
 }
 
+/* Footer */
 footer {
     display: flex;
     justify-content: center;
@@ -204,123 +208,126 @@ footer {
     border-radius: 0 0 10px 10px;
 }
 
-@media (max-width: 768px) {
+/* Modo oscuro */
+/* Cuerpo */
+body.dark-mode {
+    background-image: none;
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+}
 
-    * {
-        font-size: 18px;
-    }
+/* Div que contiene todo */
+body.dark-mode .center {
+    background-color: rgba(0, 0, 0, 0.5);
+}
 
+/* Idiomas */
+body.dark-mode .hiz {
+    background-color: #333;
+}
+
+body.dark-mode .hiz a {
+    color: #f0f0f0;
+}
+
+/* Tabla */
+
+body.dark-mode #gaiakForm label {
+    background-color: #333;
+}
+
+body.dark-mode th {
+    background-color: #2a2a2a;
+    color: #f0f0f0;
+}
+
+body.dark-mode td {
+    background-color: #1a1a1a;
+    color: #f0f0f0;
+}
+
+/* Formulario */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #333;
+    color: #f0f0f0;
+}
+
+body.dark-mode .bidali:hover {
+    background-color: #333;
+    color: #f0f0f0;
+}
+
+/* Footer */
+body.dark-mode footer {
+    background-color: rgba(0, 0, 0, 0.4);
+}
+
+/* Width +577px */
+@media (min-width: 577px) {
+    /* Cuerpo */
     body {
-        background-image: url(../images/MEDIUM.png);
+        background-image: url(../images/MEDIUM.webp);
     }
 
-    label {
-        margin-top: 10px;
-        font-size: 22px;
-    }
-
-    .fcontainer {
-        display: flex;
-        justify-content: center;
-    }
-
+    /* Tabla */
     #gaiakForm {
         top: 557px;
         right: 550px;
     }
 
-    input,
-    select,
-    textarea {
-        border-radius: 5px;
-        padding: 5px 10px;
-        border: none;
+    .tcontainer {
+        max-height: 473px;
+    }
+
+    /* Formulario */
+    .fcontainer label {
+        margin-top: 26px;
     }
 
     select,
     #fnan {
         width: 47vh;
-        height: 7vw;
     }
 
     textarea {
         width: 47vh;
         height: 196px;
     }
-
-    .icontainer {
-        /* Para ocultarlo y sacarlo del flujo */
-        display: none;
-    }
-
-    footer {
-        display: flex;
-        justify-content: center;
-        align-items: end;
-    }
 }
 
-@media (max-width: 576px) {
-
-    * {
-        font-size: 18px;
-    }
-
+/* Width +769px */
+@media (min-width: 769px) {
+    /* Cuerpo */
     body {
-        background-image: url(../images/SMALL.png);
+        background-image: url(../images/BIG.webp);
     }
-
-    .tcontainer {
-        /* Se pone como block para poder aplicar width, overflow, max-height y margin */
-        display: block;
-        max-height: 188px;
-        overflow: auto;
-        margin: 20px auto 0;
-        /* Tan ancho como lo que tiene dentro y para que acepte el margin por ser más estrecho que el padre */
-        width: fit-content;
-    }
-
+    /* Tabla */
     #gaiakForm {
-        top: 80px;
-        right: 420px;
+        top: 577px;
+        right: 1250px;
     }
 
+    /* Formulario */
     label {
-        margin-top: 10px;
-        font-size: 22px;
-    }
-
-    .fcontainer {
-        display: flex;
-        justify-content: center;
-    }
-
-    .fcontainer label {
-        margin-top: 5px;
-    }
-
-    input,
-    select,
-    textarea {
-        border-radius: 5px;
-        padding: 5px 10px;
-        border: none;
+        margin-top: 0;
     }
 
     select,
     #fnan {
         width: 50vh;
-        height: 7vw;
+        height: 50px;
     }
 
     textarea {
         width: 50vh;
-        height: 130px;
     }
 
-    footer {
+    /* Imagen */
+    .icontainer {
         display: flex;
         justify-content: center;
-        align-items: end;
+        align-items: center;
     }
 }

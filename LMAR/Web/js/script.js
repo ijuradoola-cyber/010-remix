@@ -93,3 +93,8 @@ function tagToData(tag) {
 function onError(reason) {
     console.error(reason);
 }
+
+/* Modo oscuro */
+document.getElementById('mode').addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+});
