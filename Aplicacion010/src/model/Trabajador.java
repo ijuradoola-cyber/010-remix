@@ -39,4 +39,11 @@ public class Trabajador extends Usuario {
 
 	}
 
+	@Override
+	public String toString() {
+		return "Trabajador [dni=" + getDni() + ", nombre=" + getNombre() + ", apellidos=" + getApellidos()
+				+ ", contrasena=" + getContrasena() + ", username=" + getUsername() + ", direccion=" + getDireccion()
+				+ ", telefono=" + getTelefono() + ", correo=" + getCorreo() + ", rol=" + getRol() + "]";
+	}
+
 }

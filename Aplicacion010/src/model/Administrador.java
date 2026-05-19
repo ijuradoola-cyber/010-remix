@@ -39,4 +39,11 @@ public class Administrador extends Usuario {
 
 	}
 
+	@Override
+	public String toString() {
+		return "Administrador [dni=" + getDni() + ", nombre=" + getNombre() + ", apellidos=" + getApellidos()
+				+ ", contrasena=" + getContrasena() + ", username=" + getUsername() + ", direccion=" + getDireccion()
+				+ ", telefono=" + getTelefono() + ", correo=" + getCorreo() + ", rol=" + getRol() + "]";
+	}
+
 }
