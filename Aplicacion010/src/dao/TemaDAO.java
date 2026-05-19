@@ -354,47 +354,81 @@ public class TemaDAO {
 
 			System.out.println("Error en el metodo devolverTema(nomTema): " + e.getMessage());
 
+
 		}
 
 		return t;
 
 	}
+
+	/**
+	 * Funcion encargada de generar un XML pasandole un ArrayList de tipo Tema
+	 * 
+	 * @param ArrayList<Tema> Lista de temas
+	 */
+	public boolean generarXML(ArrayList<Tema> listaTemas) {// 1. Instanciar el mapper, clase para leer y escribir un XML
+		XmlMapper xmlMapper = new XmlMapper();
+
+		// 2. indentacion para darle formato al xml, tabulado etc.
+		xmlMapper.enable(SerializationFeature.INDENT_OUTPUT);
+
+		// 3. Declaro el objeto wrapper y a este le paso la lista de
+		// sesiones.
+		TemaWrapper xml = new TemaWrapper(listaTemas);
+
+		// 4. Exportar a archivo
+		try {
+
+			xmlMapper.writeValue(new File("tabla.xml"), xml);
+			
+			return true;
+
+		} catch (StreamWriteException e) { // Error al escribir los datos
+
+			System.out.println("Error en generar XML" + e);
+			// logger.severe("Error en generar el XML.");
+
+		} catch (DatabindException e) { // Error durante el mapeo de los objetos
+
+			System.out.println("Error en generar XML" + e);
+			// logger.severe("Error en generar el XML.");
+
+		} catch (IOException e) {
+
+			System.out.println("Error en generar XML" + e);
+			// logger.severe("Error en generar el XML.");
+
+		}
+		
+		return false;
+		
+	}
 	
 	/**
-	* Funcion encargada de generar un XML pasandole un ArrayList de tipo Tema
-	* 
-	* @param ArrayList<Tema> Lista de temas
-	*/
-	public void generarXML(ArrayList<Tema> listaTemas) {// 1. Instanciar el mapper, clase para leer y escribir un XML
-	    XmlMapper xmlMapper = new XmlMapper();
+     * Carga el XML del formulario web y guarda los campos en la DB
+     * 
+     * @param fichero XML con los campos
+     */
+    public void importarXml(File fichero) {
+        
+    	try {
+    		
+            XmlMapper xmlMapper = new XmlMapper();
+            Tema temaXml = xmlMapper.readValue(fichero, Tema.class);
 
-	        // 2. indentacion para darle formato al xml, tabulado etc.
-	        xmlMapper.enable(SerializationFeature.INDENT_OUTPUT);
+            // Creamos el objeto y llamamos a crearReserva
+            Tema t = new Tema(
+            	generarCodTema(),
+                temaXml.getNombre(),
+                temaXml.getTipo()
+            );
 
-	        // 3. Declaro el objeto wrapper y a este le paso la lista de
-	        // sesiones.
-	        TemaWrapper xml = new TemaWrapper(listaTemas);
+            crearTema(t);
 
-	        // 4. Exportar a archivo
-	        try {
-	        	
-	            xmlMapper.writeValue(new File("tabla.xml"), xml);
-	            
-	        } catch (StreamWriteException e) { //Error al escribir los datos
-	        	
-	            System.out.println("Error en generar XML" + e);
-	            //logger.severe("Error en generar el XML.");
-
-	        } catch (DatabindException e) { //Error durante el mapeo de los objetos
-	        	
-	            System.out.println("Error en generar XML" + e);
-	            //logger.severe("Error en generar el XML.");
-
-	        } catch (IOException e) {
-	        	
-	            System.out.println("Error en generar XML" + e);
-	            //logger.severe("Error en generar el XML.");
-	            
-	        }
-	    }
+        } catch (IOException e) {
+            System.err.println("Error al importar XML: " + e.getMessage());
+            //logger.severe("Error al importar el XML de reservas."  + e.getMessage());
+        }
+    }
 }
+
