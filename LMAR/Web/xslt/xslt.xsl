@@ -22,6 +22,31 @@
             padding: 20px;
             margin: 0 0 20px 0;
         }
+        
+        .hiz {
+            background-color: white;
+            padding: 3px 7px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.5s;
+
+            width: fit-content;
+            margin: 0 auto 20px;
+            text-align: center;
+        }
+
+        .hiz:hover {
+            background-color: #2596be;
+        }
+
+        .hiz a {
+            text-decoration: none;
+            color: black;
+        }
+
+        .hiz a:hover {
+            color: white;
+        }
 
         table {
             width: 100%;
@@ -59,8 +84,9 @@
     </style>
 </head>
 <body>
-
-    <h1>Bermeoko Udala - Consultas</h1>
+    
+    <div class="hiz"><a href="../html/registro.html">Registro</a></div>
+    <h1>Bermeoko Udala - Consultas </h1> 
 
     <table>
         <tr>

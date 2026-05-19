@@ -27,7 +27,7 @@ body {
     flex-direction: column;
 }
 
-/* Hora, fecha e idiomas */
+/* Hora, fecha y XSLT  */
 .hyf {
     margin: 2% 2% 0 3%;
     display: flex;
@@ -46,10 +46,6 @@ svg {
 
 #fecha {
     margin-right: 20px;
-}
-
-.hizk div {
-    margin-left: 7px;
 }
 
 .hiz {
@@ -221,7 +217,7 @@ body.dark-mode .center {
     background-color: rgba(0, 0, 0, 0.5);
 }
 
-/* Idiomas */
+/* XSLT */
 body.dark-mode .hiz {
     background-color: #333;
 }
