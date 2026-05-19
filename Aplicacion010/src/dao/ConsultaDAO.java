@@ -81,8 +81,7 @@ public class ConsultaDAO {
 	 *          requerida para realizar la consulta a la base de datos.
 	 * @throws SQLException si no se consiguió ejecutar la consulta insert.
 	 */
-	public void crearConsulta(Consulta c) {
-		boolean yes = true;
+	public boolean crearConsulta(Consulta c) {
 
 		String sql = "INSERT INTO consultas VALUES (?,?,?,?,?)";
 
@@ -96,18 +95,20 @@ public class ConsultaDAO {
 
 			ps.executeUpdate();
 
-		} catch (SQLException e) {
-			yes = false;
-			System.out.println("Error en el metodo crearConsulta(consulta): " + e.getMessage());
-
-		}
-
-		if (yes) {
 			String insert = "INSERT INTO consultas VALUES ('" + c.getCodConsulta() + "','" + c.getIdioma() + "','"
 					+ c.getFecha() + "','" + c.getDniUsuario() + "','" + c.getCodTema() + "');";
 
 			escribirInsert(insert);
+
+			return true;
+			
+		} catch (SQLException e) {
+
+			System.out.println("Error en el metodo crearConsulta(consulta): " + e.getMessage());
+			
 		}
+		
+		return false;
 
 	}
 

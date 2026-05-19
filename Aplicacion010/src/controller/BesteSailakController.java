@@ -28,7 +28,8 @@ import model.Usuario;
  * <li>Navegar a la ventana de tramites "Tramiteak"</li>
  * <li>Navegar a la ventana de informacion "Informazioa"</li>
  * <li>Navegar a la ventana de consultas "Kontzultak"</li>
- * <li>Crear un registro de una llamada de otros departamentos "Beste Sailak"</li>
+ * <li>Crear un registro de una llamada de otros departamentos "Beste
+ * Sailak"</li>
  * <li>Volver al menu principal del trabajador</li>
  * <li>Volver al login</li>
  * </ul>
@@ -59,9 +60,10 @@ public class BesteSailakController implements ActionListener {
 	private Usuario usuarioLogeado;
 
 	/**
-	 * Constructor del controller de Beste Sailak. Permite a los botones estar en escucha y ser llamado en otros lugares.
+	 * Constructor del controller de Beste Sailak. Permite a los botones estar en
+	 * escucha y ser llamado en otros lugares.
 	 * 
-	 * @param ventana Ventana empleada en el controller
+	 * @param ventana        Ventana empleada en el controller
 	 * @param usuarioLogeado Usuario que ha iniciado sesion
 	 */
 	public BesteSailakController(TrabajadorBesteSailak ventana, Usuario usuarioLogeado) {
@@ -86,7 +88,8 @@ public class BesteSailakController implements ActionListener {
 	}
 
 	/**
-	 * Detecta que boton ha sido pulsado y se realiza una accion diferente en base a eso.
+	 * Detecta que boton ha sido pulsado y se realiza una accion diferente en base a
+	 * eso.
 	 * 
 	 * @param e Es la accion que ha ocurrido
 	 */
@@ -134,47 +137,52 @@ public class BesteSailakController implements ActionListener {
 		}
 
 		if (e.getSource() == besteV.btnGorde) {
-			
+
 			String besteSeleccionado = besteV.getSeleccionado();
-			
-		    if (besteSeleccionado != null) {
-		        
-		    	String[] opciones = {"-", "Euskeraz", "Gazteleraz"};
 
-		    	String selecIdioma = (String) JOptionPane.showInputDialog(
-		    			
-		    	    null,
-		    	    "Zein hizkuntzatan zegoen deia",
-		    	    "Deiaren hizkuntza",
-		    	    JOptionPane.QUESTION_MESSAGE,
-		    	    null,
-		    	    opciones,
-		    	    opciones[0]
-		    	    		
-		    	);
+			if (besteSeleccionado != null) {
 
-		    	if (selecIdioma != null && selecIdioma != "-") {
-		    		
-		    		String fecha = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-		    		
-		    		Tema tema = daoTema.devolverTema(besteSeleccionado);
-		    		
-		    		Consulta nuevaConsulta = new Consulta(daoCons.generarSiguienteCodConsulta(),adaptarIdioma(selecIdioma),fecha,usuarioLogeado.getDni(),tema.getCodTema(),tema.getNombre(),tema.getTipo());
-		    	    
-		    		daoCons.crearConsulta(nuevaConsulta);
-		    		
-		    		JOptionPane.showMessageDialog(null, "Kontzulta zuzen sortuta");
-		    		
-		    	}
-		    	
-		    	if (selecIdioma != null && selecIdioma.equals("-")) {
-		    		
-		    		JOptionPane.showMessageDialog(null, "Hizkunta bat hautatu");
-		    		
-		    	}
-		    	
-		    }
-			
+				String[] opciones = { "-", "Euskeraz", "Gazteleraz" };
+
+				String selecIdioma = (String) JOptionPane.showInputDialog(
+
+						null, "Zein hizkuntzatan zegoen deia", "Deiaren hizkuntza", JOptionPane.QUESTION_MESSAGE, null,
+						opciones, opciones[0]
+
+				);
+
+				if (selecIdioma != null && selecIdioma != "-") {
+
+					String fecha = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+
+					Tema tema = daoTema.devolverTema(besteSeleccionado);
+
+					Consulta nuevaConsulta = new Consulta(daoCons.generarSiguienteCodConsulta(),
+							adaptarIdioma(selecIdioma), fecha, usuarioLogeado.getDni(), tema.getCodTema(),
+							tema.getNombre(), tema.getTipo());
+
+					boolean creada = daoCons.crearConsulta(nuevaConsulta);
+
+					if (creada) {
+						
+						JOptionPane.showMessageDialog(null, "Kontzulta zuzen sortuta");
+						
+					} else {
+						
+						JOptionPane.showMessageDialog(null, "Ezin izan da kontzulta sortu");
+						
+					}
+
+				}
+
+				if (selecIdioma != null && selecIdioma.equals("-")) {
+
+					JOptionPane.showMessageDialog(null, "Hizkunta bat hautatu");
+
+				}
+
+			}
+
 		}
 
 		if (e.getSource() == besteV.btnAtzera) {
@@ -196,37 +204,37 @@ public class BesteSailakController implements ActionListener {
 			besteV.dispose();
 
 		}
-		
-	}
-	
-	/**
-	 * Carga los nombres de otros departamentos "Beste Sailak", para posteriormente mostrarlos como un radioButton
-	 * seleccionable en la ventana.
-	 */
-    private void cargarSailak() {
-    	
-        ArrayList<String> sailak = daoTema.getSailakTramiteak(1);
-        besteV.cargaSailak(sailak);
 
 	}
-    
-    /**
-     * Convierte el idioma seleccionado para adaptarlo a la DB.
-     * 
-     * @param idioma Idioma seleccionado por el usuario
-     * @return Idioma seleccionado por el usuario adaptado a la DB
-     */
-	private String adaptarIdioma (String idioma) {
-		
-		switch (idioma) {
-		
-			case "Euskeraz" -> idioma = "Euskera";
-			case "Gazteleraz" -> idioma = "Espanol";
-		
-		}
-		
-		return idioma;
-		
+
+	/**
+	 * Carga los nombres de otros departamentos "Beste Sailak", para posteriormente
+	 * mostrarlos como un radioButton seleccionable en la ventana.
+	 */
+	private void cargarSailak() {
+
+		ArrayList<String> sailak = daoTema.getSailakTramiteak(1);
+		besteV.cargaSailak(sailak);
+
 	}
-    
+
+	/**
+	 * Convierte el idioma seleccionado para adaptarlo a la DB.
+	 * 
+	 * @param idioma Idioma seleccionado por el usuario
+	 * @return Idioma seleccionado por el usuario adaptado a la DB
+	 */
+	private String adaptarIdioma(String idioma) {
+
+		switch (idioma) {
+
+		case "Euskeraz" -> idioma = "Euskera";
+		case "Gazteleraz" -> idioma = "Espanol";
+
+		}
+
+		return idioma;
+
+	}
+
 }

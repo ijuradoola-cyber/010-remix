@@ -1,6 +1,7 @@
 package gui;
 
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Font;
 
 import javax.swing.ImageIcon;
@@ -29,6 +30,7 @@ public class TrabajadorInformazioa extends JFrame {
 	public JButton btnKontzultak;
 	public JButton btnAtzera;
 	public JButton btnIrten;
+	public JButton btnGorde;
 	public JPanel panelEdukia;
 
 	/**
@@ -113,15 +115,26 @@ public class TrabajadorInformazioa extends JFrame {
 		lblDesc.setBounds(cx, 62, 600, 20);
 		contentPane.add(lblDesc);
 
-		// Eduki txartela
+		// Eduki txartela — altura reducida para dejar hueco al botón
 		CardPanel card = new CardPanel();
-		card.setBounds(cx, 100, contentW, 590);
+		card.setBounds(cx, 100, contentW, 535);
 		contentPane.add(card);
 
 		panelEdukia = new JPanel();
 		panelEdukia.setBackground(Color.WHITE);
-		panelEdukia.setBounds(15, 15, contentW - 30, 560);
+		panelEdukia.setBounds(15, 15, contentW - 30, 505);
 		panelEdukia.setLayout(new GridLayout(0, 3, 10, 10));
 		card.add(panelEdukia);
+
+		// ── Botoia "Gorde" ──────────────────────────────────────
+		btnGorde = new JButton("Gorde");
+		btnGorde.setFont(new Font("Segoe UI", Font.BOLD, 14));
+		btnGorde.setBackground(new Color(30, 120, 200));
+		btnGorde.setForeground(Color.WHITE);
+		btnGorde.setFocusPainted(false);
+		btnGorde.setBorderPainted(false);
+		btnGorde.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		btnGorde.setBounds(cx + (contentW - 120) / 2, 650, 120, 36);
+		contentPane.add(btnGorde);
 	}
 }

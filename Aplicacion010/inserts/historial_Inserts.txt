@@ -63,6 +63,7 @@ INSERT INTO consultas VALUES ('A000000032','Gazteleraz','2026-05-18 20:05:04','1
 INSERT INTO consultas VALUES ('A000000032','Espanol','2026-05-18 20:22:35','12345678A','A000000001');
 INSERT INTO consultas VALUES ('A000000033','Euskera','2026-05-18 20:22:43','12345678A','A000000036');
 INSERT INTO consultas VALUES ('A000000034','Espanol','2026-05-18 20:33:40','12345678A','A000000006');
+<<<<<<< HEAD
 INSERT INTO usuarios VALUES ('','Ana','','','','','','',1)
 INSERT INTO usuarios VALUES ('12345678Ñ','a','b','c','d','e','f','g',1)
 INSERT INTO temas VALUES ('A000000040','a','Tramiteak')
@@ -135,3 +136,9 @@ INSERT INTO usuarios VALUES ('87654321X','Gavrila','Ardaliónovich Ívolguin','G
 INSERT INTO usuarios VALUES ('87654321X','Gavrila','Ardaliónovich Ívolguin','Gavrila','Dstyvski1869','667774353','San Miguel kalea 67','g_ardaliivo@hotmail.eus',1)
 INSERT INTO usuarios VALUES ('87654321X','Gavrila','Ardaliónovich Ívolguin','Gavrila','Dstyvski1869','667774353','San Miguel kalea 67','g_ardaliivo@hotmail.eus',1)
 INSERT INTO usuarios VALUES ('87654321X','Gavrila','Ardaliónovich Ívolguin','Gavrila','Dstyvski1869','667774353','San Miguel kalea 67','g_ardaliivo@hotmail.eus',1)
+=======
+INSERT INTO consultas VALUES ('A000000035','Euskera','2026-05-18 22:38:46','12345678A','A000000032');
+INSERT INTO consultas VALUES ('A000000036','Espanol','2026-05-18 22:41:50','12345678A','A000000001');
+INSERT INTO consultas VALUES ('A000000037','Espanol','2026-05-19 11:13:15','12345678A','A000000001');
+INSERT INTO consultas VALUES ('A000000038','Euskera','2026-05-19 12:31:40','12345678A','A000000039');
+>>>>>>> 1551cf356e4ea03089d9a895d1371899e3b88e5a

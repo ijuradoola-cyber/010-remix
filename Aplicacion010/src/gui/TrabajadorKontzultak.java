@@ -1,6 +1,7 @@
 package gui;
 
 import java.awt.Color;
+import java.awt.Cursor;
 import java.awt.Font;
 
 import javax.swing.ImageIcon;
@@ -129,7 +130,7 @@ public class TrabajadorKontzultak extends JFrame {
 
 		// ── Iragazki txartela ───────────────────────────────────
 		CardPanel filterCard = new CardPanel();
-		filterCard.setBounds(cx, 95, contentW, 170);
+		filterCard.setBounds(cx, 95, contentW, 200);
 		contentPane.add(filterCard);
 
 		JLabel lblFilterIcon = new JLabel(IconFactory.filterIcon(20, UIConstants.PRIMARY));
@@ -142,17 +143,24 @@ public class TrabajadorKontzultak extends JFrame {
 		lblFilter.setBounds(50, 15, 200, 24);
 		filterCard.add(lblFilter);
 
-		// 1. lerroa: Urtea, Hilea, Hizkuntza
+		// Lerro bakarra: 5 eremu berdin zabaleran banatuta
 		int fY1 = 50;
-		int fFieldW = 170;
-		int fGap = 20;
+		int fGap = 12;
+		int totalW = contentW - 40; // 20px padding each side
+		int fFieldW = (totalW - fGap * 4) / 5;
 
-		addFilterLabel(filterCard, "Urtea", 20, fY1);
+		int x1 = 20;
+		int x2 = x1 + fFieldW + fGap;
+		int x3 = x2 + fFieldW + fGap;
+		int x4 = x3 + fFieldW + fGap;
+		int x5 = x4 + fFieldW + fGap;
+
+		addFilterLabel(filterCard, "Urtea", x1, fY1);
 		textUrtea = new ModernTextField("2026");
-		textUrtea.setBounds(20, fY1 + 20, fFieldW, 38);
+		textUrtea.setBounds(x1, fY1 + 20, fFieldW, 38);
 		filterCard.add(textUrtea);
 
-		addFilterLabel(filterCard, "Hilea", 20 + fFieldW + fGap, fY1);
+		addFilterLabel(filterCard, "Hilea", x2, fY1);
 		cbHilea = new ModernComboBox();
 		cbHilea.addItem("-");
 		cbHilea.addItem("Urtarrila");
@@ -167,42 +175,43 @@ public class TrabajadorKontzultak extends JFrame {
 		cbHilea.addItem("Urria");
 		cbHilea.addItem("Azaroa");
 		cbHilea.addItem("Abendua");
-		cbHilea.setBounds(20 + fFieldW + fGap, fY1 + 20, fFieldW, 38);
+		cbHilea.setBounds(x2, fY1 + 20, fFieldW, 38);
 		filterCard.add(cbHilea);
 
-		addFilterLabel(filterCard, "Hizkuntza", 20 + (fFieldW + fGap) * 2, fY1);
+		addFilterLabel(filterCard, "Hizkuntza", x3, fY1);
 		cbHizkuntza = new ModernComboBox();
 		cbHizkuntza.addItem("-");
 		cbHizkuntza.addItem("Euskera");
 		cbHizkuntza.addItem("Gaztelera");
-		cbHizkuntza.setBounds(20 + (fFieldW + fGap) * 2, fY1 + 20, fFieldW, 38);
+		cbHizkuntza.setBounds(x3, fY1 + 20, fFieldW, 38);
 		filterCard.add(cbHizkuntza);
 
-		// 2. lerroa: Gaia, Saila/Tramitea, Bilatu botoia
-		int fY2 = 110;
-
-		addFilterLabel(filterCard, "Gaia", 20, fY2);
+		addFilterLabel(filterCard, "Gaia", x4, fY1);
 		cbGaia = new ModernComboBox();
 		cbGaia.addItem("-");
 		cbGaia.addItem("Tramitea");
 		cbGaia.addItem("Informazioa");
 		cbGaia.addItem("Beste Saila");
-		cbGaia.setBounds(20, fY2 + 20, fFieldW, 38);
+		cbGaia.setBounds(x4, fY1 + 20, fFieldW, 38);
 		filterCard.add(cbGaia);
 
-		addFilterLabel(filterCard, "Sailak/Tramiteak", 20 + fFieldW + fGap, fY2);
+		addFilterLabel(filterCard, "Sailak/Tramiteak", x5, fY1);
 		textSailaTramitea = new ModernTextField("Bilatu...");
-		textSailaTramitea.setBounds(20 + fFieldW + fGap, fY2 + 20, fFieldW, 38);
+		textSailaTramitea.setBounds(x5, fY1 + 20, fFieldW, 38);
 		filterCard.add(textSailaTramitea);
+
+		// Bigarren lerroa: Bilatu botoia zentratuta
+		int fY2 = 130;
+		int btnW2 = 160;
 
 		btnBilatu = new ModernButton("Bilatu", UIConstants.PRIMARY, UIConstants.PRIMARY_HOVER);
 		btnBilatu.setIconLeft(IconFactory.searchIcon(16, Color.WHITE));
-		btnBilatu.setBounds(20 + (fFieldW + fGap) * 2, fY2 + 20, fFieldW, 38);
+		btnBilatu.setBounds((contentW - btnW2) / 2, fY2, btnW2, 38);
 		filterCard.add(btnBilatu);
 
 		// ── Emaitzen taula ──────────────────────────────────────
 		CardPanel tableCard = new CardPanel();
-		tableCard.setBounds(cx, 280, contentW, 400);
+		tableCard.setBounds(cx, 315, contentW, 370);
 		contentPane.add(tableCard);
 
 		JLabel lblResults = new JLabel("Emaitzak");
@@ -222,7 +231,7 @@ public class TrabajadorKontzultak extends JFrame {
 		table.getTableHeader().setForeground(UIConstants.TEXT_SECONDARY);
 
 		JScrollPane scrollPane = new JScrollPane(table);
-		scrollPane.setBounds(15, 45, contentW - 30, 340);
+		scrollPane.setBounds(15, 45, contentW - 30, 310);
 		scrollPane.setBorder(javax.swing.BorderFactory.createLineBorder(UIConstants.CARD_BORDER));
 		scrollPane.getViewport().setBackground(Color.WHITE);
 		tableCard.add(scrollPane);
