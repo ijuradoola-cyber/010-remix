@@ -217,9 +217,11 @@ public class TemaDAO {
 	}
 
 	/**
-	 * Devuelve una lista con los nombres de los tramites o otros departamentos dependiendo del numero introducido por parametro.
+	 * Devuelve una lista con los nombres de los tramites o otros departamentos
+	 * dependiendo del numero introducido por parametro.
 	 * 
-	 * @param opcion Se introduce un 0 para que la funcion devuelva los tramites y un 1 para que devuelva los otros departamentos
+	 * @param opcion Se introduce un 0 para que la funcion devuelva los tramites y
+	 *               un 1 para que devuelva los otros departamentos
 	 * @return Retorna un ArrayList de tipo String con los nombres
 	 */
 	public ArrayList<String> getSailakTramiteak(int opcion) {
@@ -230,8 +232,8 @@ public class TemaDAO {
 
 		switch (opcion) {
 
-			case 0 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Tramiteak'";
-			case 1 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Sailak'";
+		case 0 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Tramiteak'";
+		case 1 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Sailak'";
 
 		}
 
@@ -299,81 +301,114 @@ public class TemaDAO {
 		return letra + String.format("%09d", numero);
 
 	}
-	
+
 	/**
-	 * Devuelve un objeto de tipo Tema introduciendo por paramentro el nombre del tema que quieres obtener.
+	 * Devuelve un objeto de tipo Tema introduciendo por paramentro el nombre del
+	 * tema que quieres obtener.
 	 * 
 	 * @param nomTema Nombre del tema en formato String
-	 * @return Objeto de tipo Tema del nombre introducido y la informacion pertinente.
+	 * @return Objeto de tipo Tema del nombre introducido y la informacion
+	 *         pertinente.
 	 */
-	public Tema devolverTema (String nomTema) {
-		
+	public Tema devolverTema(String nomTema) {
+
 		Tema t = new Tema();
-		
+
 		String sql = "SELECT * FROM temas WHERE nombre = ?";
-		
-		try (Connection con = Conexion.getConexion();
-			PreparedStatement ps = con.prepareStatement(sql)) {
-			
+
+		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
+
 			ps.setString(1, nomTema);
-			
+
 			try (ResultSet rs = ps.executeQuery()) {
-				
-				while(rs.next()) {
-					
+
+				while (rs.next()) {
+
 					t.setCodTema(rs.getString("cod_tema"));
 					t.setNombre(rs.getString("nombre"));
 					t.setTipo(rs.getString("tipo"));
-					
+
 				}
-				
+
 			}
-			
+
 		} catch (SQLException e) {
-			
+
 			System.out.println("Error en el metodo devolverTema(nomTema): " + e.getMessage());
+
+		}
+
+		return t;
+
+	}
+
+	/**
+	 * Funcion encargada de generar un XML pasandole un ArrayList de tipo Tema
+	 * 
+	 * @param ArrayList<Tema> Lista de temas
+	 */
+	public boolean generarXML(ArrayList<Tema> listaTemas) {// 1. Instanciar el mapper, clase para leer y escribir un XML
+		XmlMapper xmlMapper = new XmlMapper();
+
+		// 2. indentacion para darle formato al xml, tabulado etc.
+		xmlMapper.enable(SerializationFeature.INDENT_OUTPUT);
+
+		// 3. Declaro el objeto wrapper y a este le paso la lista de
+		// sesiones.
+		TemaWrapper xml = new TemaWrapper(listaTemas);
+
+		// 4. Exportar a archivo
+		try {
+
+			xmlMapper.writeValue(new File("tabla.xml"), xml);
 			
+			return true;
+
+		} catch (StreamWriteException e) { // Error al escribir los datos
+
+			System.out.println("Error en generar XML" + e);
+			// logger.severe("Error en generar el XML.");
+
+		} catch (DatabindException e) { // Error durante el mapeo de los objetos
+
+			System.out.println("Error en generar XML" + e);
+			// logger.severe("Error en generar el XML.");
+
+		} catch (IOException e) {
+
+			System.out.println("Error en generar XML" + e);
+			// logger.severe("Error en generar el XML.");
+
 		}
 		
-		return t;
-		
+		return false;
 	}
 	
 	/**
-	* Funcion encargada de generar un XML pasandole un ArrayList de tipo Tema
-	* 
-	* @param ArrayList<Tema> Lista de temas
-	*/
-	public void generarXML(ArrayList<Tema> listaTemas) {// 1. Instanciar el mapper, clase para leer y escribir un XML
-	    XmlMapper xmlMapper = new XmlMapper();
+     * Carga el XML del formulario web y guarda los campos en la DB
+     * 
+     * @param fichero XML con los campos
+     */
+    public void importarXml(File fichero) {
+        
+    	try {
+    		
+            XmlMapper xmlMapper = new XmlMapper();
+            Tema temaXml = xmlMapper.readValue(fichero, Tema.class);
 
-	        // 2. indentacion para darle formato al xml, tabulado etc.
-	        xmlMapper.enable(SerializationFeature.INDENT_OUTPUT);
+            // Creamos el objeto y llamamos a crearReserva
+            Tema t = new Tema(
+            	generarCodTema(),
+                temaXml.getNombre(),
+                temaXml.getTipo()
+            );
 
-	        // 3. Declaro el objeto wrapper y a este le paso la lista de
-	        // sesiones.
-	        TemaWrapper xml = new TemaWrapper(listaTemas);
+            crearTema(t);
 
-	        // 4. Exportar a archivo
-	        try {
-	        	
-	            xmlMapper.writeValue(new File("tabla.xml"), xml);
-	            
-	        } catch (StreamWriteException e) { //Error al escribir los datos
-	        	
-	            System.out.println("Error en generar XML" + e);
-	            //logger.severe("Error en generar el XML.");
-
-	        } catch (DatabindException e) { //Error durante el mapeo de los objetos
-	        	
-	            System.out.println("Error en generar XML" + e);
-	            //logger.severe("Error en generar el XML.");
-
-	        } catch (IOException e) {
-	        	
-	            System.out.println("Error en generar XML" + e);
-	            //logger.severe("Error en generar el XML.");
-	            
-	        }
-	    }
+        } catch (IOException e) {
+            System.err.println("Error al importar XML: " + e.getMessage());
+            //logger.severe("Error al importar el XML de reservas."  + e.getMessage());
+        }
+    }
 }
+

@@ -2,13 +2,21 @@ package controller;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
+import javax.swing.JOptionPane;
+
+import dao.ConsultaDAO;
+import dao.TemaDAO;
 import gui.MenuTrabajador;
 import gui.TrabajadorBesteSailak;
 import gui.TrabajadorInformazioa;
 import gui.TrabajadorKontzultak;
 import gui.TrabajadorTramiteak;
 import gui.VentanaLogin;
+import model.Consulta;
+import model.Tema;
 import model.Usuario;
 
 /**
@@ -35,6 +43,15 @@ public class InformazioaController implements ActionListener {
 	private TrabajadorInformazioa infoV;
 
 	/**
+	 * DAO de Tema
+	 */
+	private TemaDAO daoTema;
+	/**
+	 * DAO de Consulta
+	 */
+	private ConsultaDAO daoCons;
+	
+	/**
 	 * Usuario que ha iniciado sesion
 	 */
 	private Usuario usuarioLogeado;
@@ -48,12 +65,15 @@ public class InformazioaController implements ActionListener {
 	public InformazioaController(TrabajadorInformazioa ventana, Usuario usuarioLogeado) {
 
 		this.infoV = ventana;
+		this.daoTema = new TemaDAO();
+		this.daoCons = new ConsultaDAO();
 		this.usuarioLogeado = usuarioLogeado;
 
 		this.infoV.btnTramiteak.addActionListener(this);
 		this.infoV.btnInformazioa.addActionListener(this);
 		this.infoV.btnBesteS.addActionListener(this);
 		this.infoV.btnKontzultak.addActionListener(this);
+		this.infoV.btnGorde.addActionListener(this);
 		this.infoV.btnAtzera.addActionListener(this);
 		this.infoV.btnIrten.addActionListener(this);
 
@@ -108,6 +128,44 @@ public class InformazioaController implements ActionListener {
 			infoV.dispose();
 
 		}
+		
+		if (e.getSource() == infoV.btnGorde) {
+		        
+		    String[] opciones = {"-", "Euskeraz", "Gazteleraz"};
+
+		    String selecIdioma = (String) JOptionPane.showInputDialog(
+		    			
+		    	null,
+		    	"Zein hizkuntzatan zegoen deia",
+		    	"Deiaren hizkuntza",
+		    	JOptionPane.QUESTION_MESSAGE,
+		    	null,
+		    	opciones,
+		    	opciones[0]
+		    	    		
+		    );
+
+		    if (selecIdioma != null && selecIdioma != "-") {
+		    		
+		    	String fecha = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+		    		
+		    	Tema tema = daoTema.devolverTema("Informazioa");
+		    		
+		    	Consulta nuevaConsulta = new Consulta(daoCons.generarSiguienteCodConsulta(),adaptarIdioma(selecIdioma),fecha,usuarioLogeado.getDni(),tema.getCodTema(),tema.getNombre(),tema.getTipo());
+		    		
+		    	daoCons.crearConsulta(nuevaConsulta);
+		    		
+		    	JOptionPane.showMessageDialog(null, "Kontzulta zuzen sortuta");
+		    	    
+		    }
+		    	
+		    if (selecIdioma != null && selecIdioma.equals("-")) {
+		    		
+		    	JOptionPane.showMessageDialog(null, "Hizkunta bat hautatu");
+		    		
+		    }
+		    
+		}
 
 		if (e.getSource() == infoV.btnAtzera) {
 
@@ -129,6 +187,25 @@ public class InformazioaController implements ActionListener {
 
 		}
 
+	}
+	
+    /**
+     * Convierte el idioma seleccionado para adaptarlo a la DB.
+     * 
+     * @param idioma Idioma seleccionado por el usuario
+     * @return Idioma seleccionado por el usuario adaptado a la DB
+     */
+	private String adaptarIdioma (String idioma) {
+		
+		switch (idioma) {
+		
+			case "Euskeraz" -> idioma = "Euskera";
+			case "Gazteleraz" -> idioma = "Espanol";
+		
+		}
+		
+		return idioma;
+		
 	}
 
 }

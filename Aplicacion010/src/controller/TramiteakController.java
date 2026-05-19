@@ -58,7 +58,6 @@ public class TramiteakController implements ActionListener {
 	 */
 	private Usuario usuarioLogeado;
 
-
 	/**
 	 * Constructor del controller de Tramiteak. Permite a los botones estar en escucha y ser llamado en otros lugares.
 	 * 
@@ -162,9 +161,17 @@ public class TramiteakController implements ActionListener {
 		    		
 		    		Consulta nuevaConsulta = new Consulta(daoCons.generarSiguienteCodConsulta(),adaptarIdioma(selecIdioma),fecha,usuarioLogeado.getDni(),tema.getCodTema(),tema.getNombre(),tema.getTipo());
 		    		
-		    		daoCons.crearConsulta(nuevaConsulta);
-		    		
-		    		JOptionPane.showMessageDialog(null, "Kontzulta zuzen sortuta");
+					boolean creada = daoCons.crearConsulta(nuevaConsulta);
+
+					if (creada) {
+						
+						JOptionPane.showMessageDialog(null, "Kontzulta zuzen sortuta");
+						
+					} else {
+						
+						JOptionPane.showMessageDialog(null, "Ezin izan da kontzulta sortu");
+						
+					}
 		    	    
 		    	}
 		    	
