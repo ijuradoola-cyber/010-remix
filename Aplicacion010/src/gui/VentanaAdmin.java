@@ -32,6 +32,7 @@ public class VentanaAdmin extends JFrame {
 
 	public ModernButton btnUsu = new ModernButton("Erabiltzaileak");
 	public ModernButton btnTem = new ModernButton("Gaiak");
+	public ModernButton btnKon = new ModernButton("Kontzultak");
 	public ModernButton btnLogout;
 
 	/**
@@ -97,9 +98,19 @@ public class VentanaAdmin extends JFrame {
 		lblDesc.setBounds(80, 150, 500, 26);
 		contentPane.add(lblDesc);
 
-		CardPanel cardUsers = createDashboardCard("Erabiltzaileak",
-				"Kudeatu sistemako erabiltzaileak: sortu, editatu eta ezabatu.",
-				IconFactory.usersIcon(48, UIConstants.PRIMARY), 80, 210, 520, 230);
+		// ── Hiru txartelak fila berean ───────────────────────────
+		int cardY = 210;
+		int cardW = 360;
+		int cardH = 230;
+		int cardGap = 30;
+		int totalW = cardW * 3 + cardGap * 2;
+		int cardX1 = (UIConstants.WINDOW_W - totalW) / 2;
+		int cardX2 = cardX1 + cardW + cardGap;
+		int cardX3 = cardX2 + cardW + cardGap;
+
+		// ── Erabiltzaileak txartela ─────────────────────────────
+		CardPanel cardUsers = createDashboardCard("Erabiltzaileak", "Kudeatu erabiltzaileak",
+				IconFactory.usersIcon(48, UIConstants.PRIMARY), cardX1, cardY, cardW, cardH);
 		contentPane.add(cardUsers);
 
 		btnUsu.setBounds(30, 170, 180, UIConstants.BUTTON_HEIGHT);
@@ -107,14 +118,23 @@ public class VentanaAdmin extends JFrame {
 		cardUsers.add(btnUsu);
 
 		// ── Gaiak txartela ──────────────────────────────────────
-		CardPanel cardTopics = createDashboardCard("Gaiak", "Kudeatu kontsulta gaiak: tramiteak eta sailak.",
-				IconFactory.topicIcon(48, UIConstants.PRIMARY_LIGHT), 680, 210, 520, 230);
+		CardPanel cardTopics = createDashboardCard("Gaiak", "Kudeatu gaiak",
+				IconFactory.topicIcon(48, UIConstants.PRIMARY_LIGHT), cardX2, cardY, cardW, cardH);
 		contentPane.add(cardTopics);
 
 		btnTem.setBounds(30, 170, 180, UIConstants.BUTTON_HEIGHT);
 		btnTem.setColors(UIConstants.PRIMARY_LIGHT, UIConstants.ACCENT);
 		btnTem.setIconLeft(IconFactory.topicIcon(16, Color.WHITE));
 		cardTopics.add(btnTem);
+
+		// ── Kontzultak txartela ─────────────────────────────────
+		CardPanel cardKontzultak = createDashboardCard("Kontzultak", "Ikusi egindako kontsultak.",
+				IconFactory.listIcon(48, UIConstants.PRIMARY), cardX3, cardY, cardW, cardH);
+		contentPane.add(cardKontzultak);
+
+		btnKon.setBounds(30, 170, 180, UIConstants.BUTTON_HEIGHT);
+		btnKon.setIconLeft(IconFactory.listIcon(16, Color.WHITE));
+		cardKontzultak.add(btnKon);
 
 		// ── Beheko informazioa ───────────────────────────────────
 		JLabel lblInfo = new JLabel("010 Zerbitzua - Bermeoko Udala  |  Iker Jurado & Unax Navarro  |  DAW 2025/26");

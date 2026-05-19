@@ -1,7 +1,12 @@
 package controller;
 
 import java.awt.event.*;
+import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
+
 import gui.*;
+import model.Tema;
 import dao.*;
 
 /**
@@ -105,8 +110,49 @@ public class ControladorEliminarTema {
 	 * Método que recoge información para llamar al DAO y eliminar un tema.
 	 */
 	private void eliminarTema() {
+		boolean yes = true, nomAurkitua = false;
 		String nombre = vista.textTema.getText();
-		temaDAO.eliminarTema(nombre);
+
+		if (nombre.trim().isEmpty()) {
+			JOptionPane.showMessageDialog(vista, "Hutsunea bete", "Akatsa", JOptionPane.ERROR_MESSAGE);
+			yes = false;
+		}
+
+		if (yes) {
+			ArrayList<Tema> lista = temaDAO.getTemasCompletos();
+
+			for (int i = 0; i < lista.size(); i++) {
+				if (nombre.equalsIgnoreCase(lista.get(i).getNombre())) {
+					nomAurkitua = true;
+					break;
+				}
+			}
+
+			if (!nomAurkitua) {
+				JOptionPane.showMessageDialog(vista, "Izen ezezaguna", "Akatsa", JOptionPane.ERROR_MESSAGE);
+				yes = false;
+			}
+		}
+
+		if (yes) {
+			int num = temaDAO.eliminarTema(nombre);
+
+			if (num == 0) {
+				JOptionPane.showMessageDialog(vista, "Gaia ezabatu egin da", "Informazioa",
+						JOptionPane.INFORMATION_MESSAGE);
+			}
+			
+			if (num == 1) {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia ezabatu, kontsultekin lotuta dago",
+						"Informazioa", JOptionPane.INFORMATION_MESSAGE);
+			}
+			
+			if(num == 2) {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia ezabatu", "Akatsa",
+						JOptionPane.ERROR_MESSAGE);
+			}
+		}
+
 	}
 
 }

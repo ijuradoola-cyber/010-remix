@@ -1,6 +1,10 @@
 package controller;
 
 import java.awt.event.*;
+import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
+
 import gui.*;
 import model.*;
 import dao.*;
@@ -106,12 +110,40 @@ public class ControladorAddTema {
 	 * Método que recoge información para llamar al DAO e insertar un tema.
 	 */
 	private void crearTema() {
-		String codTema = temaDAO.generarCodTema();
+		boolean yes = true;
 		String nombre = vista.txtGaia.getText();
-		String tipo = vista.comboBox.getSelectedItem().toString();
 
-		Tema t = new Tema(codTema, nombre, tipo);
-		temaDAO.crearTema(t);
+		if (nombre.trim().isEmpty()) {
+			JOptionPane.showMessageDialog(vista, "Hutsunea bete", "Akatsa", JOptionPane.ERROR_MESSAGE);
+			yes = false;
+		}
+
+		if (yes) {
+			ArrayList<Tema> lista = temaDAO.getTemasCompletos();
+			for (int i = 0; i < lista.size(); i++) {
+				if (nombre.equalsIgnoreCase(lista.get(i).getNombre())) {
+					JOptionPane.showMessageDialog(vista, "Izen errepikatua", "Akatsa", JOptionPane.ERROR_MESSAGE);
+					yes = false;
+				}
+			}
+		}
+
+		if (yes) {
+			String codTema = temaDAO.generarCodTema();
+			String tipo = vista.comboBox.getSelectedItem().toString();
+
+			Tema t = new Tema(codTema, nombre, tipo);
+			boolean bien = temaDAO.crearTema(t);
+
+			if (bien) {
+				JOptionPane.showMessageDialog(vista, "Gaia gorde egin da", "Informazioa",
+						JOptionPane.INFORMATION_MESSAGE);
+			} else {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia gorde", "Akatsa",
+						JOptionPane.ERROR_MESSAGE);
+			}
+		}
+
 	}
 
 }

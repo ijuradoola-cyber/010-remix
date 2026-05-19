@@ -1,6 +1,10 @@
 package controller;
 
 import java.awt.event.*;
+import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
+
 import gui.*;
 import model.*;
 import dao.*;
@@ -80,18 +84,6 @@ public class ControladorAddUsuario {
 
 		});
 
-		// Accion del boton btnLog
-		this.vista.btnLog.addActionListener(new ActionListener() {
-
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				VentanaLogin login = new VentanaLogin();
-				new LoginController(login);
-				vista.dispose();
-			}
-
-		});
-
 		// Accion del boton btnAtz
 		this.vista.btnAtz.addActionListener(new ActionListener() {
 
@@ -119,8 +111,7 @@ public class ControladorAddUsuario {
 	 * Método que recoge información para llamar al DAO e insertar un usuario.
 	 */
 	private void crearUsuario() {
-		String item = "";
-
+		boolean yes = true;
 		String nan = vista.textNan.getText();
 		nan = nan.toUpperCase();
 		String izena = vista.textIzena.getText();
@@ -130,18 +121,78 @@ public class ControladorAddUsuario {
 		String telefonoa = vista.textTelefonoa.getText();
 		String helbidea = vista.textHelbidea.getText();
 		String posta = vista.textPosta.getText();
-		int rol = 0;
 
-		item = vista.comboBox.getSelectedItem().toString();
-
-		if (item.equals("Admin")) {
-			rol = 0;
-		} else {
-			rol = 1;
+		if (nan.trim().isEmpty() || izena.trim().isEmpty() || abizenak.trim().isEmpty() || username.trim().isEmpty()
+				|| pasahitza.trim().isEmpty() || telefonoa.trim().isEmpty() || helbidea.trim().isEmpty()
+				|| posta.trim().isEmpty()) {
+			JOptionPane.showMessageDialog(vista, "Eremu guztiak bete", "Akatsa", JOptionPane.ERROR_MESSAGE);
+			yes = false;
 		}
 
-		Usuario u = new Usuario(nan, izena, abizenak, username, pasahitza, telefonoa, helbidea, posta, rol);
-		usuarioDAO.crearUsuario(u);
+		if (yes) {
+			if (!posta.matches("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")) {
+				JOptionPane.showMessageDialog(vista, "Posta formatu okerra (adibidea@email.com)", "Akatsa",
+						JOptionPane.ERROR_MESSAGE);
+				yes = false;
+			}
+		}
+
+		if (yes) {
+			if (!nan.matches("^[0-9]{8}[a-zA-Z]$")) {
+				JOptionPane.showMessageDialog(vista, "NAN formatu okerra (12345678A)", "Akatsa",
+						JOptionPane.ERROR_MESSAGE);
+				yes = false;
+			}
+		}
+
+		ArrayList<Usuario> lista = usuarioDAO.getUsuarios();
+
+		if (yes) {
+			for (int i = 0; i < lista.size(); i++) {
+				if (nan.equalsIgnoreCase(lista.get(i).getDni())) {
+					JOptionPane.showMessageDialog(vista, "NAN errepikatua", "Akatsa", JOptionPane.ERROR_MESSAGE);
+					yes = false;
+					break;
+				}
+				if (username.equalsIgnoreCase(lista.get(i).getUsername())) {
+					JOptionPane.showMessageDialog(vista, "Erabiltzaile izen errepikatua", "Akatsa",
+							JOptionPane.ERROR_MESSAGE);
+					yes = false;
+					break;
+				}
+				if (posta.equalsIgnoreCase(lista.get(i).getCorreo())) {
+					JOptionPane.showMessageDialog(vista, "Posta errepikatua", "Akatsa", JOptionPane.ERROR_MESSAGE);
+					yes = false;
+					break;
+				}
+			}
+		}
+
+		if (yes) {
+			String item = "";
+
+			int rol = 0;
+
+			item = vista.comboBox.getSelectedItem().toString();
+
+			if (item.equals("Admin")) {
+				rol = 0;
+			} else {
+				rol = 1;
+			}
+
+			Usuario u = new Usuario(nan, izena, abizenak, username, pasahitza, telefonoa, helbidea, posta, rol);
+			boolean bien = usuarioDAO.crearUsuario(u);
+
+			if (bien) {
+				JOptionPane.showMessageDialog(vista, "Erabiltzailea gorde egin da", "Informazioa",
+						JOptionPane.INFORMATION_MESSAGE);
+			} else {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da erabiltzailea gorde", "Akatsa",
+						JOptionPane.ERROR_MESSAGE);
+			}
+		}
+
 	}
 
 }

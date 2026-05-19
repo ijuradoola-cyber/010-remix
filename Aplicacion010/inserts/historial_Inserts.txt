@@ -63,5 +63,25 @@ INSERT INTO consultas VALUES ('A000000032','Gazteleraz','2026-05-18 20:05:04','1
 INSERT INTO consultas VALUES ('A000000032','Espanol','2026-05-18 20:22:35','12345678A','A000000001');
 INSERT INTO consultas VALUES ('A000000033','Euskera','2026-05-18 20:22:43','12345678A','A000000036');
 INSERT INTO consultas VALUES ('A000000034','Espanol','2026-05-18 20:33:40','12345678A','A000000006');
-INSERT INTO consultas VALUES ('A000000035','Euskera','2026-05-18 22:38:46','12345678A','A000000032');
-INSERT INTO consultas VALUES ('A000000036','Espanol','2026-05-18 22:41:50','12345678A','A000000001');
+INSERT INTO usuarios VALUES ('','Ana','','','','','','',1)
+INSERT INTO usuarios VALUES ('12345678Ñ','a','b','c','d','e','f','g',1)
+INSERT INTO temas VALUES ('A000000040','a','Tramiteak')
+INSERT INTO usuarios VALUES ('A','a','a','a','a','a','a','a@a',1)
+INSERT INTO usuarios VALUES ('12345678C','a','a','e','a','a','a','a@',1)
+INSERT INTO usuarios VALUES ('12345674A','a','a','a','a','a','a','a@',1)
+INSERT INTO usuarios VALUES ('12345674X','a','a','aa','a','a','a','@',1)
+INSERT INTO usuarios VALUES ('12345678X','a','a','asa','a','a','a','a@a.es',1)
+INSERT INTO usuarios VALUES ('12345678L','a','a','a','a','a','a','a@a.eus',1)
+INSERT INTO usuarios VALUES ('12345678S','a','a','s','a','a','a','r@r.rr',0)
+INSERT INTO usuarios VALUES ('12345678S','a','a','aaaaaaaa','a','a','a','a@aa.eus',1)
+INSERT INTO usuarios VALUES ('12345678D','a','a','aaaaaaaaaa','a','a','a','a@aaaa.eus',1)
+INSERT INTO temas VALUES ('A000000041','aaaa','Sailak')
+INSERT INTO temas VALUES ('A000000042','aaaaaa','Tramiteak')
+INSERT INTO temas VALUES ('A000000040','ee','Tramiteak')
+INSERT INTO temas VALUES ('A000000040','A','Tramiteak')
+INSERT INTO temas VALUES ('A000000040','a','Tramiteak')
+INSERT INTO temas VALUES ('A000000040','atb','Tramiteak')
+INSERT INTO usuarios VALUES ('12345678P','Joaquin','Sabina','cmelnacolia','aaaaaaaaaaa','aae','zzk','a@aaaaaa.eee',1)
+INSERT INTO usuarios VALUES ('12345678P','aaaaaaa','aaaaaaaaaaa','aaaaaaaaa','aaaaaaaaaaa','aaaaaa','aaaaaa','a@aaa.ee',1)
+INSERT INTO usuarios VALUES ('12345678W','a','a','aaaaaa','aaaaaa','12345678W','12345678W','12345678W@12345678W.ee',1)
+INSERT INTO temas VALUES ('A000000040','uzuri','Tramiteak')

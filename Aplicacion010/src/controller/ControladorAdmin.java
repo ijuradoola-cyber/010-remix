@@ -10,6 +10,7 @@ import gui.*;
  * <ul>
  * <li>Navegar a la ventana AdminUsuarios</li>
  * <li>Navegar a la ventana AdminTemas</li>
+ * <li>Navegar a la ventana AdminKontzultak</li>
  * <li>Navegar a la ventana Login</li>
  * </ul>
  * 
@@ -40,6 +41,18 @@ public class ControladorAdmin {
 			public void actionPerformed(ActionEvent e) {
 				VentanaAdminUsuarios users = new VentanaAdminUsuarios();
 				new ControladorAdminUsuarios(users);
+				vista.dispose();
+			}
+
+		});
+
+		// Accion del boton Kontzultak
+		this.vista.btnKon.addActionListener(new ActionListener() {
+
+			@Override
+			public void actionPerformed(ActionEvent e) {
+				VentanaAdminKontzultak kon = new VentanaAdminKontzultak();
+				new ControladorAdminKontzultak(kon);
 				vista.dispose();
 			}
 

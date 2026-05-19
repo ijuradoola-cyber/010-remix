@@ -1,7 +1,12 @@
 package controller;
 
 import java.awt.event.*;
+import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
+
 import gui.*;
+import model.Usuario;
 import dao.*;
 
 /**
@@ -79,18 +84,6 @@ public class ControladorEliminarUsuario {
 
 		});
 
-		// Accion del boton btnLog
-		this.vista.btnLog.addActionListener(new ActionListener() {
-
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				VentanaLogin login = new VentanaLogin();
-				new LoginController(login);
-				vista.dispose();
-			}
-
-		});
-
 		// Accion del boton btnAtz
 		this.vista.btnAtz.addActionListener(new ActionListener() {
 
@@ -118,8 +111,50 @@ public class ControladorEliminarUsuario {
 	 * Recoge información para llamar al DAO y eliminar un usuario
 	 */
 	private void eliminarUsuario() {
+		boolean yes = true;
+		boolean nanAurkitua = false;
 		String nan = vista.textNan.getText();
+		nan = nan.toUpperCase();
 
-		usuarioDAO.eliminarUsuario(nan);
+		if (nan.isEmpty() || !nan.matches("^[0-9]{8}[a-zA-Z]$")) {
+			JOptionPane.showMessageDialog(vista, "NAN formatu okerra (12345678A)", "Akatsa", JOptionPane.ERROR_MESSAGE);
+			yes = false;
+		}
+
+		ArrayList<Usuario> lista = usuarioDAO.getUsuarios();
+
+		if (yes) {
+			for (int i = 0; i < lista.size(); i++) {
+				if (nan.equalsIgnoreCase(lista.get(i).getDni())) {
+					nanAurkitua = true;
+					break;
+				}
+			}
+
+			if (!nanAurkitua) {
+				JOptionPane.showMessageDialog(vista, "NAN ezezaguna", "Akatsa", JOptionPane.ERROR_MESSAGE);
+				yes = false;
+			}
+		}
+
+		if (yes) {
+			int num = usuarioDAO.eliminarUsuario(nan);
+
+			if (num == 0) {
+				JOptionPane.showMessageDialog(vista, "Erabiltzailea ezabatu egin da", "Informazioa",
+						JOptionPane.INFORMATION_MESSAGE);
+			}
+
+			if (num == 1) {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da erabiltzailea ezabatu, kontsultekin lotuta dago",
+						"Informazioa", JOptionPane.INFORMATION_MESSAGE);
+			}
+
+			if (num == 2) {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da erabiltzailea ezabatu", "Akatsa",
+						JOptionPane.ERROR_MESSAGE);
+			}
+		}
+
 	}
 }

@@ -112,14 +112,14 @@ public class TemaDAO {
 	/**
 	 * Metodo que permite insertar un tema en la base de datos. Prepara una
 	 * consulta, introduce la información del tema a insertar y ejecuta la consulta.
-	 * Imprime la consulta en un fichero.
+	 * Imprime la consulta en un fichero. Devuelve si salió bien o no.
 	 * 
 	 * @param t Objeto tema del que se obtendrá la información requerida para
 	 *          realizar la consulta.
 	 * @throws SQLException si no se consiguió ejecutar la consulta insert.
+	 * @return True si el método se ejecutó correctamente. False en caso contrario.
 	 */
-	public void crearTema(Tema t) {
-		boolean yes = true;
+	public boolean crearTema(Tema t) {
 
 		String sql = "INSERT INTO temas VALUES (?,?,?)";
 
@@ -131,28 +131,30 @@ public class TemaDAO {
 
 			ps.executeUpdate();
 
-		} catch (SQLException e) {
-			yes = false;
-			System.out.println("Error en el metodo crearTema(tema): " + e.getMessage());
-
-		}
-
-		if (yes) {
 			String insert = "INSERT INTO temas VALUES ('" + t.getCodTema() + "','" + t.getNombre() + "','" + t.getTipo()
 					+ "')";
 
 			escribirInsert(insert);
+
+			return true;
+		} catch (SQLException e) {
+			System.out.println("Error en el metodo crearTema(tema): " + e.getMessage());
+
+			return false;
 		}
+
 	}
 
 	/**
 	 * Método que permite eliminar un tema en la base de datos. Prepara una
 	 * consulta, introduce el nombre del tema a eliminar y ejecuta la consulta.
+	 * Devuelve si salió bien, no afectó a ninguna línea o hubo un error.
 	 * 
 	 * @param name Nombre del tema a eliminar.
 	 * @throws SQLException si no se consiguió ejecutar la consulta delete.
+	 * @return 0 si todo va bien. 1 si se jecutó pero no afectó. 2 hubo un error.
 	 */
-	public void eliminarTema(String name) {
+	public int eliminarTema(String name) {
 
 		String sql = "DELETE FROM temas WHERE nombre = ?";
 
@@ -160,25 +162,37 @@ public class TemaDAO {
 
 			ps.setString(1, name);
 
-			ps.executeUpdate();
+			int num = ps.executeUpdate();
 
+			if (num == 0) {
+				return 1;
+			} else {
+				return 0;
+			}
+
+		} catch (SQLIntegrityConstraintViolationException e) {
+			System.out.println("Error por intentar eliminar FK: " + e.getMessage());
+			return 1;
 		} catch (SQLException e) {
 
 			System.out.println("Error en el metodo eliminarTema(tema): " + e.getMessage());
 
+			return 2;
 		}
 
 	}
 
 	/**
 	 * Método que permite actualizar el nombre de un tema. Prepara una consulta, la
-	 * introduce el nombre nuevo y el actual y ejecuta la consulta.
+	 * introduce el nombre nuevo y el actual y ejecuta la consulta. Devuelve si
+	 * salió bien o no.
 	 * 
 	 * @param datos Array de Strings que contiene el nuevo nombre y el nombre por el
 	 *              que se buscará el tema.
 	 * @throws SQLException si no se consiguió ejecutar la consulta update.
+	 * @return True si el método se ejecutó correctamente. False en caso contrario.
 	 */
-	public void modificarTema(String[] datos) {
+	public boolean modificarTema(String[] datos) {
 
 		String sql = "UPDATE temas SET nombre =? WHERE nombre=?;";
 
@@ -189,8 +203,12 @@ public class TemaDAO {
 
 			ps.executeUpdate();
 
+			return true;
+
 		} catch (SQLException e) {
 			System.out.println("Error en el metodo modificarTema(tema): " + e.getMessage());
+
+			return false;
 		}
 
 	}
@@ -217,9 +235,11 @@ public class TemaDAO {
 	}
 
 	/**
-	 * Devuelve una lista con los nombres de los tramites o otros departamentos dependiendo del numero introducido por parametro.
+	 * Devuelve una lista con los nombres de los tramites o otros departamentos
+	 * dependiendo del numero introducido por parametro.
 	 * 
-	 * @param opcion Se introduce un 0 para que la funcion devuelva los tramites y un 1 para que devuelva los otros departamentos
+	 * @param opcion Se introduce un 0 para que la funcion devuelva los tramites y
+	 *               un 1 para que devuelva los otros departamentos
 	 * @return Retorna un ArrayList de tipo String con los nombres
 	 */
 	public ArrayList<String> getSailakTramiteak(int opcion) {
@@ -230,8 +250,8 @@ public class TemaDAO {
 
 		switch (opcion) {
 
-			case 0 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Tramiteak'";
-			case 1 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Sailak'";
+		case 0 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Tramiteak'";
+		case 1 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Sailak'";
 
 		}
 
@@ -299,44 +319,45 @@ public class TemaDAO {
 		return letra + String.format("%09d", numero);
 
 	}
-	
+
 	/**
-	 * Devuelve un objeto de tipo Tema introduciendo por paramentro el nombre del tema que quieres obtener.
+	 * Devuelve un objeto de tipo Tema introduciendo por paramentro el nombre del
+	 * tema que quieres obtener.
 	 * 
 	 * @param nomTema Nombre del tema en formato String
-	 * @return Objeto de tipo Tema del nombre introducido y la informacion pertinente.
+	 * @return Objeto de tipo Tema del nombre introducido y la informacion
+	 *         pertinente.
 	 */
-	public Tema devolverTema (String nomTema) {
-		
+	public Tema devolverTema(String nomTema) {
+
 		Tema t = new Tema();
-		
+
 		String sql = "SELECT * FROM temas WHERE nombre = ?";
-		
-		try (Connection con = Conexion.getConexion();
-			PreparedStatement ps = con.prepareStatement(sql)) {
-			
+
+		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
+
 			ps.setString(1, nomTema);
-			
+
 			try (ResultSet rs = ps.executeQuery()) {
-				
-				while(rs.next()) {
-					
+
+				while (rs.next()) {
+
 					t.setCodTema(rs.getString("cod_tema"));
 					t.setNombre(rs.getString("nombre"));
 					t.setTipo(rs.getString("tipo"));
-					
+
 				}
-				
+
 			}
-			
+
 		} catch (SQLException e) {
-			
+
 			System.out.println("Error en el metodo devolverTema(nomTema): " + e.getMessage());
-			
+
 		}
-		
+
 		return t;
-		
+
 	}
 	
 	/**

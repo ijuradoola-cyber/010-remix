@@ -12,6 +12,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.util.ArrayList;
 
 import model.Usuario;
@@ -84,14 +85,14 @@ public class UsuarioDAO {
 	/**
 	 * Metodo que permite insertar un usuario en la base de datos. Prepara una
 	 * consulta, introduce la información del usuario a insertar y ejecuta la
-	 * consulta. Imprime la consulta en un fichero.
+	 * consulta. Imprime la consulta en un fichero. Devuelve si salió bien o mal.
 	 * 
 	 * @param u Objeto Usuario del que se obtendrá la información requerida para
 	 *          realizar la consulta.
 	 * @throws SQLException si no se consiguió ejecutar la consulta insert.
+	 * @return True si el método se ejecutó correctamente. False en caso contrario.
 	 */
-	public void crearUsuario(Usuario u) {
-		boolean yes = true;
+	public boolean crearUsuario(Usuario u) {
 		String sql = "INSERT INTO usuarios VALUES (?,?,?,?,?,?,?,?,?)";
 
 		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -108,18 +109,18 @@ public class UsuarioDAO {
 
 			ps.executeUpdate();
 
-		} catch (SQLException e) {
-			yes = false;
-			System.out.println("Error en el metodo crearUsuario(usuario): " + e.getMessage());
-
-		}
-
-		if (yes) {
 			String insert = "INSERT INTO usuarios VALUES ('" + u.getDni() + "','" + u.getNombre() + "','"
 					+ u.getApellidos() + "','" + u.getUsername() + "','" + u.getContrasena() + "','" + u.getTelefono()
 					+ "','" + u.getDireccion() + "','" + u.getCorreo() + "'," + u.getRol() + ")";
 
 			escribirInsert(insert);
+
+			return true;
+		} catch (SQLException e) {
+			System.out.println("Error en el metodo crearUsuario(usuario): " + e.getMessage());
+
+			return false;
+
 		}
 
 	}
@@ -127,11 +128,13 @@ public class UsuarioDAO {
 	/**
 	 * Método que permite eliminar un usuario en la base de datos. Prepara una
 	 * consulta, introduce el dni del usuario a eliminar y ejecuta la consulta.
+	 * Devuelve si salió bien, no afectó a ninguna línea o hubo un error.
 	 * 
 	 * @param dniEliminar DNI del usuario a eliminar.
 	 * @throws SQLException si no se consiguió ejecutar la consulta delete.
+	 * @return 0 si todo va bien. 1 si se jecutó pero no afectó. 2 hubo un error.
 	 */
-	public void eliminarUsuario(String dniEliminar) {
+	public int eliminarUsuario(String dniEliminar) {
 
 		String sql = "DELETE FROM usuarios WHERE dni = ?";
 
@@ -139,11 +142,22 @@ public class UsuarioDAO {
 
 			ps.setString(1, dniEliminar.toUpperCase());
 
-			ps.executeUpdate();
+			int num = ps.executeUpdate();
 
+			if (num == 0) {
+				return 1;
+			} else {
+				return 0;
+			}
+
+		} catch (SQLIntegrityConstraintViolationException e) {
+			System.out.println("Error por intentar eliminar FK: " + e.getMessage());
+			return 1;
 		} catch (SQLException e) {
 
 			System.out.println("Error en el metodo eliminarUsuario(usuario): " + e.getMessage());
+
+			return 2;
 
 		}
 
@@ -151,12 +165,14 @@ public class UsuarioDAO {
 
 	/**
 	 * Método que permite actualizar un usuario concreto. Prepara una consulta, le
-	 * introduce los valores nuevos y ejecuta la consulta.
+	 * introduce los valores nuevos y ejecuta la consulta. Devuelve si salió bien o
+	 * mal.
 	 * 
 	 * @param u Objeto Usuario con los parámetros nuevos parámetros del usuario.
 	 * @throws SQLException si no se consiguió ejecutar la consulta update.
+	 * @return True si el método se ejecutó correctamente. False en caso contrario.
 	 */
-	public void modificarUsuario(Usuario u) {
+	public boolean modificarUsuario(Usuario u) {
 		String sql = "UPDATE usuarios SET nombre = ?, apellidos = ?, username = ?, contrasena = ?, telefono = ?,"
 				+ "direccion = ?, correo = ?, rol = ? WHERE dni = ?";
 
@@ -174,9 +190,12 @@ public class UsuarioDAO {
 
 			ps.executeUpdate();
 
+			return true;
 		} catch (SQLException e) {
 
 			System.out.println("Error en el metodo modificarUsuario(usuario): " + e.getMessage());
+
+			return false;
 
 		}
 
@@ -385,6 +404,46 @@ public class UsuarioDAO {
 		}
 
 		return listaUsu;
+
+	}
+
+	/**
+	 * Método que permite obtener el username de un usuario a partir de su DNI.
+	 * Prepara una consulta, le introduce el DNI y devuelve únicamente el username
+	 * asociado. Si no se encuentra, devuelve una cadena vacía.
+	 * 
+	 * @param dni DNI del usuario del que se quiere obtener el username.
+	 * @throws SQLException si no se consiguió ejecutar la consulta select.
+	 * @return String con el username del usuario, o cadena vacía si no se
+	 *         encuentra.
+	 */
+	public String getUsernamePorDni(String dni) {
+
+		String username = "";
+
+		String sql = "SELECT username FROM usuarios WHERE dni = ?";
+
+		try (Connection con = Conexion.getConexion(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+			ps.setString(1, dni);
+
+			try (ResultSet rs = ps.executeQuery()) {
+
+				if (rs.next()) {
+
+					username = rs.getString("username");
+
+				}
+
+			}
+
+		} catch (SQLException e) {
+
+			System.out.println("Error en el metodo getUsernamePorDni(dni): " + e.getMessage());
+
+		}
+
+		return username;
 
 	}
 

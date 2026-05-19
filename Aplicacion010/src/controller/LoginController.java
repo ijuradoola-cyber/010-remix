@@ -85,7 +85,7 @@ public class LoginController implements ActionListener {
 
 			} else {
 
-				JOptionPane.showMessageDialog(ventanaLogin, "Erabiltzaile edo pasahitza okerra", "Errorea",
+				JOptionPane.showMessageDialog(ventanaLogin, "Erabiltzaile edo pasahitza okerra", "Akatsa",
 						JOptionPane.ERROR_MESSAGE);
 
 			}
