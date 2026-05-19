@@ -30,7 +30,8 @@ CREATE TRIGGER trigger_historico_borrados_consultas
 AFTER DELETE
 ON consultas FOR EACH ROW
 BEGIN
-    INSERT INTO historico_borrados_consultas (tabla_afectada, fecha_borrado, cod_consulta, idioma, fecha, dni_usuario, cod_tema)
+    INSERT INTO historico_borrados_consultas (tabla_afectada, fecha_borrado, cod_consulta,
+     idioma, fecha, dni_usuario, cod_tema)
     VALUES ('consultas', NOW(), OLD.cod_consulta, OLD.idioma, OLD.fecha, OLD.dni_usuario, OLD.cod_tema);
 END$$
 
@@ -40,7 +41,8 @@ CREATE TRIGGER trigger_historico_actualizados_consultas
 AFTER UPDATE
 ON consultas FOR EACH ROW
 BEGIN
-    INSERT INTO historico_actualizados_consultas (tabla_afectada, fecha_actualizado, cod_consulta, idioma, fecha, dni_usuario, cod_tema)
+    INSERT INTO historico_actualizados_consultas (tabla_afectada, fecha_actualizado, cod_consulta,
+     idioma, fecha, dni_usuario, cod_tema)
     VALUES ('consultas', NOW(), OLD.cod_consulta, OLD.idioma, OLD.fecha, OLD.dni_usuario, OLD.cod_tema);
 END$$
 
