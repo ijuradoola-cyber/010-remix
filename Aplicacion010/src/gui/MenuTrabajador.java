@@ -2,11 +2,8 @@ package gui;
 
 import java.awt.Color;
 import java.awt.Cursor;
-import java.awt.EventQueue;
 import java.awt.Font;
-import java.awt.Graphics;
-import java.awt.Graphics2D;
-import java.awt.RenderingHints;
+
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -18,7 +15,6 @@ import javax.swing.border.EmptyBorder;
 
 import gui.style.CardPanel;
 import gui.style.IconFactory;
-import gui.style.ModernButton;
 import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
@@ -31,6 +27,7 @@ public class MenuTrabajador extends JFrame {
 	public JButton btnInformazioa;
 	public JButton btnBesteS;
 	public JButton btnKontzultak;
+	public JButton btnSortuXML;
 	public JButton btnAtzera;
 	public JButton btnIrten;
 
@@ -90,19 +87,24 @@ public class MenuTrabajador extends JFrame {
 		btnKontzultak.setBounds(0, 256, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnKontzultak);
 
+		btnSortuXML = SidebarPanel.createNavButton("Sortu XML",
+				IconFactory.documentIcon(16, new Color(180, 200, 220)), false);
+		btnSortuXML.setBounds(0, 303, UIConstants.SIDEBAR_WIDTH, 44);
+		sidebar.add(btnSortuXML);
+
 		// Banatzailea
 		JLabel lblSep = new JLabel("SISTEMA");
 		lblSep.setFont(new Font("Segoe UI", Font.BOLD, 11));
 		lblSep.setForeground(new Color(120, 160, 190));
-		lblSep.setBounds(20, 330, 180, 16);
+		lblSep.setBounds(20, 375, 180, 16);
 		sidebar.add(lblSep);
 
 		btnAtzera = SidebarPanel.createNavButton("Atzera", IconFactory.backIcon(16, new Color(180, 200, 220)), false);
-		btnAtzera.setBounds(0, 355, UIConstants.SIDEBAR_WIDTH, 44);
+		btnAtzera.setBounds(0, 400, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAtzera);
 
 		btnIrten = SidebarPanel.createNavButton("Irten", IconFactory.logoutIcon(16, new Color(239, 100, 100)), false);
-		btnIrten.setBounds(0, 402, UIConstants.SIDEBAR_WIDTH, 44);
+		btnIrten.setBounds(0, 447, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnIrten);
 
 		// ── Eduki nagusia (Dashboard) ───────────────────────────

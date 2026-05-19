@@ -2,13 +2,16 @@ package controller;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.util.ArrayList;
 
+import dao.TemaDAO;
 import gui.MenuTrabajador;
 import gui.TrabajadorTramiteak;
 import gui.VentanaLogin;
 import gui.TrabajadorInformazioa;
 import gui.TrabajadorBesteSailak;
 import gui.TrabajadorKontzultak;
+import model.Tema;
 import model.Usuario;
 
 /**
@@ -27,6 +30,11 @@ public class MenuTrabajadorController implements ActionListener {
 	private MenuTrabajador vt;
 
 	/**
+	 * DAO de Tema
+	 */
+	private TemaDAO daoTema;
+	
+	/**
 	 * Clase usuario
 	 */
 	private Usuario usuarioLogeado;
@@ -40,6 +48,7 @@ public class MenuTrabajadorController implements ActionListener {
 	public MenuTrabajadorController(MenuTrabajador ventana, Usuario usuarioLogeado) {
 
 		this.vt = ventana;
+		this.daoTema = new TemaDAO();
 		this.usuarioLogeado = usuarioLogeado;
 
 		// Asociacion botones a ActionListener
@@ -48,6 +57,7 @@ public class MenuTrabajadorController implements ActionListener {
 		this.vt.btnInformazioa.addActionListener(this);
 		this.vt.btnBesteS.addActionListener(this);
 		this.vt.btnKontzultak.addActionListener(this);
+		this.vt.btnSortuXML.addActionListener(this);
 		this.vt.btnAtzera.addActionListener(this);
 		this.vt.btnIrten.addActionListener(this);
 
@@ -99,6 +109,14 @@ public class MenuTrabajadorController implements ActionListener {
 
 			vt.dispose();
 
+		}
+		
+		if (e.getSource() == vt.btnSortuXML) {
+			
+			ArrayList<Tema> listaTemas = daoTema.getTemasCompletos();
+			
+			daoTema.generarXML(listaTemas);
+			
 		}
 
 		if (e.getSource() == vt.btnAtzera) {
