@@ -1,7 +1,12 @@
 package controller;
 
 import java.awt.event.*;
+import java.util.ArrayList;
+
+import javax.swing.JOptionPane;
+
 import gui.*;
+import model.Tema;
 import dao.*;
 
 /**
@@ -105,11 +110,56 @@ public class ControladorEditarTema {
 	 * Método que recoge información para llamar al DAO y modificar un tema.
 	 */
 	private void editarTema() {
-		String[] datos = new String[2];
-		datos[0] = vista.textOld.getText();
-		datos[1] = vista.textNew.getText();
+		boolean yes = true, nomAurkitua = false;
 
-		temaDAO.modificarTema(datos);
+		String nombre = vista.textOld.getText();
+		String nombreN = vista.textNew.getText();
+
+		if (nombre.trim().isEmpty() || nombreN.trim().isEmpty()) {
+			JOptionPane.showMessageDialog(vista, "Eremu guztiak bete", "Akatsa", JOptionPane.ERROR_MESSAGE);
+			yes = false;
+		}
+
+		if (yes) {
+			ArrayList<Tema> lista = temaDAO.getTemasCompletos();
+
+			for (int i = 0; i < lista.size(); i++) {
+				if (nombre.equalsIgnoreCase(lista.get(i).getNombre())) {
+					nomAurkitua = true;
+					break;
+				}
+			}
+
+			if (!nomAurkitua) {
+				JOptionPane.showMessageDialog(vista, "Izen zahar ezezaguna", "Akatsa", JOptionPane.ERROR_MESSAGE);
+				yes = false;
+			}
+
+			for (int i = 0; i < lista.size(); i++) {
+				if (nombreN.equalsIgnoreCase(lista.get(i).getNombre())) {
+					JOptionPane.showMessageDialog(vista, "Izen barria errepikatuta dago", "Akatsa",
+							JOptionPane.ERROR_MESSAGE);
+					yes = false;
+					break;
+				}
+			}
+		}
+
+		if (yes) {
+			String[] datos = new String[2];
+			datos[0] = nombre;
+			datos[1] = nombreN;
+
+			boolean bien = temaDAO.modificarTema(datos);
+
+			if (bien) {
+				JOptionPane.showMessageDialog(vista, "Gaia aldatu egin da", "Informazioa",
+						JOptionPane.INFORMATION_MESSAGE);
+			} else {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia aldatu", "Akatsa", JOptionPane.ERROR_MESSAGE);
+			}
+		}
+
 	}
 
 }

@@ -71,18 +71,6 @@ public class ControladorAdminUsuarios {
 
 		});
 
-		// Accion del boton btnLog
-		this.vista.btnLog.addActionListener(new ActionListener() {
-
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				VentanaLogin login = new VentanaLogin();
-				new LoginController(login);
-				vista.dispose();
-			}
-
-		});
-
 		// Accion del boton btnAtz
 		this.vista.btnAtz.addActionListener(new ActionListener() {
 
