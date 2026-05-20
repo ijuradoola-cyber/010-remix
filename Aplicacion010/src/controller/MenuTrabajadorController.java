@@ -20,7 +20,8 @@ import model.Usuario;
 
 /**
  * Clase que controla las funcionalidades de la ventana MenuTrabajador. Permite
- * navegar por el menú de trabajadores.
+ * navegar por el menú de trabajadores. Ademas, permite generar un archivo XML para exportar
+ * los registros.
  * 
  * @author Unax
  * @version 1.0

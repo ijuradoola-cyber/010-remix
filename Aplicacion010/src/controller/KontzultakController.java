@@ -226,6 +226,7 @@ public class KontzultakController implements ActionListener {
 			String idioma = convertirIdioma((String) model.getValueAt(fila, 2));
 			String saila = (String) model.getValueAt(fila, 4);
 			
+			// Se revisa en el HashMap la relacion del saila y se obtiene su cogido de tema
 			String codTema = mapaTemas.get(saila);
 
 			daoConsulta.actualizarConsulta(codCons,idioma,codTema);
