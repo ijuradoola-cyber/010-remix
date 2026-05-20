@@ -3,10 +3,12 @@ package controller;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import javax.swing.table.DefaultTableModel;
 
 import dao.ConsultaDAO;
+import dao.TemaDAO;
 import gui.MenuTrabajador;
 import gui.TrabajadorBesteSailak;
 import gui.TrabajadorInformazioa;
@@ -46,6 +48,10 @@ public class KontzultakController implements ActionListener {
 	 * DAO de las consultas
 	 */
 	private ConsultaDAO daoConsulta;
+	/**
+	 * DAO de Tema
+	 */
+	private TemaDAO daoTema;
 
 	/**
 	 * Usuario que ha iniciado sesion
@@ -63,6 +69,7 @@ public class KontzultakController implements ActionListener {
 
 		this.konV = ventana;
 		this.daoConsulta = new ConsultaDAO();
+		this.daoTema = new TemaDAO();
 		this.usuarioLogeado = usuarioLogeado;
 
 		// Asociacion botones a ActionListener
@@ -158,15 +165,34 @@ public class KontzultakController implements ActionListener {
 	 */
 	private void actualizarTabla(ArrayList<Consulta> listaConsultas) {
 
-		String[] columnas = { "Data", "Hizuntza", "Gaia", "Saila" };
+		// Se crea un array de Strings para determinar el nombre de las columnas
+		String[] columnas = { "ID","Data", "Hizuntza", "Gaia", "Saila" };
 
-		DefaultTableModel model = new DefaultTableModel(columnas, 0);
+		// Se crea el modelo para la tabla
+		DefaultTableModel model = new DefaultTableModel(columnas, 0) {
 
+			private static final long serialVersionUID = 1L;
+			
+			@Override
+			public boolean isCellEditable(int row, int column) {
+
+				// Se quita la opcion de editar la columna oculta del ID (Pos. 0), la de fecha (Pos. 1) y gaia (Pos. 3)
+				return column != 0 && column != 1 && column != 3;
+
+			}
+
+		};
+
+		//Se recorre la lista de consultas y se añaden las filas a la tabla
 		for (Consulta c : listaConsultas) {
 
 			Object[] fila = {
 
-					c.getFecha(), c.getIdioma(), c.getDepartamento(), c.getNomTema()
+				c.getCodConsulta(),
+				c.getFecha(),
+				c.getIdioma(),
+				c.getDepartamento(),
+				c.getNomTema()
 
 			};
 
@@ -175,6 +201,62 @@ public class KontzultakController implements ActionListener {
 		}
 
 		konV.table.setModel(model);
+		
+		konV.table.getColumnModel().getColumn(0).setMinWidth(0);
+		konV.table.getColumnModel().getColumn(0).setMaxWidth(0);
+		konV.table.getColumnModel().getColumn(0).setWidth(0);
+		
+		// Listener para guardar todo
+
+		model.addTableModelListener(e -> {
+
+			HashMap<String, String> mapaTemas = daoTema.getMapaTemas();
+			
+			int fila = e.getFirstRow();
+			int columna = e.getColumn();
+
+			// Evitar errores
+			if (fila < 0 || columna < 0) {
+
+				return;
+
+			}
+
+			String codCons = (String) model.getValueAt(fila, 0);
+			String idioma = convertirIdioma((String) model.getValueAt(fila, 2));
+			String saila = (String) model.getValueAt(fila, 4);
+			
+			String codTema = mapaTemas.get(saila);
+
+			daoConsulta.actualizarConsulta(codCons,idioma,codTema);
+
+		});
+
+		// Lista desplegable para editar los campos de la columna hizkuntza
+
+		javax.swing.JComboBox<String> cbIdioma = new javax.swing.JComboBox<>();
+
+		cbIdioma.addItem("Euskera");
+		cbIdioma.addItem("Gaztelera");
+
+		// Se define que el editor de la columna es la lista desplegable
+		konV.table.getColumnModel().getColumn(2).setCellEditor(new javax.swing.DefaultCellEditor(cbIdioma));
+
+		// Lista desplegable para editar los campos de la columna Saila
+		javax.swing.JComboBox<String> cbSaila = new javax.swing.JComboBox<>();
+
+		// Se crea un ArrayList<String> y se carga con los nombres de los tramites, departamentos e informacion
+		ArrayList<String> listaSailak = daoTema.getSailakTramiteak(2);
+
+		// Se añade cada nombre a la lista
+		for (String saila : listaSailak) {
+
+			cbSaila.addItem(saila);
+
+		}
+
+		// Se define que el editor de la columna es la lista desplegable, y en este caso, dinamica
+		konV.table.getColumnModel().getColumn(4).setCellEditor(new javax.swing.DefaultCellEditor(cbSaila));
 
 	}
 
