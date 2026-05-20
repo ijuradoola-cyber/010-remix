@@ -3,6 +3,7 @@ package dao;
 import java.io.*;
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 import com.fasterxml.jackson.core.exc.StreamWriteException;
 import com.fasterxml.jackson.databind.DatabindException;
@@ -238,8 +239,8 @@ public class TemaDAO {
 	 * Devuelve una lista con los nombres de los tramites o otros departamentos
 	 * dependiendo del numero introducido por parametro.
 	 * 
-	 * @param opcion Se introduce un 0 para que la funcion devuelva los tramites y
-	 *               un 1 para que devuelva los otros departamentos
+	 * @param opcion Se introduce un 0 para que la funcion devuelva los tramites,
+	 *               un 1 para que devuelva los otros departamentos y un 2 para devolver todos
 	 * @return Retorna un ArrayList de tipo String con los nombres
 	 */
 	public ArrayList<String> getSailakTramiteak(int opcion) {
@@ -252,6 +253,7 @@ public class TemaDAO {
 
 		case 0 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Tramiteak'";
 		case 1 -> sql = "SELECT nombre FROM temas WHERE tipo = 'Sailak'";
+		case 2 -> sql = "SELECT nombre FROM temas";
 
 		}
 
@@ -409,7 +411,7 @@ public class TemaDAO {
      * 
      * @param fichero XML con los campos
      */
-    public void importarXml(File fichero) {
+    public boolean importarXml(File fichero) {
         
     	try {
     		
@@ -424,11 +426,47 @@ public class TemaDAO {
             );
 
             crearTema(t);
+            
+            return true;
 
         } catch (IOException e) {
             System.err.println("Error al importar XML: " + e.getMessage());
             //logger.severe("Error al importar el XML de reservas."  + e.getMessage());
         }
+    	
+    	return false;
+    	
     }
+    
+	public HashMap<String, String> getMapaTemas() {
+
+		HashMap<String, String> mapa = new HashMap<>();
+
+		Connection con = Conexion.getConexion();
+
+		String sql = "SELECT cod_tema, nombre FROM temas";
+
+		try {
+
+			PreparedStatement ps = con.prepareStatement(sql);
+			ResultSet rs = ps.executeQuery();
+
+			while (rs.next()) {
+
+				mapa.put(
+					rs.getString("nombre"),
+					rs.getString("cod_tema")
+				);
+
+			}
+
+		} catch (Exception e) {
+			
+			System.out.println("Error en el metodo getMapaTemas(): " + e.getMessage());
+			
+		}
+
+		return mapa;
+	}
 }
 

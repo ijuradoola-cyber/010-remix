@@ -219,7 +219,7 @@ public class TrabajadorKontzultak extends JFrame {
 		lblResults.setForeground(UIConstants.TEXT_PRIMARY);
 		lblResults.setBounds(20, 12, 200, 24);
 		tableCard.add(lblResults);
-
+		
 		table = new JTable();
 		table.setFont(UIConstants.BODY);
 		table.setRowHeight(32);

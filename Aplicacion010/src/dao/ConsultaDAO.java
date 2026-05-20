@@ -179,5 +179,32 @@ public class ConsultaDAO {
 		return letra + String.format("%09d", numero);
 
 	}
+	
+	public void actualizarConsulta(String codCons,String idioma, String codTema) {
+
+		Connection con = Conexion.getConexion();
+
+		String sql = "UPDATE consultas SET idioma = ?, cod_tema = ? WHERE cod_consulta = ?";
+		
+		try {
+		
+			PreparedStatement ps = con.prepareStatement(sql);
+			
+			ps.setString(1, idioma);
+			ps.setString(2, codTema);
+			ps.setString(3, codCons);
+			
+			ps.executeUpdate();
+			
+			ps.close();
+			con.close();
+			
+		} catch (Exception e) {
+		
+			e.printStackTrace();
+		
+		}
+		
+	}
 
 }
