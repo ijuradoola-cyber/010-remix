@@ -67,8 +67,8 @@
       <constraint>
         <height>-1</height>
         <width>-1</width>
-        <x>316</x>
-        <y>246</y>
+        <x>286</x>
+        <y>174</y>
       </constraint>
       <sourceConnections/>
       <targetConnections>
@@ -130,8 +130,8 @@
                   <constraint>
                     <height>-1</height>
                     <width>-1</width>
-                    <x>604</x>
-                    <y>514</y>
+                    <x>574</x>
+                    <y>442</y>
                   </constraint>
                   <sourceConnections>
                     <net.java.amateras.uml.classdiagram.model.GeneralizationModel>
@@ -209,8 +209,8 @@
                               <constraint>
                                 <height>-1</height>
                                 <width>-1</width>
-                                <x>321</x>
-                                <y>587</y>
+                                <x>279</x>
+                                <y>500</y>
                               </constraint>
                               <sourceConnections/>
                               <targetConnections>
@@ -464,8 +464,8 @@
                         <constraint>
                           <height>-1</height>
                           <width>-1</width>
-                          <x>642</x>
-                          <y>249</y>
+                          <x>612</x>
+                          <y>177</y>
                         </constraint>
                         <sourceConnections/>
                         <targetConnections>
@@ -657,8 +657,8 @@
             <constraint>
               <height>-1</height>
               <width>-1</width>
-              <x>88</x>
-              <y>502</y>
+              <x>58</x>
+              <y>430</y>
             </constraint>
             <sourceConnections>
               <net.java.amateras.uml.classdiagram.model.GeneralizationModel reference="../../.."/>
