@@ -18,7 +18,6 @@ import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-import controller.ControladorAdmin;
 import gui.style.CardPanel;
 import gui.style.IconFactory;
 import gui.style.ModernButton;
