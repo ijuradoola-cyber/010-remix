@@ -2,8 +2,10 @@ package controller;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
 import java.util.ArrayList;
 
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import dao.TemaDAO;
@@ -134,7 +136,26 @@ public class MenuTrabajadorController implements ActionListener {
 		
 		if (e.getSource() == vt.btnInportatuXML) {
 			
-			
+			/*JFileChooser fileChooser = new JFileChooser();
+			 
+            int resultado = fileChooser.showOpenDialog(vt);
+             
+            if (resultado == JFileChooser.APPROVE_OPTION) {
+            	
+                File fichero = fileChooser.getSelectedFile();
+                boolean importado = daoTema.importarXml(fichero);
+                
+                if (importado) {
+                	
+                	JOptionPane.showMessageDialog(null, "Gaia inportatuta");
+                	
+                } else {
+                	
+                	JOptionPane.showMessageDialog(null, "Ezin izan da gaia inportatu");
+                	
+                }
+                 
+            }*/
 			
 		}
 
