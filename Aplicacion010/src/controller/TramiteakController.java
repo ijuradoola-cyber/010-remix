@@ -59,9 +59,10 @@ public class TramiteakController implements ActionListener {
 	private Usuario usuarioLogeado;
 
 	/**
-	 * Constructor del controller de Tramiteak. Permite a los botones estar en escucha y ser llamado en otros lugares.
+	 * Constructor del controller de Tramiteak. Permite a los botones estar en
+	 * escucha y ser llamado en otros lugares.
 	 * 
-	 * @param ventana Ventana empleada en el controller
+	 * @param ventana        Ventana empleada en el controller
 	 * @param usuarioLogeado Usuario que ha iniciado sesion
 	 */
 	public TramiteakController(TrabajadorTramiteak ventana, Usuario usuarioLogeado) {
@@ -84,9 +85,10 @@ public class TramiteakController implements ActionListener {
 		cargarTramiteak();
 
 	}
-	
+
 	/**
-	 * Detecta que boton ha sido pulsado y se realiza una accion diferente en base a eso.
+	 * Detecta que boton ha sido pulsado y se realiza una accion diferente en base a
+	 * eso.
 	 * 
 	 * @param e Es la accion que ha ocurrido
 	 */
@@ -134,55 +136,52 @@ public class TramiteakController implements ActionListener {
 		}
 
 		if (e.getSource() == trabV.btnGorde) {
-			
-		    String tramSeleccionado = trabV.getSeleccionado();
-		    
-		    if (tramSeleccionado != null) {
-		        
-		    	String[] opciones = {"-", "Euskeraz", "Gazteleraz"};
 
-		    	String selecIdioma = (String) JOptionPane.showInputDialog(
-		    			
-		    	    null,
-		    	    "Zein hizkuntzatan zegoen deia",
-		    	    "Deiaren hizkuntza",
-		    	    JOptionPane.QUESTION_MESSAGE,
-		    	    null,
-		    	    opciones,
-		    	    opciones[0]
-		    	    		
-		    	);
+			String tramSeleccionado = trabV.getSeleccionado();
 
-		    	if (selecIdioma != null && selecIdioma != "-") {
-		    		
-		    		String fecha = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-		    		
-		    		Tema tema = daoTema.devolverTema(tramSeleccionado);
-		    		
-		    		Consulta nuevaConsulta = new Consulta(daoCons.generarSiguienteCodConsulta(),adaptarIdioma(selecIdioma),fecha,usuarioLogeado.getDni(),tema.getCodTema(),tema.getNombre(),tema.getTipo());
-		    		
+			if (tramSeleccionado != null) {
+
+				String[] opciones = { "-", "Euskeraz", "Gazteleraz" };
+
+				String selecIdioma = (String) JOptionPane.showInputDialog(
+
+						null, "Zein hizkuntzatan zegoen deia", "Deiaren hizkuntza", JOptionPane.QUESTION_MESSAGE, null,
+						opciones, opciones[0]
+
+				);
+
+				if (selecIdioma != null && selecIdioma != "-") {
+
+					String fecha = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+
+					Tema tema = daoTema.devolverTema(tramSeleccionado);
+
+					Consulta nuevaConsulta = new Consulta(daoCons.generarSiguienteCodConsulta(),
+							adaptarIdioma(selecIdioma), fecha, usuarioLogeado.getDni(), tema.getCodTema(),
+							tema.getNombre(), tema.getTipo());
+
 					boolean creada = daoCons.crearConsulta(nuevaConsulta);
 
 					if (creada) {
-						
+
 						JOptionPane.showMessageDialog(null, "Kontzulta zuzen sortuta");
-						
+
 					} else {
-						
+
 						JOptionPane.showMessageDialog(null, "Ezin izan da kontzulta sortu");
-						
+
 					}
-		    	    
-		    	}
-		    	
-		    	if (selecIdioma != null && selecIdioma.equals("-")) {
-		    		
-		    		JOptionPane.showMessageDialog(null, "Hizkunta bat hautatu");
-		    		
-		    	}
-		    	
-		    }
-		    
+
+				}
+
+				if (selecIdioma != null && selecIdioma.equals("-")) {
+
+					JOptionPane.showMessageDialog(null, "Hizkunta bat hautatu");
+
+				}
+
+			}
+
 		}
 
 		if (e.getSource() == trabV.btnAtzera) {
@@ -208,8 +207,8 @@ public class TramiteakController implements ActionListener {
 	}
 
 	/**
-	 * Carga los nombres de tramites "Tramiteak", para posteriormente mostrarlos como un radioButton
-	 * seleccionable en la ventana.
+	 * Carga los nombres de tramites "Tramiteak", para posteriormente mostrarlos
+	 * como un radioButton seleccionable en la ventana.
 	 */
 	private void cargarTramiteak() {
 
@@ -217,24 +216,24 @@ public class TramiteakController implements ActionListener {
 		trabV.cargaTramiteak(tramiteak);
 
 	}
-	
-    /**
-     * Convierte el idioma seleccionado para adaptarlo a la DB.
-     * 
-     * @param idioma Idioma seleccionado por el usuario
-     * @return Idioma seleccionado por el usuario adaptado a la DB
-     */
-	private String adaptarIdioma (String idioma) {
-		
+
+	/**
+	 * Convierte el idioma seleccionado para adaptarlo a la DB.
+	 * 
+	 * @param idioma Idioma seleccionado por el usuario
+	 * @return Idioma seleccionado por el usuario adaptado a la DB
+	 */
+	private String adaptarIdioma(String idioma) {
+
 		switch (idioma) {
-		
-			case "Euskeraz" -> idioma = "Euskera";
-			case "Gazteleraz" -> idioma = "Espanol";
-		
+
+		case "Euskeraz" -> idioma = "Euskera";
+		case "Gazteleraz" -> idioma = "Espanol";
+
 		}
-		
+
 		return idioma;
-		
+
 	}
 
 }

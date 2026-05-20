@@ -28,6 +28,7 @@ import model.Usuario;
  * <li>Navegar a la ventana de otros departamentos "Beste Sailak"</li>
  * <li>Navegar a la ventana de consultas "Kontzultak"</li>
  * <li>Volver al menu principal del trabajador</li>
+ * <li>Crear un registro de una llamada de Información "Informazioa"</li>
  * <li>Volver al login</li>
  * </ul>
  * 
@@ -50,16 +51,17 @@ public class InformazioaController implements ActionListener {
 	 * DAO de Consulta
 	 */
 	private ConsultaDAO daoCons;
-	
+
 	/**
 	 * Usuario que ha iniciado sesion
 	 */
 	private Usuario usuarioLogeado;
 
 	/**
-	 * Constructor del controller de Informazioa. Permite a los botones estar en escucha y ser llamado en otros lugares.
+	 * Constructor del controller de Informazioa. Permite a los botones estar en
+	 * escucha y ser llamado en otros lugares.
 	 * 
-	 * @param ventana Ventana empleada en el controller
+	 * @param ventana        Ventana empleada en el controller
 	 * @param usuarioLogeado Usuario que ha iniciado sesion
 	 */
 	public InformazioaController(TrabajadorInformazioa ventana, Usuario usuarioLogeado) {
@@ -82,7 +84,8 @@ public class InformazioaController implements ActionListener {
 	}
 
 	/**
-	 * Detecta que boton ha sido pulsado y se realiza una accion diferente en base a eso.
+	 * Detecta que boton ha sido pulsado y se realiza una accion diferente en base a
+	 * eso.
 	 * 
 	 * @param e Es la accion que ha ocurrido
 	 */
@@ -128,43 +131,39 @@ public class InformazioaController implements ActionListener {
 			infoV.dispose();
 
 		}
-		
+
 		if (e.getSource() == infoV.btnGorde) {
-		        
-		    String[] opciones = {"-", "Euskeraz", "Gazteleraz"};
 
-		    String selecIdioma = (String) JOptionPane.showInputDialog(
-		    			
-		    	null,
-		    	"Zein hizkuntzatan zegoen deia",
-		    	"Deiaren hizkuntza",
-		    	JOptionPane.QUESTION_MESSAGE,
-		    	null,
-		    	opciones,
-		    	opciones[0]
-		    	    		
-		    );
+			String[] opciones = { "-", "Euskeraz", "Gazteleraz" };
 
-		    if (selecIdioma != null && selecIdioma != "-") {
-		    		
-		    	String fecha = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-		    		
-		    	Tema tema = daoTema.devolverTema("Informazioa");
-		    		
-		    	Consulta nuevaConsulta = new Consulta(daoCons.generarSiguienteCodConsulta(),adaptarIdioma(selecIdioma),fecha,usuarioLogeado.getDni(),tema.getCodTema(),tema.getNombre(),tema.getTipo());
-		    		
-		    	daoCons.crearConsulta(nuevaConsulta);
-		    		
-		    	JOptionPane.showMessageDialog(null, "Kontzulta zuzen sortuta");
-		    	    
-		    }
-		    	
-		    if (selecIdioma != null && selecIdioma.equals("-")) {
-		    		
-		    	JOptionPane.showMessageDialog(null, "Hizkunta bat hautatu");
-		    		
-		    }
-		    
+			String selecIdioma = (String) JOptionPane.showInputDialog(
+
+					null, "Zein hizkuntzatan zegoen deia", "Deiaren hizkuntza", JOptionPane.QUESTION_MESSAGE, null,
+					opciones, opciones[0]
+
+			);
+
+			if (selecIdioma != null && selecIdioma != "-") {
+
+				String fecha = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
+
+				Tema tema = daoTema.devolverTema("Informazioa");
+
+				Consulta nuevaConsulta = new Consulta(daoCons.generarSiguienteCodConsulta(), adaptarIdioma(selecIdioma),
+						fecha, usuarioLogeado.getDni(), tema.getCodTema(), tema.getNombre(), tema.getTipo());
+
+				daoCons.crearConsulta(nuevaConsulta);
+
+				JOptionPane.showMessageDialog(null, "Kontzulta zuzen sortuta");
+
+			}
+
+			if (selecIdioma != null && selecIdioma.equals("-")) {
+
+				JOptionPane.showMessageDialog(null, "Hizkunta bat hautatu");
+
+			}
+
 		}
 
 		if (e.getSource() == infoV.btnAtzera) {
@@ -188,24 +187,24 @@ public class InformazioaController implements ActionListener {
 		}
 
 	}
-	
-    /**
-     * Convierte el idioma seleccionado para adaptarlo a la DB.
-     * 
-     * @param idioma Idioma seleccionado por el usuario
-     * @return Idioma seleccionado por el usuario adaptado a la DB
-     */
-	private String adaptarIdioma (String idioma) {
-		
+
+	/**
+	 * Convierte el idioma seleccionado para adaptarlo a la DB.
+	 * 
+	 * @param idioma Idioma seleccionado por el usuario
+	 * @return Idioma seleccionado por el usuario adaptado a la DB
+	 */
+	private String adaptarIdioma(String idioma) {
+
 		switch (idioma) {
-		
-			case "Euskeraz" -> idioma = "Euskera";
-			case "Gazteleraz" -> idioma = "Espanol";
-		
+
+		case "Euskeraz" -> idioma = "Euskera";
+		case "Gazteleraz" -> idioma = "Espanol";
+
 		}
-		
+
 		return idioma;
-		
+
 	}
 
 }

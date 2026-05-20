@@ -16,17 +16,12 @@ import gui.VentanaLogin;
 import model.Consulta;
 
 /**
- * Clase que controla las funcionalidades de la ventana AdminKontzultak. Permite
- * filtrar y mostrar las consultas con la información del usuario (username) que
- * las realizó.
+ * Clase que controla las funcionalidades de la ventana AdminKontzultak.
  * 
  * Permite:
  * <ul>
- * <li>Navegar a la ventana AdminUsuarios</li>
- * <li>Navegar a la ventana AdminTemas</li>
  * <li>Realizar consultas de los registros con filtros</li>
  * <li>Volver al menú del administrador</li>
- * <li>Volver al login</li>
  * </ul>
  * 
  * @author Iker

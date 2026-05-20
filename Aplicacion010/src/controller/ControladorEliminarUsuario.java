@@ -17,7 +17,6 @@ import dao.*;
  * <li>Navegar a la ventana AddUsuario</li>
  * <li>Navegar a la ventana EditarUsuario</li>
  * <li>Navegar a la ventana EliminarUsuario</li>
- * <li>Navegar a la ventana Login</li>
  * <li>Navegar a la ventana Admin</li>
  * <li>Eliminar usuarios</li>
  * </ul>

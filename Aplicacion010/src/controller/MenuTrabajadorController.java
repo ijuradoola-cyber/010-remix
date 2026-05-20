@@ -20,8 +20,8 @@ import model.Usuario;
 
 /**
  * Clase que controla las funcionalidades de la ventana MenuTrabajador. Permite
- * navegar por el menú de trabajadores. Ademas, permite generar un archivo XML para exportar
- * los registros.
+ * navegar por el menú de trabajadores. Ademas, permite generar un archivo XML
+ * para exportar los registros.
  * 
  * @author Unax
  * @version 1.0
@@ -38,7 +38,7 @@ public class MenuTrabajadorController implements ActionListener {
 	 * DAO de Tema
 	 */
 	private TemaDAO daoTema;
-	
+
 	/**
 	 * Clase usuario
 	 */
@@ -63,7 +63,6 @@ public class MenuTrabajadorController implements ActionListener {
 		this.vt.btnBesteS.addActionListener(this);
 		this.vt.btnKontzultak.addActionListener(this);
 		this.vt.btnSortuXML.addActionListener(this);
-		this.vt.btnInportatuXML.addActionListener(this);
 		this.vt.btnAtzera.addActionListener(this);
 		this.vt.btnIrten.addActionListener(this);
 
@@ -116,48 +115,23 @@ public class MenuTrabajadorController implements ActionListener {
 			vt.dispose();
 
 		}
-		
+
 		if (e.getSource() == vt.btnSortuXML) {
-			
+
 			ArrayList<Tema> listaTemas = daoTema.getTemasCompletos();
-			
+
 			boolean generado = daoTema.generarXML(listaTemas);
-			
+
 			if (generado) {
-				
+
 				JOptionPane.showMessageDialog(null, "XML fitxategia zuzen sortuta");
-				
+
 			} else {
-				
+
 				JOptionPane.showMessageDialog(null, "Ezin izan da XML fitxategia sortu");
-				
+
 			}
-			
-		}
-		
-		if (e.getSource() == vt.btnInportatuXML) {
-			
-			/*JFileChooser fileChooser = new JFileChooser();
-			 
-            int resultado = fileChooser.showOpenDialog(vt);
-             
-            if (resultado == JFileChooser.APPROVE_OPTION) {
-            	
-                File fichero = fileChooser.getSelectedFile();
-                boolean importado = daoTema.importarXml(fichero);
-                
-                if (importado) {
-                	
-                	JOptionPane.showMessageDialog(null, "Gaia inportatuta");
-                	
-                } else {
-                	
-                	JOptionPane.showMessageDialog(null, "Ezin izan da gaia inportatu");
-                	
-                }
-                 
-            }*/
-			
+
 		}
 
 		if (e.getSource() == vt.btnAtzera) {

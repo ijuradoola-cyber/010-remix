@@ -239,8 +239,9 @@ public class TemaDAO {
 	 * Devuelve una lista con los nombres de los tramites o otros departamentos
 	 * dependiendo del numero introducido por parametro.
 	 * 
-	 * @param opcion Se introduce un 0 para que la funcion devuelva los tramites,
-	 *               un 1 para que devuelva los otros departamentos y un 2 para devolver todos
+	 * @param opcion Se introduce un 0 para que la funcion devuelva los tramites, un
+	 *               1 para que devuelva los otros departamentos y un 2 para
+	 *               devolver todos
 	 * @return Retorna un ArrayList de tipo String con los nombres
 	 */
 	public ArrayList<String> getSailakTramiteak(int opcion) {
@@ -356,7 +357,6 @@ public class TemaDAO {
 
 			System.out.println("Error en el metodo devolverTema(nomTema): " + e.getMessage());
 
-
 		}
 
 		return t;
@@ -368,7 +368,8 @@ public class TemaDAO {
 	 * 
 	 * @param ArrayList<Tema> Lista de temas
 	 */
-	public boolean generarXML(ArrayList<Tema> listaTemas) {// 1. Instanciar el mapper, clase para leer y escribir un XML
+	public boolean generarXML(ArrayList<Tema> listaTemas) {
+		// 1. Instanciar el mapper, clase para leer y escribir un XML
 		XmlMapper xmlMapper = new XmlMapper();
 
 		// 2. indentacion para darle formato al xml, tabulado etc.
@@ -382,7 +383,7 @@ public class TemaDAO {
 		try {
 
 			xmlMapper.writeValue(new File("tabla.xml"), xml);
-			
+
 			return true;
 
 		} catch (StreamWriteException e) { // Error al escribir los datos
@@ -401,48 +402,17 @@ public class TemaDAO {
 			// logger.severe("Error en generar el XML.");
 
 		}
-		
+
 		return false;
-		
+
 	}
-	
+
 	/**
-     * Carga el XML del formulario web y guarda los campos en la DB
-     * 
-     * @param fichero XML con los campos
-     */
-    public boolean importarXml(File fichero) {
-        
-    	try {
-    		
-            XmlMapper xmlMapper = new XmlMapper();
-            Tema temaXml = xmlMapper.readValue(fichero, Tema.class);
-
-            // Creamos el objeto y llamamos a crearReserva
-            Tema t = new Tema(
-            	generarCodTema(),
-                temaXml.getNombre(),
-                temaXml.getTipo()
-            );
-
-            crearTema(t);
-            
-            return true;
-
-        } catch (IOException e) {
-            System.err.println("Error al importar XML: " + e.getMessage());
-            //logger.severe("Error al importar el XML de reservas."  + e.getMessage());
-        }
-    	
-    	return false;
-    	
-    }
-    
-   /**
-    * Clase para obtener la relacion de cod_tema y nombre de tema
-    * 
-    * @return Retorna HashMap<String, String> con la relacion entre el codigo de tema y nombre de tema
-    */
+	 * Clase para obtener la relacion de cod_tema y nombre de tema
+	 * 
+	 * @return Retorna HashMap<String, String> con la relacion entre el codigo de
+	 *         tema y nombre de tema
+	 */
 	public HashMap<String, String> getMapaTemas() {
 
 		HashMap<String, String> mapa = new HashMap<>();
@@ -458,20 +428,16 @@ public class TemaDAO {
 
 			while (rs.next()) {
 
-				mapa.put(
-					rs.getString("nombre"),
-					rs.getString("cod_tema")
-				);
+				mapa.put(rs.getString("nombre"), rs.getString("cod_tema"));
 
 			}
 
 		} catch (Exception e) {
-			
+
 			System.out.println("Error en el metodo getMapaTemas(): " + e.getMessage());
-			
+
 		}
 
 		return mapa;
 	}
 }
-

@@ -141,15 +141,14 @@ public class ControladorEliminarTema {
 				JOptionPane.showMessageDialog(vista, "Gaia ezabatu egin da", "Informazioa",
 						JOptionPane.INFORMATION_MESSAGE);
 			}
-			
+
 			if (num == 1) {
 				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia ezabatu, kontsultekin lotuta dago",
 						"Informazioa", JOptionPane.INFORMATION_MESSAGE);
 			}
-			
-			if(num == 2) {
-				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia ezabatu", "Akatsa",
-						JOptionPane.ERROR_MESSAGE);
+
+			if (num == 2) {
+				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia ezabatu", "Akatsa", JOptionPane.ERROR_MESSAGE);
 			}
 		}
 

@@ -164,13 +164,13 @@ public class BesteSailakController implements ActionListener {
 					boolean creada = daoCons.crearConsulta(nuevaConsulta);
 
 					if (creada) {
-						
+
 						JOptionPane.showMessageDialog(null, "Kontzulta zuzen sortuta");
-						
+
 					} else {
-						
+
 						JOptionPane.showMessageDialog(null, "Ezin izan da kontzulta sortu");
-						
+
 					}
 
 				}

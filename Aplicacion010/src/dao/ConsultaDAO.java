@@ -102,13 +102,13 @@ public class ConsultaDAO {
 			escribirInsert(insert);
 
 			return true;
-			
+
 		} catch (SQLException e) {
 
 			System.out.println("Error en el metodo crearConsulta(consulta): " + e.getMessage());
-			
+
 		}
-		
+
 		return false;
 
 	}
@@ -180,39 +180,39 @@ public class ConsultaDAO {
 		return letra + String.format("%09d", numero);
 
 	}
-	
+
 	/**
 	 * Metodo para actualizar las consultas desde la tabla del menu del trabajador
 	 * 
 	 * @param codCons Codigo de consulta
-	 * @param idioma Idioma de la llamada
+	 * @param idioma  Idioma de la llamada
 	 * @param codTema Codigo del tema de la llamada
 	 */
-	public void actualizarConsulta(String codCons,String idioma, String codTema) {
+	public void actualizarConsulta(String codCons, String idioma, String codTema) {
 
 		Connection con = Conexion.getConexion();
 
 		String sql = "UPDATE consultas SET idioma = ?, cod_tema = ? WHERE cod_consulta = ?";
-		
+
 		try {
-		
+
 			PreparedStatement ps = con.prepareStatement(sql);
-			
+
 			ps.setString(1, idioma);
 			ps.setString(2, codTema);
 			ps.setString(3, codCons);
-			
+
 			ps.executeUpdate();
-			
+
 			ps.close();
 			con.close();
-			
+
 		} catch (Exception e) {
-		
+
 			e.printStackTrace();
-		
+
 		}
-		
+
 	}
 
 }

@@ -33,7 +33,6 @@ public class MenuTrabajador extends JFrame {
 	public JButton btnKontzultak;
 	public JButton btnGenerarXml;
 	public JButton btnSortuXML;
-	public JButton btnInportatuXML;
 	public JButton btnAtzera;
 	public JButton btnIrten;
 
@@ -100,15 +99,10 @@ public class MenuTrabajador extends JFrame {
 		lblXml.setBounds(20, 318, 180, 16);
 		sidebar.add(lblXml);
 
-		btnSortuXML = SidebarPanel.createNavButton("Sortu XML",
-				IconFactory.documentIcon(16, new Color(180, 200, 220)), false);
+		btnSortuXML = SidebarPanel.createNavButton("Sortu XML", IconFactory.documentIcon(16, new Color(180, 200, 220)),
+				false);
 		btnSortuXML.setBounds(0, 343, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnSortuXML);
-
-		btnInportatuXML = SidebarPanel.createNavButton("Inportatu XML",
-				IconFactory.documentIcon(16, new Color(180, 200, 220)), false);
-		btnInportatuXML.setBounds(0, 390, UIConstants.SIDEBAR_WIDTH, 44);
-		sidebar.add(btnInportatuXML);
 
 		// Banatzailea
 		JLabel lblSep = new JLabel("SISTEMA");

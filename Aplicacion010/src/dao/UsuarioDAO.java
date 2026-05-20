@@ -409,10 +409,8 @@ public class UsuarioDAO {
 
 	/**
 	 * Método que permite obtener el username de un usuario a partir de su DNI.
-	 * Prepara una consulta, le introduce el DNI y devuelve únicamente el username
-	 * asociado. Si no se encuentra, devuelve una cadena vacía.
 	 * 
-	 * @param dni DNI del usuario del que se quiere obtener el username.
+	 * @param dni DNI del usuario del que se quiere obtener el username
 	 * @throws SQLException si no se consiguió ejecutar la consulta select.
 	 * @return String con el username del usuario, o cadena vacía si no se
 	 *         encuentra.

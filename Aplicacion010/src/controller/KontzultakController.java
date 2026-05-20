@@ -29,6 +29,7 @@ import model.Usuario;
  * <li>Navegar a la ventana de informacion "Informazioa"</li>
  * <li>Navegar a la ventana de otros departamentos "Beste Sailak"</li>
  * <li>Realizar consultas de los registros con filtros</li>
+ * <li>Editar contenido de consultas</li>
  * <li>Volver al menu principal del trabajador</li>
  * <li>Volver al login</li>
  * </ul>
@@ -62,7 +63,7 @@ public class KontzultakController implements ActionListener {
 	 * Constructor del controlador de TrabajadorKontzultak. Permite escuchar los
 	 * eventos de la ventana y ejecutar lo relacionado a cada evento.
 	 * 
-	 * @param ventana TrabajadorKontzultak, la ventana que recibe.
+	 * @param ventana        TrabajadorKontzultak, la ventana que recibe.
 	 * @param usuarioLogeado Usuario que ha iniciado sesion
 	 */
 	public KontzultakController(TrabajadorKontzultak ventana, Usuario usuarioLogeado) {
@@ -87,7 +88,8 @@ public class KontzultakController implements ActionListener {
 	}
 
 	/**
-	 * Detecta que boton ha sido pulsado y se realiza una accion diferente en base a eso.
+	 * Detecta que boton ha sido pulsado y se realiza una accion diferente en base a
+	 * eso.
 	 * 
 	 * @param e Es la accion que ha ocurrido
 	 */
@@ -166,33 +168,30 @@ public class KontzultakController implements ActionListener {
 	private void actualizarTabla(ArrayList<Consulta> listaConsultas) {
 
 		// Se crea un array de Strings para determinar el nombre de las columnas
-		String[] columnas = { "ID","Data", "Hizuntza", "Gaia", "Saila" };
+		String[] columnas = { "ID", "Data", "Hizuntza", "Gaia", "Saila" };
 
 		// Se crea el modelo para la tabla
 		DefaultTableModel model = new DefaultTableModel(columnas, 0) {
 
 			private static final long serialVersionUID = 1L;
-			
+
 			@Override
 			public boolean isCellEditable(int row, int column) {
 
-				// Se quita la opcion de editar la columna oculta del ID (Pos. 0), la de fecha (Pos. 1) y gaia (Pos. 3)
+				// Se quita la opcion de editar la columna oculta del ID (Pos. 0), la de fecha
+				// (Pos. 1) y gaia (Pos. 3)
 				return column != 0 && column != 1 && column != 3;
 
 			}
 
 		};
 
-		//Se recorre la lista de consultas y se añaden las filas a la tabla
+		// Se recorre la lista de consultas y se añaden las filas a la tabla
 		for (Consulta c : listaConsultas) {
 
 			Object[] fila = {
 
-				c.getCodConsulta(),
-				c.getFecha(),
-				c.getIdioma(),
-				c.getDepartamento(),
-				c.getNomTema()
+					c.getCodConsulta(), c.getFecha(), c.getIdioma(), c.getDepartamento(), c.getNomTema()
 
 			};
 
@@ -201,17 +200,17 @@ public class KontzultakController implements ActionListener {
 		}
 
 		konV.table.setModel(model);
-		
+
 		konV.table.getColumnModel().getColumn(0).setMinWidth(0);
 		konV.table.getColumnModel().getColumn(0).setMaxWidth(0);
 		konV.table.getColumnModel().getColumn(0).setWidth(0);
-		
+
 		// Listener para guardar todo
 
 		model.addTableModelListener(e -> {
 
 			HashMap<String, String> mapaTemas = daoTema.getMapaTemas();
-			
+
 			int fila = e.getFirstRow();
 			int columna = e.getColumn();
 
@@ -225,11 +224,11 @@ public class KontzultakController implements ActionListener {
 			String codCons = (String) model.getValueAt(fila, 0);
 			String idioma = convertirIdioma((String) model.getValueAt(fila, 2));
 			String saila = (String) model.getValueAt(fila, 4);
-			
+
 			// Se revisa en el HashMap la relacion del saila y se obtiene su cogido de tema
 			String codTema = mapaTemas.get(saila);
 
-			daoConsulta.actualizarConsulta(codCons,idioma,codTema);
+			daoConsulta.actualizarConsulta(codCons, idioma, codTema);
 
 		});
 
@@ -246,7 +245,8 @@ public class KontzultakController implements ActionListener {
 		// Lista desplegable para editar los campos de la columna Saila
 		javax.swing.JComboBox<String> cbSaila = new javax.swing.JComboBox<>();
 
-		// Se crea un ArrayList<String> y se carga con los nombres de los tramites, departamentos e informacion
+		// Se crea un ArrayList<String> y se carga con los nombres de los tramites,
+		// departamentos e informacion
 		ArrayList<String> listaSailak = daoTema.getSailakTramiteak(2);
 
 		// Se añade cada nombre a la lista
@@ -256,7 +256,8 @@ public class KontzultakController implements ActionListener {
 
 		}
 
-		// Se define que el editor de la columna es la lista desplegable, y en este caso, dinamica
+		// Se define que el editor de la columna es la lista desplegable, y en este
+		// caso, dinamica
 		konV.table.getColumnModel().getColumn(4).setCellEditor(new javax.swing.DefaultCellEditor(cbSaila));
 
 	}
@@ -312,8 +313,8 @@ public class KontzultakController implements ActionListener {
 	}
 
 	/**
-	 * Transforma el mes seleccionado, de escrito a número en string para que sea más fácil
-	 * de gestionar a la hora de hacer una consulta.
+	 * Transforma el mes seleccionado, de escrito a número en string para que sea
+	 * más fácil de gestionar a la hora de hacer una consulta.
 	 * 
 	 * @param mesEscrito Mes que se quiere convertir.
 	 * @return String del número del mes seleccionado

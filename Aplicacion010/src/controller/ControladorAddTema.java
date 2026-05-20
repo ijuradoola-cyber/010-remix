@@ -139,8 +139,7 @@ public class ControladorAddTema {
 				JOptionPane.showMessageDialog(vista, "Gaia gorde egin da", "Informazioa",
 						JOptionPane.INFORMATION_MESSAGE);
 			} else {
-				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia gorde", "Akatsa",
-						JOptionPane.ERROR_MESSAGE);
+				JOptionPane.showMessageDialog(vista, "Ezin izan da gaia gorde", "Akatsa", JOptionPane.ERROR_MESSAGE);
 			}
 		}
 
