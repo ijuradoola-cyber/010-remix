@@ -13,7 +13,6 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
-import controller.ControladorEliminarUsuario;
 import gui.style.CardPanel;
 import gui.style.IconFactory;
 import gui.style.ModernButton;
