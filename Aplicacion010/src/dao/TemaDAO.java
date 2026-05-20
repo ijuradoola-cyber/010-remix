@@ -438,6 +438,11 @@ public class TemaDAO {
     	
     }
     
+   /**
+    * Clase para obtener la relacion de cod_tema y nombre de tema
+    * 
+    * @return Retorna HashMap<String, String> con la relacion entre el codigo de tema y nombre de tema
+    */
 	public HashMap<String, String> getMapaTemas() {
 
 		HashMap<String, String> mapa = new HashMap<>();

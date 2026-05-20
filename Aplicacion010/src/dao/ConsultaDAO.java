@@ -80,6 +80,7 @@ public class ConsultaDAO {
 	 * @param c Objeto consulta (de llamada) del que se obtendrá la información
 	 *          requerida para realizar la consulta a la base de datos.
 	 * @throws SQLException si no se consiguió ejecutar la consulta insert.
+	 * @return Retorna true si se ha podido crear la consulta y false si ha fallado
 	 */
 	public boolean crearConsulta(Consulta c) {
 
@@ -180,6 +181,13 @@ public class ConsultaDAO {
 
 	}
 	
+	/**
+	 * Metodo para actualizar las consultas desde la tabla del menu del trabajador
+	 * 
+	 * @param codCons Codigo de consulta
+	 * @param idioma Idioma de la llamada
+	 * @param codTema Codigo del tema de la llamada
+	 */
 	public void actualizarConsulta(String codCons,String idioma, String codTema) {
 
 		Connection con = Conexion.getConexion();
