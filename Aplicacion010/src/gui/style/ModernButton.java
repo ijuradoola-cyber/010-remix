@@ -13,12 +13,6 @@ import java.awt.geom.RoundRectangle2D;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 
-/**
- * Botoi modernoa ertz biribilduak eta hover efektuekin.
- * WindowBuilder-ekin bateragarria.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class ModernButton extends JButton {
 
 	private static final long serialVersionUID = 1L;

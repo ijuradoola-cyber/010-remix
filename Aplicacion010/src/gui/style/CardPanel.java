@@ -7,12 +7,6 @@ import java.awt.geom.RoundRectangle2D;
 
 import javax.swing.JPanel;
 
-/**
- * Panel modernoa ertz biribilduak eta itzal leunarekin (txartel efektua).
- * WindowBuilder-ekin bateragarria.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class CardPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;

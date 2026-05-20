@@ -12,12 +12,6 @@ import java.awt.geom.RoundRectangle2D;
 import javax.swing.JTextField;
 import javax.swing.border.EmptyBorder;
 
-/**
- * Testu-eremua placeholder eta ertz biribilduarekin.
- * WindowBuilder-ekin bateragarria.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class ModernTextField extends JTextField {
 
 	private static final long serialVersionUID = 1L;

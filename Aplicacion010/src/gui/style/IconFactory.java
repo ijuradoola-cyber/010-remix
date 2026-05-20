@@ -12,12 +12,6 @@ import java.awt.image.BufferedImage;
 
 import javax.swing.ImageIcon;
 
-/**
- * Ikonoak programatikoki sortzen ditu Graphics2D erabiliz.
- * SVG itxurako ikonoak tamaina guztietan garbi agertzen dira.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class IconFactory {
 
 	private IconFactory() {

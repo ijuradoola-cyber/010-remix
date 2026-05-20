@@ -18,12 +18,6 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
-/**
- * Alboko barra modernoa nabigazio botoiekin.
- * WindowBuilder-ekin bateragarria.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class SidebarPanel extends JPanel {
 
 	private static final long serialVersionUID = 1L;
@@ -48,9 +42,6 @@ public class SidebarPanel extends JPanel {
 		super.paintComponent(g);
 	}
 
-	/**
-	 * Alboko barraren goiburua logoarekin sortzen du.
-	 */
 	public JLabel createHeader(String title) {
 		JLabel header = new JLabel(title, SwingConstants.CENTER);
 		header.setFont(UIConstants.SUBTITLE);
@@ -59,9 +50,6 @@ public class SidebarPanel extends JPanel {
 		return header;
 	}
 
-	/**
-	 * Nabigazio botoi bat sortzen du alboko barrarako.
-	 */
 	public static JButton createNavButton(String text, ImageIcon icon, boolean active) {
 		JButton btn = new JButton(text) {
 			private static final long serialVersionUID = 1L;

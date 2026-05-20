@@ -3,12 +3,6 @@ package gui.style;
 import java.awt.Color;
 import java.awt.Font;
 
-/**
- * Konstante estetikoak aplikazio osorako.
- * Bermeo-ko itsas koloreen paletan oinarritua.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class UIConstants {
 
 	// ── Kolore nagusiak ──────────────────────────────────────────

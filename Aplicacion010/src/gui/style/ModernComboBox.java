@@ -15,12 +15,6 @@ import javax.swing.JComboBox;
 import javax.swing.JList;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 
-/**
- * ComboBox modernoa ertz biribilduarekin.
- * WindowBuilder-ekin bateragarria.
- *
- * @author Iker Jurado & Unax Navarro
- */
 public class ModernComboBox extends JComboBox<String> {
 
 	private static final long serialVersionUID = 1L;
