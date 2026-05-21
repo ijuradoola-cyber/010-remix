@@ -36,17 +36,14 @@ public class CardPanel extends JPanel {
 
 		int shadowOffset = showShadow ? 3 : 0;
 
-		// Itzala
 		if (showShadow) {
 			g2.setColor(new java.awt.Color(0, 0, 0, 18));
 			g2.fill(new RoundRectangle2D.Float(2, 3, getWidth() - 4, getHeight() - 3, radius, radius));
 		}
 
-		// Txartelaren atzeko planoa
 		g2.setColor(getBackground());
 		g2.fill(new RoundRectangle2D.Float(0, 0, getWidth() - shadowOffset, getHeight() - shadowOffset, radius, radius));
 
-		// Ertza
 		g2.setColor(UIConstants.CARD_BORDER);
 		g2.draw(new RoundRectangle2D.Float(0, 0, getWidth() - shadowOffset - 1, getHeight() - shadowOffset - 1, radius, radius));
 

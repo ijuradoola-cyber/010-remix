@@ -60,7 +60,6 @@ public class VentanaEditarUsuario extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Alboko barra ────────────────────────────────────────
 		SidebarPanel sidebar = new SidebarPanel();
 		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
 		contentPane.add(sidebar);
@@ -93,7 +92,6 @@ public class VentanaEditarUsuario extends JFrame {
 		btnAtz.setBounds(0, 342, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAtz);
 
-		// ── Eduki nagusia ───────────────────────────────────────
 		int cx = UIConstants.SIDEBAR_WIDTH + 40;
 
 		JLabel lblTitle = new JLabel("Erabiltzailea aldatu");
@@ -108,7 +106,6 @@ public class VentanaEditarUsuario extends JFrame {
 		lblDesc.setBounds(cx, 62, 600, 20);
 		contentPane.add(lblDesc);
 
-		// ── Formulario txartela ─────────────────────────────────
 		CardPanel formCard = new CardPanel();
 		formCard.setBounds(cx, 95, 990, 590);
 		contentPane.add(formCard);
@@ -121,55 +118,46 @@ public class VentanaEditarUsuario extends JFrame {
 		int rowGap = 72;
 		int startY = 25;
 
-		// NAN
 		addFormField(formCard, "NAN / DNI", col1X, startY, fieldW);
 		textNan = new ModernTextField("12345678A");
 		textNan.setBounds(col1X, startY + labelH + 6, fieldW, fieldH);
 		formCard.add(textNan);
 
-		// Izena
 		addFormField(formCard, "Izena", col1X, startY + rowGap, fieldW);
 		textIzena = new ModernTextField("Izena");
 		textIzena.setBounds(col1X, startY + rowGap + labelH + 6, fieldW, fieldH);
 		formCard.add(textIzena);
 
-		// Abizenak
 		addFormField(formCard, "Abizenak", col1X, startY + rowGap * 2, fieldW);
 		textAbizenak = new ModernTextField("Abizenak");
 		textAbizenak.setBounds(col1X, startY + rowGap * 2 + labelH + 6, fieldW, fieldH);
 		formCard.add(textAbizenak);
 
-		// Username
 		addFormField(formCard, "Erabiltzaile izena", col1X, startY + rowGap * 3, fieldW);
 		textUsername = new ModernTextField("username");
 		textUsername.setBounds(col1X, startY + rowGap * 3 + labelH + 6, fieldW, fieldH);
 		formCard.add(textUsername);
 
-		// Pasahitza
 		addFormField(formCard, "Pasahitza", col1X, startY + rowGap * 4, fieldW);
 		textPasahitza = new ModernTextField("********");
 		textPasahitza.setBounds(col1X, startY + rowGap * 4 + labelH + 6, fieldW, fieldH);
 		formCard.add(textPasahitza);
 
-		// Telefonoa
 		addFormField(formCard, "Telefonoa", col2X, startY, fieldW);
 		textTelefonoa = new ModernTextField("600000000");
 		textTelefonoa.setBounds(col2X, startY + labelH + 6, fieldW, fieldH);
 		formCard.add(textTelefonoa);
 
-		// Helbidea
 		addFormField(formCard, "Helbidea", col2X, startY + rowGap, fieldW);
 		textHelbidea = new ModernTextField("Kalea, Zk.");
 		textHelbidea.setBounds(col2X, startY + rowGap + labelH + 6, fieldW, fieldH);
 		formCard.add(textHelbidea);
 
-		// Posta
 		addFormField(formCard, "Posta elektronikoa", col2X, startY + rowGap * 2, fieldW);
 		textPosta = new ModernTextField("erabiltzailea@email.com");
 		textPosta.setBounds(col2X, startY + rowGap * 2 + labelH + 6, fieldW, fieldH);
 		formCard.add(textPosta);
 
-		// Rola
 		addFormField(formCard, "Rola", col2X, startY + rowGap * 3, fieldW);
 		comboBox = new ModernComboBox();
 		comboBox.addItem("Erabiltzailea");
@@ -177,7 +165,6 @@ public class VentanaEditarUsuario extends JFrame {
 		comboBox.setBounds(col2X, startY + rowGap * 3 + labelH + 6, fieldW, fieldH);
 		formCard.add(comboBox);
 
-		// Gorde botoia
 		btnGorde = new ModernButton("Aldaketak gorde", UIConstants.WARNING, new Color(220, 140, 10));
 		btnGorde.setIconLeft(IconFactory.saveIcon(16, Color.WHITE));
 		btnGorde.setFont(new Font("Segoe UI", Font.BOLD, 15));

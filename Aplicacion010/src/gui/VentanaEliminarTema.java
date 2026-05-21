@@ -47,7 +47,6 @@ public class VentanaEliminarTema extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Alboko barra ────────────────────────────────────────
 		SidebarPanel sidebar = new SidebarPanel();
 		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
 		contentPane.add(sidebar);
@@ -80,7 +79,6 @@ public class VentanaEliminarTema extends JFrame {
 		btnAtz.setBounds(0, 295, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAtz);
 
-		// ── Eduki nagusia ───────────────────────────────────────
 		int cx = UIConstants.SIDEBAR_WIDTH + 40;
 
 		JLabel lblTitle = new JLabel("Gaia ezabatu");
@@ -95,12 +93,10 @@ public class VentanaEliminarTema extends JFrame {
 		lblDesc.setBounds(cx, 62, 600, 20);
 		contentPane.add(lblDesc);
 
-		// ── Formulario txartela ─────────────────────────────────
 		CardPanel formCard = new CardPanel();
 		formCard.setBounds(cx, 110, 600, 320);
 		contentPane.add(formCard);
 
-		// Abisu ikonoa
 		JLabel lblWarnIcon = new JLabel(IconFactory.deleteIcon(48, UIConstants.DANGER));
 		lblWarnIcon.setBounds(30, 30, 52, 52);
 		formCard.add(lblWarnIcon);
@@ -117,7 +113,6 @@ public class VentanaEliminarTema extends JFrame {
 		lblWarnDesc.setBounds(95, 56, 450, 20);
 		formCard.add(lblWarnDesc);
 
-		// Gaia izena
 		JLabel lblTema = new JLabel("Gaiaren izena");
 		lblTema.setFont(UIConstants.LABEL_FONT);
 		lblTema.setForeground(UIConstants.TEXT_SECONDARY);
@@ -128,7 +123,6 @@ public class VentanaEliminarTema extends JFrame {
 		textTema.setBounds(30, 144, 540, UIConstants.INPUT_HEIGHT);
 		formCard.add(textTema);
 
-		// Ezabatu botoia
 		btnGorde = new ModernButton("Ezabatu", UIConstants.DANGER, UIConstants.DANGER_HOVER);
 		btnGorde.setIconLeft(IconFactory.deleteIcon(16, Color.WHITE));
 		btnGorde.setFont(new Font("Segoe UI", Font.BOLD, 15));

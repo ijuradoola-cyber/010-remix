@@ -55,7 +55,6 @@ public class TrabajadorTramiteak extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Alboko barra ────────────────────────────────────────
 		SidebarPanel sidebar = new SidebarPanel();
 		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
 		contentPane.add(sidebar);
@@ -105,7 +104,6 @@ public class TrabajadorTramiteak extends JFrame {
 		btnIrten.setBounds(0, 402, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnIrten);
 
-		// ── Eduki nagusia ───────────────────────────────────────
 		int cx = UIConstants.SIDEBAR_WIDTH + 40;
 		int contentW = UIConstants.WINDOW_W - UIConstants.SIDEBAR_WIDTH - 80;
 
@@ -121,7 +119,6 @@ public class TrabajadorTramiteak extends JFrame {
 		lblDesc.setBounds(cx, 62, 600, 20);
 		contentPane.add(lblDesc);
 
-		// Eduki txartela — altura reducida para dejar hueco al botón
 		CardPanel card = new CardPanel();
 		card.setBounds(cx, 100, contentW, 535);
 		contentPane.add(card);
@@ -132,7 +129,6 @@ public class TrabajadorTramiteak extends JFrame {
 		panelTramiteak.setLayout(new GridLayout(0, 1, 10, 10));
 		card.add(panelTramiteak);
 
-		// ── Botoia "Gorde" ──────────────────────────────────────
 		btnGorde = new JButton("Gorde");
 		btnGorde.setFont(new Font("Segoe UI", Font.BOLD, 14));
 		btnGorde.setBackground(new Color(30, 120, 200));
@@ -140,7 +136,7 @@ public class TrabajadorTramiteak extends JFrame {
 		btnGorde.setFocusPainted(false);
 		btnGorde.setBorderPainted(false);
 		btnGorde.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-		// Posicionado en la parte inferior del área derecha, centrado horizontalmente
+
 		btnGorde.setBounds(cx + (contentW - 120) / 2, 650, 120, 36);
 		contentPane.add(btnGorde);
 	}

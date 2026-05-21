@@ -50,7 +50,6 @@ public class VentanaAdmin extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Goiburua ────────────────────────────────────────────
 		JPanel header = new JPanel() {
 			private static final long serialVersionUID = 1L;
 
@@ -97,7 +96,6 @@ public class VentanaAdmin extends JFrame {
 		lblDesc.setBounds(80, 150, 500, 26);
 		contentPane.add(lblDesc);
 
-		// ── Hiru txartelak fila berean ───────────────────────────
 		int cardY = 210;
 		int cardW = 360;
 		int cardH = 230;
@@ -107,7 +105,6 @@ public class VentanaAdmin extends JFrame {
 		int cardX2 = cardX1 + cardW + cardGap;
 		int cardX3 = cardX2 + cardW + cardGap;
 
-		// ── Erabiltzaileak txartela ─────────────────────────────
 		CardPanel cardUsers = createDashboardCard("Erabiltzaileak", "Kudeatu erabiltzaileak",
 				IconFactory.usersIcon(48, UIConstants.PRIMARY), cardX1, cardY, cardW, cardH);
 		contentPane.add(cardUsers);
@@ -116,7 +113,6 @@ public class VentanaAdmin extends JFrame {
 		btnUsu.setIconLeft(IconFactory.userIcon(16, Color.WHITE));
 		cardUsers.add(btnUsu);
 
-		// ── Gaiak txartela ──────────────────────────────────────
 		CardPanel cardTopics = createDashboardCard("Gaiak", "Kudeatu gaiak",
 				IconFactory.topicIcon(48, UIConstants.PRIMARY_LIGHT), cardX2, cardY, cardW, cardH);
 		contentPane.add(cardTopics);
@@ -126,7 +122,6 @@ public class VentanaAdmin extends JFrame {
 		btnTem.setIconLeft(IconFactory.topicIcon(16, Color.WHITE));
 		cardTopics.add(btnTem);
 
-		// ── Kontzultak txartela ─────────────────────────────────
 		CardPanel cardKontzultak = createDashboardCard("Kontzultak", "Ikusi egindako kontsultak.",
 				IconFactory.listIcon(48, UIConstants.PRIMARY), cardX3, cardY, cardW, cardH);
 		contentPane.add(cardKontzultak);
@@ -135,7 +130,6 @@ public class VentanaAdmin extends JFrame {
 		btnKon.setIconLeft(IconFactory.listIcon(16, Color.WHITE));
 		cardKontzultak.add(btnKon);
 
-		// ── Beheko informazioa ───────────────────────────────────
 		JLabel lblInfo = new JLabel("010 Zerbitzua - Bermeoko Udala  |  Iker Jurado & Unax Navarro  |  DAW 2025/26");
 		lblInfo.setFont(UIConstants.SMALL);
 		lblInfo.setForeground(UIConstants.TEXT_SECONDARY);
@@ -152,19 +146,16 @@ public class VentanaAdmin extends JFrame {
 		card.setBounds(x, y, w, h);
 		card.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-		// Ikonoa
 		JLabel lblIcon = new JLabel(icon);
 		lblIcon.setBounds(30, 30, 52, 52);
 		card.add(lblIcon);
 
-		// Izenburua
 		JLabel lblTitle = new JLabel(title);
 		lblTitle.setFont(new Font("Segoe UI", Font.BOLD, 22));
 		lblTitle.setForeground(UIConstants.TEXT_PRIMARY);
 		lblTitle.setBounds(100, 30, 350, 30);
 		card.add(lblTitle);
 
-		// Deskribapena
 		JLabel lblDesc = new JLabel("<html>" + description + "</html>");
 		lblDesc.setFont(UIConstants.BODY);
 		lblDesc.setForeground(UIConstants.TEXT_SECONDARY);

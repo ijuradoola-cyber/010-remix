@@ -62,7 +62,6 @@ public class TrabajadorKontzultak extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Alboko barra ────────────────────────────────────────
 		SidebarPanel sidebar = new SidebarPanel();
 		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
 		contentPane.add(sidebar);
@@ -112,7 +111,6 @@ public class TrabajadorKontzultak extends JFrame {
 		btnIrten.setBounds(0, 402, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnIrten);
 
-		// ── Eduki nagusia ───────────────────────────────────────
 		int cx = UIConstants.SIDEBAR_WIDTH + 40;
 		int contentW = UIConstants.WINDOW_W - UIConstants.SIDEBAR_WIDTH - 80;
 
@@ -128,7 +126,6 @@ public class TrabajadorKontzultak extends JFrame {
 		lblDesc.setBounds(cx, 62, 600, 20);
 		contentPane.add(lblDesc);
 
-		// ── Iragazki txartela ───────────────────────────────────
 		CardPanel filterCard = new CardPanel();
 		filterCard.setBounds(cx, 95, contentW, 200);
 		contentPane.add(filterCard);
@@ -143,10 +140,9 @@ public class TrabajadorKontzultak extends JFrame {
 		lblFilter.setBounds(50, 15, 200, 24);
 		filterCard.add(lblFilter);
 
-		// Lerro bakarra: 5 eremu berdin zabaleran banatuta
 		int fY1 = 50;
 		int fGap = 12;
-		int totalW = contentW - 40; // 20px padding each side
+		int totalW = contentW - 40;
 		int fFieldW = (totalW - fGap * 4) / 5;
 
 		int x1 = 20;
@@ -200,7 +196,6 @@ public class TrabajadorKontzultak extends JFrame {
 		textSailaTramitea.setBounds(x5, fY1 + 20, fFieldW, 38);
 		filterCard.add(textSailaTramitea);
 
-		// Bigarren lerroa: Bilatu botoia zentratuta
 		int fY2 = 130;
 		int btnW2 = 160;
 
@@ -209,7 +204,6 @@ public class TrabajadorKontzultak extends JFrame {
 		btnBilatu.setBounds((contentW - btnW2) / 2, fY2, btnW2, 38);
 		filterCard.add(btnBilatu);
 
-		// ── Emaitzen taula ──────────────────────────────────────
 		CardPanel tableCard = new CardPanel();
 		tableCard.setBounds(cx, 315, contentW, 370);
 		contentPane.add(tableCard);
