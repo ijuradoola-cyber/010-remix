@@ -51,7 +51,6 @@ public class VentanaAddTema extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Alboko barra ────────────────────────────────────────
 		SidebarPanel sidebar = new SidebarPanel();
 		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
 		contentPane.add(sidebar);
@@ -84,7 +83,6 @@ public class VentanaAddTema extends JFrame {
 		btnAtz.setBounds(0, 295, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAtz);
 
-		// ── Eduki nagusia ───────────────────────────────────────
 		int cx = UIConstants.SIDEBAR_WIDTH + 40;
 
 		JLabel lblTitle = new JLabel("Gai berria gehitu");
@@ -99,12 +97,10 @@ public class VentanaAddTema extends JFrame {
 		lblDesc.setBounds(cx, 62, 600, 20);
 		contentPane.add(lblDesc);
 
-		// ── Formulario txartela ─────────────────────────────────
 		CardPanel formCard = new CardPanel();
 		formCard.setBounds(cx, 110, 600, 350);
 		contentPane.add(formCard);
 
-		// Atala (tipo)
 		JLabel lblAtala = new JLabel("Atala");
 		lblAtala.setFont(UIConstants.LABEL_FONT);
 		lblAtala.setForeground(UIConstants.TEXT_SECONDARY);
@@ -117,7 +113,6 @@ public class VentanaAddTema extends JFrame {
 		comboBox.setBounds(30, 54, 540, UIConstants.INPUT_HEIGHT);
 		formCard.add(comboBox);
 
-		// Gaia (izena)
 		JLabel lblGaia = new JLabel("Gaiaren izena");
 		lblGaia.setFont(UIConstants.LABEL_FONT);
 		lblGaia.setForeground(UIConstants.TEXT_SECONDARY);
@@ -128,7 +123,6 @@ public class VentanaAddTema extends JFrame {
 		txtGaia.setBounds(30, 144, 540, UIConstants.INPUT_HEIGHT);
 		formCard.add(txtGaia);
 
-		// Gorde botoia
 		btnGorde = new ModernButton("Gorde", UIConstants.SUCCESS, UIConstants.SUCCESS_HOVER);
 		btnGorde.setIconLeft(IconFactory.saveIcon(16, Color.WHITE));
 		btnGorde.setFont(new Font("Segoe UI", Font.BOLD, 15));

@@ -42,7 +42,6 @@ public class VentanaAdminTemas extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Alboko barra ────────────────────────────────────────
 		SidebarPanel sidebar = new SidebarPanel();
 		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
 		contentPane.add(sidebar);
@@ -59,7 +58,6 @@ public class VentanaAdminTemas extends JFrame {
 		lblSection.setBounds(20, 90, 180, 16);
 		sidebar.add(lblSection);
 
-		// Nabigazio botoiak
 		btnAdd = SidebarPanel.createNavButton("Gehitu", IconFactory.addIcon(16, new Color(180, 200, 220)), false);
 		btnAdd.setBounds(0, 115, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAdd);
@@ -76,7 +74,6 @@ public class VentanaAdminTemas extends JFrame {
 		btnAtz.setBounds(0, 295, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAtz);
 
-		// ── Eduki nagusia ───────────────────────────────────────
 		int cx = UIConstants.SIDEBAR_WIDTH + 40;
 		int contentW = UIConstants.WINDOW_W - UIConstants.SIDEBAR_WIDTH - 80;
 
@@ -92,17 +89,14 @@ public class VentanaAdminTemas extends JFrame {
 		lblDesc.setBounds(cx, 70, 600, 22);
 		contentPane.add(lblDesc);
 
-		// Txartela - Gehitu
 		CardPanel cardAdd = createActionCard("Gai berria gehitu", "Tramite edo sail berri bat gehitu sistemara",
 				IconFactory.addIcon(36, UIConstants.SUCCESS), cx, 120, contentW, 130);
 		contentPane.add(cardAdd);
 
-		// Txartela - Ezabatu
 		CardPanel cardDel = createActionCard("Gaia ezabatu", "Lehendik dagoen gai bat sistematik kendu",
 				IconFactory.deleteIcon(36, UIConstants.DANGER), cx, 270, contentW, 130);
 		contentPane.add(cardDel);
 
-		// Txartela - Aldatu
 		CardPanel cardEdit = createActionCard("Gaia aldatu", "Gai baten izena eguneratu",
 				IconFactory.editIcon(36, UIConstants.WARNING), cx, 420, contentW, 130);
 		contentPane.add(cardEdit);

@@ -45,26 +45,22 @@ public class VentanaAdminUsuarios extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Alboko barra ────────────────────────────────────────
 		SidebarPanel sidebar = new SidebarPanel();
 		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
 		contentPane.add(sidebar);
 
-		// Sidebar logoa
 		JLabel lblLogo = new JLabel("");
 		lblLogo.setIcon(new ImageIcon("images/logo.png"));
 		lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblLogo.setBounds(30, 15, 160, 55);
 		sidebar.add(lblLogo);
 
-		// Sidebar izenburua
 		JLabel lblSection = new JLabel("ERABILTZAILEAK");
 		lblSection.setFont(new Font("Segoe UI", Font.BOLD, 11));
 		lblSection.setForeground(new Color(120, 160, 190));
 		lblSection.setBounds(20, 90, 180, 16);
 		sidebar.add(lblSection);
 
-		// Nabigazio botoiak
 		btnAdd = SidebarPanel.createNavButton("Gehitu", IconFactory.addIcon(16, new Color(180, 200, 220)), false);
 		btnAdd.setBounds(0, 115, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAdd);
@@ -77,7 +73,6 @@ public class VentanaAdminUsuarios extends JFrame {
 		btnAld.setBounds(0, 209, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAld);
 
-		// Banatzailea
 		JLabel separator = new JLabel("");
 		separator.setFont(new Font("Segoe UI", Font.BOLD, 11));
 		separator.setForeground(new Color(120, 160, 190));
@@ -88,7 +83,6 @@ public class VentanaAdminUsuarios extends JFrame {
 		btnAtz.setBounds(0, 342, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAtz);
 
-		// ── Eduki nagusia ───────────────────────────────────────
 		int contentX = UIConstants.SIDEBAR_WIDTH + 40;
 		int contentW = UIConstants.WINDOW_W - UIConstants.SIDEBAR_WIDTH - 80;
 
@@ -104,17 +98,14 @@ public class VentanaAdminUsuarios extends JFrame {
 		lblDesc.setBounds(contentX, 70, 600, 22);
 		contentPane.add(lblDesc);
 
-		// Txartela - Gehitu
 		CardPanel cardAdd = createActionCard("Gehitu erabiltzailea", "Erabiltzaile berri bat sortu sisteman",
 				IconFactory.addIcon(36, UIConstants.SUCCESS), contentX, 120, contentW, 130);
 		contentPane.add(cardAdd);
 
-		// Txartela - Ezabatu
 		CardPanel cardDel = createActionCard("Ezabatu erabiltzailea", "Erabiltzaile bat ezabatu sistematik",
 				IconFactory.deleteIcon(36, UIConstants.DANGER), contentX, 270, contentW, 130);
 		contentPane.add(cardDel);
 
-		// Txartela - Aldatu
 		CardPanel cardEdit = createActionCard("Aldatu erabiltzailea", "Erabiltzaile baten datuak eguneratu",
 				IconFactory.editIcon(36, UIConstants.WARNING), contentX, 420, contentW, 130);
 		contentPane.add(cardEdit);

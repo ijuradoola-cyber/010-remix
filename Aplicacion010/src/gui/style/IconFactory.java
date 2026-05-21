@@ -24,15 +24,12 @@ public class IconFactory {
 		return g2;
 	}
 
-	// ── Erabiltzailea (pertsona ikonoa) ──────────────────────────
 	public static ImageIcon userIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
 		g2.setColor(color);
 		float s = size / 24f;
-		// Burua
 		g2.fill(new Ellipse2D.Float(8 * s, 3 * s, 8 * s, 8 * s));
-		// Gorputza
 		GeneralPath body = new GeneralPath();
 		body.moveTo(4 * s, 21 * s);
 		body.curveTo(4 * s, 16 * s, 7 * s, 13 * s, 12 * s, 13 * s);
@@ -43,13 +40,11 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Erabiltzaileak (bi pertsona) ─────────────────────────────
 	public static ImageIcon usersIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
 		g2.setColor(color);
 		float s = size / 24f;
-		// Pertsona 1
 		g2.fill(new Ellipse2D.Float(6 * s, 3 * s, 7 * s, 7 * s));
 		GeneralPath b1 = new GeneralPath();
 		b1.moveTo(2 * s, 20 * s);
@@ -57,7 +52,6 @@ public class IconFactory {
 		b1.curveTo(14 * s, 12 * s, 17 * s, 15.5f * s, 17 * s, 20 * s);
 		b1.closePath();
 		g2.fill(b1);
-		// Pertsona 2 (atzetik)
 		g2.setColor(new Color(color.getRed(), color.getGreen(), color.getBlue(), 160));
 		g2.fill(new Ellipse2D.Float(13 * s, 4 * s, 6 * s, 6 * s));
 		GeneralPath b2 = new GeneralPath();
@@ -70,7 +64,6 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Gaiak (etiketa ikonoa) ───────────────────────────────────
 	public static ImageIcon topicIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
@@ -90,7 +83,6 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Gehitu (+) ──────────────────────────────────────────────
 	public static ImageIcon addIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
@@ -103,33 +95,31 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Ezabatu (zakarrontzia) ──────────────────────────────────
 	public static ImageIcon deleteIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
 		g2.setColor(color);
 		g2.setStroke(new BasicStroke(size / 12f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		float s = size / 24f;
-		// Tapa
+
 		g2.draw(new Line2D.Float(3 * s, 6 * s, 21 * s, 6 * s));
 		g2.draw(new Line2D.Float(8 * s, 6 * s, 8 * s, 3 * s));
 		g2.draw(new Line2D.Float(8 * s, 3 * s, 16 * s, 3 * s));
 		g2.draw(new Line2D.Float(16 * s, 3 * s, 16 * s, 6 * s));
-		// Gorputza
+
 		GeneralPath body = new GeneralPath();
 		body.moveTo(5 * s, 6 * s);
 		body.lineTo(6 * s, 21 * s);
 		body.lineTo(18 * s, 21 * s);
 		body.lineTo(19 * s, 6 * s);
 		g2.draw(body);
-		// Lerroak
+
 		g2.draw(new Line2D.Float(10 * s, 10 * s, 10 * s, 17 * s));
 		g2.draw(new Line2D.Float(14 * s, 10 * s, 14 * s, 17 * s));
 		g2.dispose();
 		return new ImageIcon(img);
 	}
 
-	// ── Aldatu (arkatza) ────────────────────────────────────────
 	public static ImageIcon editIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
@@ -149,21 +139,20 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Saioa hasi (login gezia) ────────────────────────────────
 	public static ImageIcon loginIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
 		g2.setColor(color);
 		g2.setStroke(new BasicStroke(size / 12f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		float s = size / 24f;
-		// Atea
+
 		GeneralPath door = new GeneralPath();
 		door.moveTo(15 * s, 3 * s);
 		door.lineTo(20 * s, 3 * s);
 		door.lineTo(20 * s, 21 * s);
 		door.lineTo(15 * s, 21 * s);
 		g2.draw(door);
-		// Gezia
+
 		g2.draw(new Line2D.Float(3 * s, 12 * s, 15 * s, 12 * s));
 		g2.draw(new Line2D.Float(10 * s, 7 * s, 15 * s, 12 * s));
 		g2.draw(new Line2D.Float(10 * s, 17 * s, 15 * s, 12 * s));
@@ -171,7 +160,6 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Atzera (ezkerrera gezia) ────────────────────────────────
 	public static ImageIcon backIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
@@ -185,7 +173,6 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Gorde (diskoa / check) ──────────────────────────────────
 	public static ImageIcon saveIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
@@ -201,21 +188,20 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Itxi saioa (logout) ────────────────────────────────────
 	public static ImageIcon logoutIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
 		g2.setColor(color);
 		g2.setStroke(new BasicStroke(size / 12f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 		float s = size / 24f;
-		// Atea
+
 		GeneralPath door = new GeneralPath();
 		door.moveTo(9 * s, 3 * s);
 		door.lineTo(4 * s, 3 * s);
 		door.lineTo(4 * s, 21 * s);
 		door.lineTo(9 * s, 21 * s);
 		g2.draw(door);
-		// Gezia kanpora
+
 		g2.draw(new Line2D.Float(9 * s, 12 * s, 21 * s, 12 * s));
 		g2.draw(new Line2D.Float(16 * s, 7 * s, 21 * s, 12 * s));
 		g2.draw(new Line2D.Float(16 * s, 17 * s, 21 * s, 12 * s));
@@ -223,7 +209,6 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Dashboard (lau lauki) ───────────────────────────────────
 	public static ImageIcon dashboardIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
@@ -237,7 +222,6 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Bilaketa (lupa) ─────────────────────────────────────────
 	public static ImageIcon searchIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
@@ -250,7 +234,6 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Dokumentua / Tramitea (orria ikonoa) ────────────────────
 	public static ImageIcon documentIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
@@ -273,7 +256,6 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Informazioa (i zirkulua) ────────────────────────────────
 	public static ImageIcon infoIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
@@ -288,7 +270,6 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Eraikina / Sailak (building ikonoa) ─────────────────────
 	public static ImageIcon buildingIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
@@ -306,7 +287,6 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Zerrenda / Kontzultak (list ikonoa) ─────────────────────
 	public static ImageIcon listIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);
@@ -322,7 +302,6 @@ public class IconFactory {
 		return new ImageIcon(img);
 	}
 
-	// ── Iragazkia / Filtroa (funnel ikonoa) ─────────────────────
 	public static ImageIcon filterIcon(int size, Color color) {
 		BufferedImage img = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2 = createGraphics(img);

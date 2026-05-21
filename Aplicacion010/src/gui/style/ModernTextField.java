@@ -67,11 +67,9 @@ public class ModernTextField extends JTextField {
 		Graphics2D g2 = (Graphics2D) g.create();
 		g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-		// Atzeko planoa
 		g2.setColor(UIConstants.INPUT_BG);
 		g2.fill(new RoundRectangle2D.Float(1, 1, getWidth() - 2, getHeight() - 2, radius, radius));
 
-		// Ertza
 		g2.setColor(focused ? UIConstants.INPUT_BORDER_FOCUS : UIConstants.INPUT_BORDER);
 		g2.draw(new RoundRectangle2D.Float(0.5f, 0.5f, getWidth() - 1, getHeight() - 1, radius, radius));
 
@@ -79,7 +77,6 @@ public class ModernTextField extends JTextField {
 
 		super.paintComponent(g);
 
-		// Placeholder
 		if (getText().isEmpty() && !focused && !placeholder.isEmpty()) {
 			Graphics2D g3 = (Graphics2D) g.create();
 			g3.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);

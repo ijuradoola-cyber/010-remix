@@ -54,7 +54,6 @@ public class VentanaAdminKontzultak extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Alboko barra ────────────────────────────────────────
 		SidebarPanel sidebar = new SidebarPanel();
 		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
 		contentPane.add(sidebar);
@@ -69,7 +68,6 @@ public class VentanaAdminKontzultak extends JFrame {
 		btnAtzera.setBounds(0, 215, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAtzera);
 
-		// ── Eduki nagusia ───────────────────────────────────────
 		int cx = UIConstants.SIDEBAR_WIDTH + 40;
 		int contentW = UIConstants.WINDOW_W - UIConstants.SIDEBAR_WIDTH - 80;
 
@@ -85,7 +83,6 @@ public class VentanaAdminKontzultak extends JFrame {
 		lblDesc.setBounds(cx, 62, 600, 20);
 		contentPane.add(lblDesc);
 
-		// ── Iragazki txartela ───────────────────────────────────
 		CardPanel filterCard = new CardPanel();
 		filterCard.setBounds(cx, 95, contentW, 170);
 		contentPane.add(filterCard);
@@ -100,7 +97,6 @@ public class VentanaAdminKontzultak extends JFrame {
 		lblFilter.setBounds(50, 15, 200, 24);
 		filterCard.add(lblFilter);
 
-		// 1. lerroa: Urtea, Hilea, Hizkuntza
 		int fY1 = 50;
 		int fFieldW = 170;
 		int fGap = 20;
@@ -136,7 +132,6 @@ public class VentanaAdminKontzultak extends JFrame {
 		cbHizkuntza.setBounds(20 + (fFieldW + fGap) * 2, fY1 + 20, fFieldW, 38);
 		filterCard.add(cbHizkuntza);
 
-		// 2. lerroa: Gaia, Saila/Tramitea, Bilatu botoia
 		int fY2 = 110;
 
 		addFilterLabel(filterCard, "Gaia", 20, fY2);
@@ -158,7 +153,6 @@ public class VentanaAdminKontzultak extends JFrame {
 		btnBilatu.setBounds(20 + (fFieldW + fGap) * 2, fY2 + 20, fFieldW, 38);
 		filterCard.add(btnBilatu);
 
-		// ── Emaitzen taula ──────────────────────────────────────
 		CardPanel tableCard = new CardPanel();
 		tableCard.setBounds(cx, 280, contentW, 400);
 		contentPane.add(tableCard);

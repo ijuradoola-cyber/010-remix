@@ -97,11 +97,9 @@ public class ModernButton extends JButton {
 		Graphics2D g2 = (Graphics2D) g.create();
 		g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-		// Atzeko planoa
 		g2.setColor(currentBg);
 		g2.fill(new RoundRectangle2D.Float(0, 0, getWidth(), getHeight(), radius, radius));
 
-		// Ikonoa eta testua
 		FontMetrics fm = g2.getFontMetrics(getFont());
 		g2.setFont(getFont());
 		g2.setColor(getForeground());

@@ -48,7 +48,6 @@ public class VentanaEditarTema extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Alboko barra ────────────────────────────────────────
 		SidebarPanel sidebar = new SidebarPanel();
 		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
 		contentPane.add(sidebar);
@@ -81,7 +80,6 @@ public class VentanaEditarTema extends JFrame {
 		btnAtz.setBounds(0, 295, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnAtz);
 
-		// ── Eduki nagusia ───────────────────────────────────────
 		int cx = UIConstants.SIDEBAR_WIDTH + 40;
 
 		JLabel lblTitle = new JLabel("Gaia aldatu");
@@ -96,12 +94,10 @@ public class VentanaEditarTema extends JFrame {
 		lblDesc.setBounds(cx, 62, 600, 20);
 		contentPane.add(lblDesc);
 
-		// ── Formulario txartela ─────────────────────────────────
 		CardPanel formCard = new CardPanel();
 		formCard.setBounds(cx, 110, 600, 380);
 		contentPane.add(formCard);
 
-		// Izen zaharra
 		JLabel lblOld = new JLabel("Oraingo izena");
 		lblOld.setFont(UIConstants.LABEL_FONT);
 		lblOld.setForeground(UIConstants.TEXT_SECONDARY);
@@ -112,7 +108,6 @@ public class VentanaEditarTema extends JFrame {
 		textOld.setBounds(30, 54, 540, UIConstants.INPUT_HEIGHT);
 		formCard.add(textOld);
 
-		// Izen berria
 		JLabel lblNew = new JLabel("Izen berria");
 		lblNew.setFont(UIConstants.LABEL_FONT);
 		lblNew.setForeground(UIConstants.TEXT_SECONDARY);
@@ -123,7 +118,6 @@ public class VentanaEditarTema extends JFrame {
 		textNew.setBounds(30, 154, 540, UIConstants.INPUT_HEIGHT);
 		formCard.add(textNew);
 
-		// Gorde botoia
 		btnGorde = new ModernButton("Aldaketak gorde", UIConstants.WARNING, new Color(220, 140, 10));
 		btnGorde.setIconLeft(IconFactory.saveIcon(16, Color.WHITE));
 		btnGorde.setFont(new Font("Segoe UI", Font.BOLD, 15));

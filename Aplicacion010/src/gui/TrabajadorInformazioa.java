@@ -49,7 +49,6 @@ public class TrabajadorInformazioa extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Alboko barra ────────────────────────────────────────
 		SidebarPanel sidebar = new SidebarPanel();
 		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
 		contentPane.add(sidebar);
@@ -99,7 +98,6 @@ public class TrabajadorInformazioa extends JFrame {
 		btnIrten.setBounds(0, 402, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnIrten);
 
-		// ── Eduki nagusia ───────────────────────────────────────
 		int cx = UIConstants.SIDEBAR_WIDTH + 40;
 		int contentW = UIConstants.WINDOW_W - UIConstants.SIDEBAR_WIDTH - 80;
 
@@ -115,7 +113,6 @@ public class TrabajadorInformazioa extends JFrame {
 		lblDesc.setBounds(cx, 62, 600, 20);
 		contentPane.add(lblDesc);
 
-		// Eduki txartela — altura reducida para dejar hueco al botón
 		CardPanel card = new CardPanel();
 		card.setBounds(cx, 100, contentW, 535);
 		contentPane.add(card);
@@ -126,7 +123,6 @@ public class TrabajadorInformazioa extends JFrame {
 		panelEdukia.setLayout(new GridLayout(0, 3, 10, 10));
 		card.add(panelEdukia);
 
-		// ── Botoia "Gorde" ──────────────────────────────────────
 		btnGorde = new JButton("Gorde");
 		btnGorde.setFont(new Font("Segoe UI", Font.BOLD, 14));
 		btnGorde.setBackground(new Color(30, 120, 200));

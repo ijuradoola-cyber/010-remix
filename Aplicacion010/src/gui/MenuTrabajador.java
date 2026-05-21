@@ -52,26 +52,22 @@ public class MenuTrabajador extends JFrame {
 		contentPane.setLayout(null);
 		setContentPane(contentPane);
 
-		// ── Alboko barra ────────────────────────────────────────
 		SidebarPanel sidebar = new SidebarPanel();
 		sidebar.setBounds(0, 0, UIConstants.SIDEBAR_WIDTH, UIConstants.WINDOW_H);
 		contentPane.add(sidebar);
 
-		// Logoa
 		JLabel lblLogo = new JLabel("");
 		lblLogo.setIcon(new ImageIcon("images/logo.png"));
 		lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblLogo.setBounds(30, 15, 160, 55);
 		sidebar.add(lblLogo);
 
-		// Atala
 		JLabel lblSection = new JLabel("KUDEAKETA");
 		lblSection.setFont(new Font("Segoe UI", Font.BOLD, 11));
 		lblSection.setForeground(new Color(120, 160, 190));
 		lblSection.setBounds(20, 90, 180, 16);
 		sidebar.add(lblSection);
 
-		// Nabigazio botoiak
 		btnTramiteak = SidebarPanel.createNavButton("Tramiteak", IconFactory.documentIcon(16, new Color(180, 200, 220)),
 				false);
 		btnTramiteak.setBounds(0, 115, UIConstants.SIDEBAR_WIDTH, 44);
@@ -92,7 +88,6 @@ public class MenuTrabajador extends JFrame {
 		btnKontzultak.setBounds(0, 256, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnKontzultak);
 
-		// XML atala
 		JLabel lblXml = new JLabel("XML");
 		lblXml.setFont(new Font("Segoe UI", Font.BOLD, 11));
 		lblXml.setForeground(new Color(120, 160, 190));
@@ -104,7 +99,6 @@ public class MenuTrabajador extends JFrame {
 		btnSortuXML.setBounds(0, 343, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnSortuXML);
 
-		// Banatzailea
 		JLabel lblSep = new JLabel("SISTEMA");
 		lblSep.setFont(new Font("Segoe UI", Font.BOLD, 11));
 		lblSep.setForeground(new Color(120, 160, 190));
@@ -119,11 +113,9 @@ public class MenuTrabajador extends JFrame {
 		btnIrten.setBounds(0, 524, UIConstants.SIDEBAR_WIDTH, 44);
 		sidebar.add(btnIrten);
 
-		// ── Eduki nagusia (Dashboard) ───────────────────────────
 		int cx = UIConstants.SIDEBAR_WIDTH + 40;
 		int contentW = UIConstants.WINDOW_W - UIConstants.SIDEBAR_WIDTH - 80;
 
-		// Goiburua
 		JLabel lblTitle = new JLabel("Ongi etorri, Langilea");
 		lblTitle.setFont(UIConstants.TITLE_LARGE);
 		lblTitle.setForeground(UIConstants.TEXT_PRIMARY);
@@ -136,33 +128,27 @@ public class MenuTrabajador extends JFrame {
 		lblDesc.setBounds(cx, 72, 600, 26);
 		contentPane.add(lblDesc);
 
-		// ── 4 Txartelak (2x2 grid) ─────────────────────────────
 		int cardW = (contentW - 30) / 2;
 		int cardH = 200;
 		int gap = 30;
 
-		// Tramiteak txartela
 		CardPanel cardTram = createDashCard("Tramiteak",
 				"Kudeatu herritarren tramiteak: erregistroa, kontsultak eta izapideak.",
 				IconFactory.documentIcon(42, UIConstants.PRIMARY), cx, 120, cardW, cardH);
 		contentPane.add(cardTram);
 
-		// Informazioa txartela
 		CardPanel cardInfo = createDashCard("Informazioa", "Eskatu informazioa udal zerbitzu eta prozeduren inguruan.",
 				IconFactory.infoIcon(42, UIConstants.PRIMARY_LIGHT), cx + cardW + gap, 120, cardW, cardH);
 		contentPane.add(cardInfo);
 
-		// Beste Sailak txartela
 		CardPanel cardSail = createDashCard("Beste Sailak", "Bideratu kontsultak dagokien udal sailetara.",
 				IconFactory.buildingIcon(42, new Color(16, 150, 130)), cx, 120 + cardH + gap, cardW, cardH);
 		contentPane.add(cardSail);
 
-		// Kontzultak txartela
 		CardPanel cardKont = createDashCard("Kontzultak", "Bilatu eta kudeatu egindako kontsulta guztiak iragazkiekin.",
 				IconFactory.listIcon(42, UIConstants.WARNING), cx + cardW + gap, 120 + cardH + gap, cardW, cardH);
 		contentPane.add(cardKont);
 
-		// ── Beheko informazioa ───────────────────────────────────
 		JLabel lblFooter = new JLabel("010 Zerbitzua - Bermeoko Udala  |  Iker Jurado & Unax Navarro  |  DAW 2025/26");
 		lblFooter.setFont(UIConstants.SMALL);
 		lblFooter.setForeground(UIConstants.TEXT_SECONDARY);
@@ -171,9 +157,6 @@ public class MenuTrabajador extends JFrame {
 		contentPane.add(lblFooter);
 	}
 
-	/**
-	 * Dashboard txartel bat sortzen du.
-	 */
 	private CardPanel createDashCard(String title, String description, ImageIcon icon, int x, int y, int w, int h) {
 		CardPanel card = new CardPanel();
 		card.setBounds(x, y, w, h);
