@@ -69,6 +69,10 @@ svg {
     color: white;
 }
 
+.clicable{
+    cursor: pointer;
+}
+
 /* Rows */
 /* Para no aplicar los estilos por defecto de Bootstrap */
 .row {

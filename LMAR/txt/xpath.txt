@@ -1,3 +1,4 @@
+<!-- Sobre el archivo Web/xml/xslt.xml -->
 <!-- Todas las consultas en las que tema empiece por "I", ruta absoluta -->
 /consultas/consulta/tema[starts-with(., "I")]/..
 
