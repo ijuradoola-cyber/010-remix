@@ -194,4 +194,9 @@
     <tramBs>Informazioa</tramBs>
     <gaia>Informazioa</gaia>
   </opcion>
+  <opcion>
+    <codTema>A000000041</codTema>
+    <tramBs>Iker</tramBs>
+    <gaia>Sailak</gaia>
+  </opcion>
 </opciones>

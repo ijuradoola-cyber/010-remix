@@ -55,7 +55,7 @@ public class TrabajadorInformazioa extends JFrame {
 		contentPane.add(sidebar);
 
 		JLabel lblLogo = new JLabel("");
-		lblLogo.setIcon(new ImageIcon("images/logo_login.png"));
+		lblLogo.setIcon(new ImageIcon("images/logo.png"));
 		lblLogo.setHorizontalAlignment(SwingConstants.CENTER);
 		lblLogo.setBounds(30, 15, 160, 55);
 		sidebar.add(lblLogo);

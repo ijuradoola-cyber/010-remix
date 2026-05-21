@@ -70,7 +70,7 @@ public class VentanaAdmin extends JFrame {
 		contentPane.add(header);
 
 		JLabel logoSmall = new JLabel("");
-		logoSmall.setIcon(new ImageIcon("images/logo_login.png"));
+		logoSmall.setIcon(new ImageIcon("images/logo.png"));
 		logoSmall.setBounds(20, 5, 160, 60);
 		header.add(logoSmall);
 

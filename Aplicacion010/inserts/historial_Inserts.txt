@@ -144,3 +144,20 @@ INSERT INTO consultas VALUES ('A000000038','Euskera','2026-05-19 12:31:40','1234
 >>>>>>> 1551cf356e4ea03089d9a895d1371899e3b88e5a
 INSERT INTO usuarios VALUES ('12345678L','a','b','c','d','e','f','aa@mail.euskera',1)
 INSERT INTO consultas VALUES ('A000000032','Euskera','2026-05-20 17:02:21','12345678A','A000000035');
+INSERT INTO temas VALUES ('A000000040','Unax','Tramiteak')
+INSERT INTO temas VALUES ('A000000041','Iker','Sailak')
+INSERT INTO usuarios VALUES ('12345676L','a','a','Elenanito','a','676767676','Elm st','elenaaa@mail.com',1)
+INSERT INTO usuarios VALUES ('12345676S','a','a','Elenanitoaa','a','676767676','Elm st','elenaaa@mailaa.com',0)
+INSERT INTO consultas VALUES ('A000000032','Espanol','2026-05-21 09:07:20','12345678A','A000000006');
+INSERT INTO consultas VALUES ('A000000033','Euskera','2026-05-21 09:07:30','12345678A','A000000006');
+INSERT INTO consultas VALUES ('A000000034','Euskera','2026-05-21 09:08:05','12345678A','A000000039');
+INSERT INTO consultas VALUES ('A000000035','Espanol','2026-05-21 09:08:14','12345678A','A000000039');
+INSERT INTO consultas VALUES ('A000000036','Euskera','2026-05-21 09:08:44','12345678A','A000000017');
+INSERT INTO consultas VALUES ('A000000037','Espanol','2026-05-21 09:08:48','12345678A','A000000017');
+INSERT INTO temas VALUES ('Z999999999','Lizentziak','Tramiteak')
+INSERT INTO temas VALUES ('Z999999999','Lizentziak','Tramiteak')
+INSERT INTO temas VALUES ('Z999999999','Lizentziak','Tramiteak')
+INSERT INTO usuarios VALUES ('87654321X','Gavrila','Ardaliónovich Ívolguin','Gavrila','Dstyvski1869','667774353','San Miguel kalea 67','g_ardaliivo@hotmail.eus',1)
+INSERT INTO usuarios VALUES ('87654321X','Gavrila','Ardaliónovich Ívolguin','Gavrila','Dstyvski1869','667774353','San Miguel kalea 67','g_ardaliivo@hotmail.eus',1)
+INSERT INTO usuarios VALUES ('87654321X','Gavrila','Ardaliónovich Ívolguin','Gavrila','Dstyvski1869','667774353','San Miguel kalea 67','g_ardaliivo@hotmail.eus',1)
+INSERT INTO usuarios VALUES ('12345678P','s','s','sssssssssssssssss','s','ssssss','s','ssss@ssssssssss.ss',1)
