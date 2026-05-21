@@ -1,4 +1,6 @@
+<!-- Sobre el archivo xml/tabla.xml -->
 <!ELEMENT opciones (opcion+)>
-<!ELEMENT opcion (gaia, tramBs)>
+<!ELEMENT opcion (codTema, gaia, tramBs)>
+<!ELEMENT codTema (#PCDATA)>
 <!ELEMENT gaia (#PCDATA)>
 <!ELEMENT tramBs (#PCDATA)>
