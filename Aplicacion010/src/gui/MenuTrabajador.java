@@ -22,6 +22,9 @@ import gui.style.ModernButton;
 import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+
 public class MenuTrabajador extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -134,19 +137,19 @@ public class MenuTrabajador extends JFrame {
 
 		CardPanel cardTram = createDashCard("Tramiteak",
 				"Kudeatu herritarren tramiteak: erregistroa, kontsultak eta izapideak.",
-				IconFactory.documentIcon(42, UIConstants.PRIMARY), cx, 120, cardW, cardH);
+				IconFactory.documentIcon(42, UIConstants.PRIMARY), cx, 120, cardW, cardH, btnTramiteak);
 		contentPane.add(cardTram);
 
 		CardPanel cardInfo = createDashCard("Informazioa", "Eskatu informazioa udal zerbitzu eta prozeduren inguruan.",
-				IconFactory.infoIcon(42, UIConstants.PRIMARY_LIGHT), cx + cardW + gap, 120, cardW, cardH);
+				IconFactory.infoIcon(42, UIConstants.PRIMARY_LIGHT), cx + cardW + gap, 120, cardW, cardH, btnInformazioa);
 		contentPane.add(cardInfo);
 
 		CardPanel cardSail = createDashCard("Beste Sailak", "Bideratu kontsultak dagokien udal sailetara.",
-				IconFactory.buildingIcon(42, new Color(16, 150, 130)), cx, 120 + cardH + gap, cardW, cardH);
+				IconFactory.buildingIcon(42, new Color(16, 150, 130)), cx, 120 + cardH + gap, cardW, cardH, btnBesteS);
 		contentPane.add(cardSail);
 
 		CardPanel cardKont = createDashCard("Kontzultak", "Bilatu eta kudeatu egindako kontsulta guztiak iragazkiekin.",
-				IconFactory.listIcon(42, UIConstants.WARNING), cx + cardW + gap, 120 + cardH + gap, cardW, cardH);
+				IconFactory.listIcon(42, UIConstants.WARNING), cx + cardW + gap, 120 + cardH + gap, cardW, cardH, btnKontzultak);
 		contentPane.add(cardKont);
 
 		JLabel lblFooter = new JLabel("010 Zerbitzua - Bermeoko Udala  |  Iker Jurado & Unax Navarro  |  DAW 2025/26");
@@ -157,10 +160,17 @@ public class MenuTrabajador extends JFrame {
 		contentPane.add(lblFooter);
 	}
 
-	private CardPanel createDashCard(String title, String description, ImageIcon icon, int x, int y, int w, int h) {
+	private CardPanel createDashCard(String title, String description, ImageIcon icon, int x, int y, int w, int h, JButton destino) {
 		CardPanel card = new CardPanel();
 		card.setBounds(x, y, w, h);
 		card.setCursor(new Cursor(Cursor.HAND_CURSOR));
+		
+		card.addMouseListener(new MouseAdapter() {
+		    @Override
+		    public void mouseClicked(MouseEvent e) {
+		        destino.doClick();
+		    }
+		});
 
 		JLabel lblIcon = new JLabel(icon);
 		lblIcon.setBounds(25, 25, 48, 48);

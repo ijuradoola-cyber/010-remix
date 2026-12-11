@@ -16,6 +16,10 @@ import gui.style.IconFactory;
 import gui.style.SidebarPanel;
 import gui.style.UIConstants;
 
+import java.awt.Cursor;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;	
+
 public class VentanaAdminTemas extends JFrame {
 
 	private static final long serialVersionUID = 1L;
@@ -90,23 +94,32 @@ public class VentanaAdminTemas extends JFrame {
 		contentPane.add(lblDesc);
 
 		CardPanel cardAdd = createActionCard("Gai berria gehitu", "Tramite edo sail berri bat gehitu sistemara",
-				IconFactory.addIcon(36, UIConstants.SUCCESS), cx, 120, contentW, 130);
+				IconFactory.addIcon(36, UIConstants.SUCCESS), cx, 120, contentW, 130, btnAdd);
 		contentPane.add(cardAdd);
 
 		CardPanel cardDel = createActionCard("Gaia ezabatu", "Lehendik dagoen gai bat sistematik kendu",
-				IconFactory.deleteIcon(36, UIConstants.DANGER), cx, 270, contentW, 130);
+				IconFactory.deleteIcon(36, UIConstants.DANGER), cx, 270, contentW, 130, btnEzbt);
 		contentPane.add(cardDel);
 
 		CardPanel cardEdit = createActionCard("Gaia aldatu", "Gai baten izena eguneratu",
-				IconFactory.editIcon(36, UIConstants.WARNING), cx, 420, contentW, 130);
+				IconFactory.editIcon(36, UIConstants.WARNING), cx, 420, contentW, 130, btnAld);
 		contentPane.add(cardEdit);
 
 		setVisible(true);
 	}
 
-	private CardPanel createActionCard(String title, String desc, ImageIcon icon, int x, int y, int w, int h) {
+	private CardPanel createActionCard(String title, String desc, ImageIcon icon, int x, int y, int w, int h, JButton destino) {	
 		CardPanel card = new CardPanel();
 		card.setBounds(x, y, w, h);
+		
+		card.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+		card.addMouseListener(new MouseAdapter() {
+		    @Override
+		    public void mouseClicked(MouseEvent e) {
+		        destino.doClick();
+		    }
+		});
 
 		JLabel lblIcon = new JLabel(icon);
 		lblIcon.setBounds(30, 35, 44, 44);

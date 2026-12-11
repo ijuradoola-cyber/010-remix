@@ -161,3 +161,4 @@ INSERT INTO usuarios VALUES ('87654321X','Gavrila','Ardaliónovich Ívolguin','G
 INSERT INTO usuarios VALUES ('87654321X','Gavrila','Ardaliónovich Ívolguin','Gavrila','Dstyvski1869','667774353','San Miguel kalea 67','g_ardaliivo@hotmail.eus',1)
 INSERT INTO usuarios VALUES ('87654321X','Gavrila','Ardaliónovich Ívolguin','Gavrila','Dstyvski1869','667774353','San Miguel kalea 67','g_ardaliivo@hotmail.eus',1)
 INSERT INTO usuarios VALUES ('12345678P','s','s','sssssssssssssssss','s','ssssss','s','ssss@ssssssssss.ss',1)
+INSERT INTO consultas VALUES ('A000000032','Euskera','2026-12-11 14:08:32','12345678A','A000000039');

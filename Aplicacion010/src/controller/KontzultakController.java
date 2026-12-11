@@ -102,6 +102,7 @@ public class KontzultakController implements ActionListener {
 
 			new TramiteakController(ventanaTramiteak, usuarioLogeado);
 
+			konV.dispose();
 		}
 
 		if (e.getSource() == konV.btnInformazioa) {
@@ -110,6 +111,7 @@ public class KontzultakController implements ActionListener {
 
 			new InformazioaController(ventanaInfo, usuarioLogeado);
 
+			konV.dispose();
 		}
 
 		if (e.getSource() == konV.btnBesteS) {
@@ -118,6 +120,7 @@ public class KontzultakController implements ActionListener {
 
 			new BesteSailakController(ventanaBesteS, usuarioLogeado);
 
+			konV.dispose();
 		}
 
 		if (e.getSource() == konV.btnKontzultak) {
