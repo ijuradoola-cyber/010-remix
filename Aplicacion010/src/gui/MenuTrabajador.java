@@ -34,8 +34,7 @@ public class MenuTrabajador extends JFrame {
 	public JButton btnInformazioa;
 	public JButton btnBesteS;
 	public JButton btnKontzultak;
-	public JButton btnGenerarXml;
-	public JButton btnSortuXML;
+	public JButton btnSortuExcel;
 	public JButton btnAtzera;
 	public JButton btnIrten;
 
@@ -97,10 +96,10 @@ public class MenuTrabajador extends JFrame {
 		lblXml.setBounds(20, 318, 180, 16);
 		sidebar.add(lblXml);
 
-		btnSortuXML = SidebarPanel.createNavButton("Sortu XML", IconFactory.documentIcon(16, new Color(180, 200, 220)),
+		btnSortuExcel = SidebarPanel.createNavButton("Sortu Excel", IconFactory.documentIcon(16, new Color(180, 200, 220)),
 				false);
-		btnSortuXML.setBounds(0, 343, UIConstants.SIDEBAR_WIDTH, 44);
-		sidebar.add(btnSortuXML);
+		btnSortuExcel.setBounds(0, 343, UIConstants.SIDEBAR_WIDTH, 44);
+		sidebar.add(btnSortuExcel);
 
 		JLabel lblSep = new JLabel("SISTEMA");
 		lblSep.setFont(new Font("Segoe UI", Font.BOLD, 11));

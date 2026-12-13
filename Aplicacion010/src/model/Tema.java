@@ -1,7 +1,5 @@
 package model;
 
-import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
-
 /**
  * Representa un tema con sus características. Permite mostrar datos.
  * 
@@ -12,11 +10,8 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
  */
 public class Tema {
 
-	@JacksonXmlProperty(localName = "codTema")
 	private String codTema;
-	@JacksonXmlProperty(localName = "tramBs")
 	private String nombre;
-	@JacksonXmlProperty(localName = "gaia")
 	private String tipo;
 
 	// CONSTRUCTORES

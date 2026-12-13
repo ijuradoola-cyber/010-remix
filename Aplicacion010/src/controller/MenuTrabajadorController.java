@@ -3,7 +3,6 @@ package controller;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.util.ArrayList;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
@@ -15,8 +14,10 @@ import gui.VentanaLogin;
 import gui.TrabajadorInformazioa;
 import gui.TrabajadorBesteSailak;
 import gui.TrabajadorKontzultak;
-import model.Tema;
 import model.Usuario;
+
+import dao.ConsultaDAO;
+import dao.ExportadorExcel;
 
 /**
  * Clase que controla las funcionalidades de la ventana MenuTrabajador. Permite
@@ -62,7 +63,7 @@ public class MenuTrabajadorController implements ActionListener {
 		this.vt.btnInformazioa.addActionListener(this);
 		this.vt.btnBesteS.addActionListener(this);
 		this.vt.btnKontzultak.addActionListener(this);
-		this.vt.btnSortuXML.addActionListener(this);
+		this.vt.btnSortuExcel.addActionListener(this);
 		this.vt.btnAtzera.addActionListener(this);
 		this.vt.btnIrten.addActionListener(this);
 
@@ -116,22 +117,8 @@ public class MenuTrabajadorController implements ActionListener {
 
 		}
 
-		if (e.getSource() == vt.btnSortuXML) {
-
-			ArrayList<Tema> listaTemas = daoTema.getTemasCompletos();
-
-			boolean generado = daoTema.generarXML(listaTemas);
-
-			if (generado) {
-
-				JOptionPane.showMessageDialog(null, "XML fitxategia zuzen sortuta");
-
-			} else {
-
-				JOptionPane.showMessageDialog(null, "Ezin izan da XML fitxategia sortu");
-
-			}
-
+		if (e.getSource() == vt.btnSortuExcel) {
+			exportarExcel();
 		}
 
 		if (e.getSource() == vt.btnAtzera) {
@@ -150,6 +137,33 @@ public class MenuTrabajadorController implements ActionListener {
 
 		}
 
+	}
+	
+	private void exportarExcel() {
+
+		JFileChooser selector = new JFileChooser();
+		selector.setSelectedFile(new File("kontzultak.xlsx"));
+
+		if (selector.showSaveDialog(vt) != JFileChooser.APPROVE_OPTION) {
+			return;
+		}
+
+		File destino = selector.getSelectedFile();
+
+		if (!destino.getName().toLowerCase().endsWith(".xlsx")) {
+			destino = new File(destino.getParentFile(), destino.getName() + ".xlsx");
+		}
+
+		if (destino.exists() && JOptionPane.showConfirmDialog(vt, "Fitxategia badago. Gainidatzi?", "Excel",
+				JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) {
+			return;
+		}
+
+		boolean generado = new ExportadorExcel().generarExcel(new ConsultaDAO().getConsultas(),
+				daoTema.getTemasCompletos(), destino);
+
+		JOptionPane.showMessageDialog(vt,
+				generado ? "Excel fitxategia zuzen sortuta" : "Ezin izan da Excel fitxategia sortu");
 	}
 
 }

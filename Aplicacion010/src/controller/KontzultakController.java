@@ -17,6 +17,7 @@ import gui.TrabajadorTramiteak;
 import gui.VentanaLogin;
 import model.Consulta;
 import model.Usuario;
+import dao.Etiquetas;
 
 /**
  * Clase que controla las funcionalidades de la ventana TrabajadorKontzultak.
@@ -80,6 +81,7 @@ public class KontzultakController implements ActionListener {
 		this.konV.btnBesteS.addActionListener(this);
 		this.konV.btnKontzultak.addActionListener(this);
 		this.konV.btnBilatu.addActionListener(this);
+		this.konV.btnExportar.addActionListener(this);
 		this.konV.btnAtzera.addActionListener(this);
 		this.konV.btnIrten.addActionListener(this);
 
@@ -138,6 +140,12 @@ public class KontzultakController implements ActionListener {
 			actualizarTabla(aplicarFiltro(daoConsulta.getConsultas()));
 
 		}
+		
+		if (e.getSource() == konV.btnExportar) {
+			
+			ExportarTabla.exportar(konV.table, konV);
+			
+		}
 
 		if (e.getSource() == konV.btnAtzera) {
 
@@ -171,7 +179,11 @@ public class KontzultakController implements ActionListener {
 	private void actualizarTabla(ArrayList<Consulta> listaConsultas) {
 
 		// Se crea un array de Strings para determinar el nombre de las columnas
-		String[] columnas = { "ID", "Data", "Hizuntza", "Gaia", "Saila" };
+		String[] columnas = { "ID", "Data", "Hizkuntza", "Gaia", "Saila / Tramitea" };
+		
+		if (konV.table.isEditing()) {
+			konV.table.getCellEditor().cancelCellEditing();
+		}
 
 		// Se crea el modelo para la tabla
 		DefaultTableModel model = new DefaultTableModel(columnas, 0) {
@@ -192,17 +204,21 @@ public class KontzultakController implements ActionListener {
 		// Se recorre la lista de consultas y se añaden las filas a la tabla
 		for (Consulta c : listaConsultas) {
 
-			Object[] fila = {
-
-					c.getCodConsulta(), c.getFecha(), c.getIdioma(), c.getDepartamento(), c.getNomTema()
-
-			};
+			Object[] fila = { c.getCodConsulta(), Etiquetas.fecha(c.getFecha()), Etiquetas.idioma(c.getIdioma()),
+					Etiquetas.gaia(c.getDepartamento()), c.getNomTema() };
 
 			model.addRow(fila);
 
 		}
 
 		konV.table.setModel(model);
+		
+		konV.table.getTableHeader().setReorderingAllowed(false);
+
+		int[] anchos = { 0, 130, 100, 110, 220 };
+		for (int i = 1; i < anchos.length; i++) {
+			konV.table.getColumnModel().getColumn(i).setPreferredWidth(anchos[i]);
+		}
 
 		konV.table.getColumnModel().getColumn(0).setMinWidth(0);
 		konV.table.getColumnModel().getColumn(0).setMaxWidth(0);
@@ -218,7 +234,7 @@ public class KontzultakController implements ActionListener {
 			int columna = e.getColumn();
 
 			// Evitar errores
-			if (fila < 0 || columna < 0) {
+			if (fila < 0 || (columna != 2 && columna != 4)) {
 
 				return;
 
@@ -232,6 +248,11 @@ public class KontzultakController implements ActionListener {
 			String codTema = mapaTemas.get(saila);
 
 			daoConsulta.actualizarConsulta(codCons, idioma, codTema);
+			
+			if (columna == 4) {
+				String tipo = daoTema.devolverTema(saila).getTipo();
+				model.setValueAt(Etiquetas.gaia(tipo), fila, 3);
+			}
 
 		});
 

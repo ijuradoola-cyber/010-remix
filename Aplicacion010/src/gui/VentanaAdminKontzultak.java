@@ -36,6 +36,7 @@ public class VentanaAdminKontzultak extends JFrame {
 	public JComboBox<String> cbGaia;
 	public JTextField textSailaTramitea;
 	public ModernButton btnBilatu;
+	public ModernButton btnExportar;
 	public JTable table;
 
 	/**
@@ -152,6 +153,10 @@ public class VentanaAdminKontzultak extends JFrame {
 		btnBilatu.setIconLeft(IconFactory.searchIcon(16, Color.WHITE));
 		btnBilatu.setBounds(20 + (fFieldW + fGap) * 2, fY2 + 20, fFieldW, 38);
 		filterCard.add(btnBilatu);
+		
+		btnExportar = new ModernButton("Excel-era esportatu", UIConstants.PRIMARY, UIConstants.PRIMARY_HOVER);
+		btnExportar.setBounds(20 + (fFieldW + fGap) * 3, fY2 + 20, 190, 38);
+		filterCard.add(btnExportar);
 
 		CardPanel tableCard = new CardPanel();
 		tableCard.setBounds(cx, 280, contentW, 400);

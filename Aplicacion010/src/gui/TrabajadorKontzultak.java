@@ -1,7 +1,6 @@
 package gui;
 
 import java.awt.Color;
-import java.awt.Cursor;
 import java.awt.Font;
 
 import javax.swing.ImageIcon;
@@ -15,8 +14,6 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.JTableHeader;
 
 import gui.style.CardPanel;
 import gui.style.IconFactory;
@@ -44,6 +41,7 @@ public class TrabajadorKontzultak extends JFrame {
 	public JComboBox<String> cbGaia;
 	public JTextField textSailaTramitea;
 	public ModernButton btnBilatu;
+	public ModernButton btnExportar;
 	public JTable table;
 
 	/**
@@ -203,6 +201,10 @@ public class TrabajadorKontzultak extends JFrame {
 		btnBilatu.setIconLeft(IconFactory.searchIcon(16, Color.WHITE));
 		btnBilatu.setBounds((contentW - btnW2) / 2, fY2, btnW2, 38);
 		filterCard.add(btnBilatu);
+		
+		btnExportar = new ModernButton("Excel-era esportatu", UIConstants.PRIMARY, UIConstants.PRIMARY_HOVER);
+		btnExportar.setBounds((contentW - btnW2) / 2 + btnW2 + 12, fY2, 190, 38);
+		filterCard.add(btnExportar);
 
 		CardPanel tableCard = new CardPanel();
 		tableCard.setBounds(cx, 315, contentW, 370);

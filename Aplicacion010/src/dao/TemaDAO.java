@@ -5,13 +5,7 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import com.fasterxml.jackson.core.exc.StreamWriteException;
-import com.fasterxml.jackson.databind.DatabindException;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.dataformat.xml.XmlMapper;
-
 import model.Tema;
-import model.TemaWrapper;
 
 /**
  * Clase para administrar los temas de la base de datos.
@@ -360,50 +354,6 @@ public class TemaDAO {
 		}
 
 		return t;
-
-	}
-
-	/**
-	 * Funcion encargada de generar un XML pasandole un ArrayList de tipo Tema
-	 * 
-	 * @param ArrayList<Tema> Lista de temas
-	 */
-	public boolean generarXML(ArrayList<Tema> listaTemas) {
-		// 1. Instanciar el mapper, clase para leer y escribir un XML
-		XmlMapper xmlMapper = new XmlMapper();
-
-		// 2. indentacion para darle formato al xml, tabulado etc.
-		xmlMapper.enable(SerializationFeature.INDENT_OUTPUT);
-
-		// 3. Declaro el objeto wrapper y a este le paso la lista de
-		// sesiones.
-		TemaWrapper xml = new TemaWrapper(listaTemas);
-
-		// 4. Exportar a archivo
-		try {
-
-			xmlMapper.writeValue(new File("tabla.xml"), xml);
-
-			return true;
-
-		} catch (StreamWriteException e) { // Error al escribir los datos
-
-			System.out.println("Error en generar XML" + e);
-			// logger.severe("Error en generar el XML.");
-
-		} catch (DatabindException e) { // Error durante el mapeo de los objetos
-
-			System.out.println("Error en generar XML" + e);
-			// logger.severe("Error en generar el XML.");
-
-		} catch (IOException e) {
-
-			System.out.println("Error en generar XML" + e);
-			// logger.severe("Error en generar el XML.");
-
-		}
-
-		return false;
 
 	}
 

@@ -10,10 +10,8 @@ import dao.ConsultaDAO;
 import dao.UsuarioDAO;
 import gui.VentanaAdmin;
 import gui.VentanaAdminKontzultak;
-import gui.VentanaAdminTemas;
-import gui.VentanaAdminUsuarios;
-import gui.VentanaLogin;
 import model.Consulta;
+import dao.Etiquetas;
 
 /**
  * Clase que controla las funcionalidades de la ventana AdminKontzultak.
@@ -77,6 +75,8 @@ public class ControladorAdminKontzultak {
 			}
 
 		});
+		
+		this.vista.btnExportar.addActionListener(e -> ExportarTabla.exportar(vista.table, vista));
 
 		this.vista.setVisible(true);
 	}
@@ -91,25 +91,24 @@ public class ControladorAdminKontzultak {
 	 */
 	private void actualizarTabla(ArrayList<Consulta> listaConsultas) {
 
-		String[] columnas = { "Data", "Hizuntza", "Gaia", "Saila", "Erabiltzailea" };
+		String[] columnas = { "Data", "Hizkuntza", "Gaia", "Saila / Tramitea", "Erabiltzailea" };
 
-		DefaultTableModel model = new DefaultTableModel(columnas, 0);
+		DefaultTableModel model = new DefaultTableModel(columnas, 0) {
+			@Override
+			public boolean isCellEditable(int row, int column) {
+				return false;
+			}
+		};
 
 		for (Consulta c : listaConsultas) {
-
 			String username = daoUsuario.getUsernamePorDni(c.getDniUsuario());
-
-			Object[] fila = {
-
-					c.getFecha(), c.getIdioma(), c.getDepartamento(), c.getNomTema(), username
-
-			};
-
+			Object[] fila = { Etiquetas.fecha(c.getFecha()), Etiquetas.idioma(c.getIdioma()),
+					Etiquetas.gaia(c.getDepartamento()), c.getNomTema(), username };
 			model.addRow(fila);
-
 		}
 
 		vista.table.setModel(model);
+		vista.table.getTableHeader().setReorderingAllowed(false);
 
 	}
 
